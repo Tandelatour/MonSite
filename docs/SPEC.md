@@ -11,6 +11,7 @@ Ce document est la référence : tout changement de direction artistique ou de p
 | Accueil « La nef » (`src/pages/Nave.tsx`) | 🔧 À améliorer | — |
 | Projets + études de cas | 🔧 À améliorer (contenu manquant) | — |
 | Contact (`src/pages/Contact.tsx`) | 🚨 À refaire | — |
+| Easter eggs ([EASTER-EGGS.md](EASTER-EGGS.md)) | 💡 Idée, non implémentée | 2026-11-26 |
 
 ---
 
