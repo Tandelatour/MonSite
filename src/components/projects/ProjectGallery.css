@@ -1,0 +1,34 @@
+/* [1] Bande de la galerie : fondue sur les bords, saisissable à la main. */
+.gallery { position:relative; width:100%; }
+.gallery__viewport { overflow:hidden; padding-block:1.5rem 2rem; cursor:grab; touch-action:pan-y; user-select:none; -webkit-user-select:none;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent); mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent); }
+.gallery__viewport.is-dragging { cursor:grabbing; }
+.gallery__track { display:flex; width:max-content; margin:0; padding:0; list-style:none; will-change:transform; }
+.gallery__item { container-type:inline-size; flex:none; width:clamp(220px,22vw,300px); padding-inline:clamp(.8rem,1.4vw,1.4rem); }
+
+/* [2] Une tuile en ogive, comme les stèles : le marbre du projet et son emblème, en gris ;
+   la couleur revient au survol ou au focus. L'ombre est portée par le cadre (le masque la couperait). */
+.gallery__link { display:grid; gap:.35rem; color:inherit; text-decoration:none; -webkit-user-drag:none; }
+.gallery__frame { display:block; filter:drop-shadow(0 22px 26px #0000008c); transition:filter .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.gallery__tile { position:relative; display:grid; place-items:center; height:calc(100cqw * 1.36); padding-top:28cqw;
+  background:radial-gradient(ellipse 80% 60% at 50% 45%,#ffffff0d,transparent 70%),var(--marble,var(--brand-deep)) center / cover no-repeat,var(--brand-deep);
+  -webkit-mask:var(--crown) top center / 100% calc(71.25cqw + 1px) no-repeat, linear-gradient(#000 0 0) bottom center / 84.69% calc(100% - 71.25cqw) no-repeat;
+  mask:var(--crown) top center / 100% calc(71.25cqw + 1px) no-repeat, linear-gradient(#000 0 0) bottom center / 84.69% calc(100% - 71.25cqw) no-repeat;
+  filter:grayscale(1) brightness(.82); transition:filter .7s ease; }
+.gallery__tile .emblem { width:44cqw; margin:0; }
+.gallery__tile .emblem--logo { width:52cqw; }
+.gallery__link:hover .gallery__frame, .gallery__link:focus-visible .gallery__frame { transform:translateY(-6px); filter:drop-shadow(0 30px 30px #000000a6) drop-shadow(0 0 26px color-mix(in srgb,var(--brand-glow) 40%,transparent)); }
+.gallery__link:hover .gallery__tile, .gallery__link:focus-visible .gallery__tile { filter:none; }
+.gallery__link:focus-visible { outline:2px solid #efd28a; outline-offset:6px; }
+/* Écrans tactiles : pas de survol, les couleurs restent visibles. */
+@media (hover:none) { .gallery__tile { filter:none; } }
+.gallery__title { margin-top:1rem; text-align:center; color:var(--bone); font:600 clamp(1.3rem,1.8vw,1.65rem)/1.1 'Cormorant Garamond',serif; }
+.gallery__kind { text-align:center; color:var(--muted); font:500 .7rem Cinzel,serif; letter-spacing:.16em; text-transform:uppercase; }
+
+.gallery__controls { display:flex; justify-content:center; gap:.8rem; }
+.gallery__controls button { display:grid; width:2.8rem; height:2.8rem; place-items:center; border:1px solid #c99b4259; background:transparent; color:#efd28a; font-size:1rem; transition:border-color .3s ease, background .3s ease; }
+.gallery__controls button:hover { border-color:#efd28a; background:#c99b421a; }
+
+@media (prefers-reduced-motion:reduce) {
+  .gallery__tile { transition:none; }
+}

@@ -1,0 +1,57 @@
+/* [1] La stèle : une pierre épaisse taillée en ogive. Les tranches de FlipCard forment le chant. */
+.slab-card { position:relative; display:grid; justify-items:center; gap:2.6rem; width:100%; }
+/* Ombre portée au sol (un filtre sur la carte aplatirait sa 3D). */
+.slab-card::after { content:''; position:absolute; z-index:-1; top:calc(var(--slab-h) - .6rem); left:12%; right:12%; height:3rem; border-radius:50%; background:radial-gradient(closest-side,#000d,transparent); pointer-events:none; }
+.slab-card::before { content:''; position:absolute; z-index:-1; inset:-6% -14% 10%; background:radial-gradient(ellipse 45% 40% at 50% 42%,color-mix(in srgb,var(--brand-glow) 16%,transparent),transparent 72%); pointer-events:none; }
+
+.project-flip { container-type:inline-size; width:min(100%,var(--slab-w))!important; --fc-radius:0px!important; }
+.project-flip .flip-card__shadow { display:none; }
+.project-flip .flip-card__face, .project-flip .flip-card__slice {
+  -webkit-mask:var(--crown) top center / 100% calc(71.25cqw + 1px) no-repeat, linear-gradient(#000 0 0) bottom center / 84.69% calc(100% - 71.25cqw) no-repeat;
+  mask:var(--crown) top center / 100% calc(71.25cqw + 1px) no-repeat, linear-gradient(#000 0 0) bottom center / 84.69% calc(100% - 71.25cqw) no-repeat;
+}
+.slab-card--draft .project-flip { cursor:default; }
+
+/* Arête : un simple filet, à peine plus clair que la pierre. */
+.slab { container-type:inline-size; position:relative; height:100%; background:color-mix(in srgb,var(--brand-accent) 28%,var(--brand-deep)); }
+.slab__stone {
+  position:absolute; inset:1px; overflow:hidden;
+  background:radial-gradient(ellipse 90% 60% at 50% 38%,#ffffff0a,transparent 70%),linear-gradient(180deg,#0000 50%,#0007 100%),var(--marble,var(--brand-deep)) center / cover no-repeat,var(--brand-deep);
+  -webkit-mask:var(--crown) top center / 100% calc(71.25cqw - .4px) no-repeat, linear-gradient(#000 0 0) bottom center / calc(84.69cqw - 1.7px) calc(100% - 71.25cqw + 1.4px) no-repeat;
+  mask:var(--crown) top center / 100% calc(71.25cqw - .4px) no-repeat, linear-gradient(#000 0 0) bottom center / calc(84.69cqw - 1.7px) calc(100% - 71.25cqw + 1.4px) no-repeat;
+}
+/* Veines qui s'allument sous le reflet : la lumière suit le pointeur (variables de FlipCard). */
+.slab__veins { position:absolute; inset:0; pointer-events:none; mix-blend-mode:screen; opacity:calc(var(--fc-sheen,0) * .75);
+  background:radial-gradient(circle at var(--fc-gx,50%) var(--fc-gy,40%),var(--brand-accent),transparent 45%);
+  -webkit-mask:var(--veins,none) center / cover no-repeat; mask:var(--veins,none) center / cover no-repeat; }
+.slab__content { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; padding:30cqw 13cqw 3rem; text-align:center; }
+
+/* Le logo seul, posé dans la pierre ; le nom gravé en capitales romaines. */
+.emblem { display:grid; place-items:center; width:46cqw; aspect-ratio:1; margin-top:auto; }
+.emblem__mark { width:100%; height:auto; filter:drop-shadow(0 6px 14px #000c); }
+
+.emblem__initial { color:color-mix(in srgb,var(--brand-accent) 70%,#fff); font:700 30cqw/1 'UnifrakturCook',serif; text-shadow:0 -1px 0 #000, 0 1px 0 #ffffff1a, 0 8px 24px #000c; opacity:.85; }
+.slab__name { margin:auto 0 .7rem; color:#efe4cf; font:500 clamp(.8rem,4cqw,1rem)/1.5 Cinzel,serif; letter-spacing:.24em; text-transform:uppercase; text-shadow:0 -1px 0 #000, 0 1px 0 #ffffff12; }
+.slab__year { margin:0; color:color-mix(in srgb,var(--brand-accent) 75%,#fff); font:.72rem 'DM Mono',monospace; letter-spacing:.3em; opacity:.8; }
+
+/* [2] Revers : le pitch, la stack, puis l'accès à l'étude de cas. */
+.slab--back .slab__content { gap:1.4rem; }
+.slab--back .slab__stone { background:linear-gradient(#0000008c,#0000008c),var(--marble,var(--brand-deep)) center / cover no-repeat,var(--brand-deep); }
+.slab__label { margin:0; color:color-mix(in srgb,var(--brand-accent) 80%,#fff); font:var(--label); letter-spacing:.22em; text-transform:uppercase; }
+.slab__summary { margin:0; color:var(--bone); font:500 clamp(1.1rem,5.4cqw,1.4rem)/1.4 'Cormorant Garamond',serif; }
+.slab__tags { display:flex; flex-wrap:wrap; justify-content:center; gap:.3rem 1rem; margin:0; padding:1.1rem 0 0; border-top:1px solid color-mix(in srgb,var(--brand-accent) 30%,transparent); list-style:none; }
+.slab__tags li { color:#d9ccb4; font:.68rem 'DM Mono',monospace; letter-spacing:.04em; }
+.slab__cta { display:inline-flex; gap:.6rem; align-items:baseline; margin-top:.4rem; padding:.75rem 1.2rem; border:1px solid color-mix(in srgb,var(--brand-accent) 60%,transparent); color:#f6ecd9; font:500 .74rem Cinzel,serif; letter-spacing:.16em; text-decoration:none; text-transform:uppercase; transition:background .3s ease, border-color .3s ease; }
+.slab__cta b { font-weight:400; transition:transform .3s ease; }
+.slab__cta:hover, .slab__cta:focus-visible { border-color:var(--brand-accent); background:color-mix(in srgb,var(--brand-accent) 16%,transparent); }
+.slab__cta:hover b { transform:translateX(4px); }
+
+/* Bouton de retournement : discret, toujours atteignable au clavier. */
+.slab-card__flip { display:inline-flex; gap:.55rem; align-items:center; padding:.4rem .2rem; border:0; background:none; color:#bfb09a; font:500 .72rem Cinzel,serif; letter-spacing:.18em; text-transform:uppercase; transition:color .3s ease; }
+.slab-card__flip span[aria-hidden] { color:var(--brand-accent); font-size:1rem; transition:transform .5s ease; }
+.slab-card__flip:hover { color:#efd28a; }
+.slab-card__flip[aria-pressed='true'] span[aria-hidden] { transform:rotate(180deg); }
+
+/* Logo dessiné (Bookydou) : les livres et le nom, posés directement dans la pierre. */
+.emblem--logo { width:52cqw; aspect-ratio:auto; margin-bottom:auto; }
+.emblem__mark--books { width:100%; filter:drop-shadow(0 8px 16px #000c); }

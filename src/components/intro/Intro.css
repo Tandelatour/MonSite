@@ -1,0 +1,113 @@
+/* [1] Structure de la première scène : une piste défilante et une vue sticky. */
+.scroll-expand {
+  position: relative;
+  width: 100%;
+  /* La hauteur est exclusivement pilotée par la piste JavaScript.
+     Une hauteur en pourcentage peut se résoudre sur la page entière et garder
+     la scène sticky active indéfiniment. */
+  height: auto;
+}
+
+.scroll-expand__track {
+  position: relative;
+  width: 100%;
+}
+
+.scroll-expand__stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  overflow: hidden;
+  --se-title-size: 4rem;
+}
+
+/* [2] Fondu de sortie : la vue de code s'éteint vers le noir avant la troisième scène. */
+.scroll-expand__stage::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 24svh;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, #000);
+}
+
+/* [3] Image et voile sombre permanent.
+   Modifier le dégradé ci-dessous pour éclaircir ou assombrir l'image. */
+.scroll-expand__frame {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(21% 29% 21% 29% round 24px);
+  will-change: clip-path;
+}
+
+.scroll-expand__media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: center;
+  user-select: none;
+  -webkit-user-drag: none;
+  will-change: transform;
+}
+
+.scroll-expand__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, .94) 0%,
+    rgba(0, 0, 0, .78) 50%,
+    rgba(0, 0, 0, .42) 78%,
+    transparent 100%
+  );
+}
+
+/* [4] Textes affichés sur la scène : le composant règle uniquement leur apparition. */
+.scroll-expand__overlay,
+.scroll-expand__title {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.scroll-expand__overlay {
+  flex-direction: column;
+  padding: 6%;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.scroll-expand__title {
+  margin: 0;
+  padding: 0 6%;
+  color: #fff;
+  font-size: var(--se-title-size);
+  font-weight: 700;
+  letter-spacing: -.03em;
+  line-height: 1;
+  pointer-events: none;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, .45);
+  will-change: opacity, transform;
+}
+
+.scroll-expand__hint {
+  position: absolute;
+  right: 0;
+  bottom: 1.25rem;
+  left: 0;
+  color: rgba(255, 255, 255, .55);
+  font-size: .8125rem;
+  letter-spacing: .02em;
+  pointer-events: none;
+  text-align: center;
+  will-change: opacity, transform;
+}

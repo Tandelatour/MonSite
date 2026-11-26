@@ -1,0 +1,6 @@
+.text-type { white-space: pre-wrap; }
+.text-type__cursor { display: inline-block; margin-left: .08em; animation: text-type-blink 1s steps(1) infinite; }
+
+@keyframes text-type-blink { 50% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) { .text-type__cursor { animation: none; } }

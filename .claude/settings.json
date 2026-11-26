@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(sed -i \"s#scale: 1.6, offsetX: .2, offsetY: -.48#scale: 1.6, offsetX: 0, offsetY: -.48#\" src/pages/About.tsx)",
+      "Bash(sed -i 's#^\\\\.relic-seq__cv { position:relative;#.relic-seq__tail { height:55vh; height:55svh; }\\\\n.relic-seq__cv { position:relative;#' src/styles/site.css)",
+      "Bash(sed -i 's#^\\\\.frame__footer { display:flex;#.frame__footer { position:relative; z-index:1; display:flex;#' src/components/frame/SiteFrame.css)",
+      "Bash(sed -i 's#^\\\\.relic-still \\\\.relic-seq__cv { width:auto; padding:0; background:none; }#&\\\\n.relic-still .relic-seq__cv::before { content:none; }#; s#^  \\\\.relic-seq__cv { width:auto; padding:4.5rem 1.25rem 5rem; background:none; }#&\\\\n  .relic-seq__cv::before { content:none; }#' src/styles/site.css)",
+      "Bash(node tail.cjs)",
+      "Bash(sed -i 's#^\\\\.relic-seq__tail { height:55vh; height:55svh; }#.relic-seq__tail { height:22vh; height:22svh; }#; s#padding:clamp\\(6.5rem,13vh,8.5rem\\) clamp\\(1.5rem,3vw,3rem\\) clamp\\(5rem,12vh,8rem\\) var\\(--seq-side\\)#padding:clamp\\(6.5rem,13vh,8.5rem\\) clamp\\(1.5rem,3vw,3rem\\) clamp\\(2rem,5vh,3.5rem\\) var\\(--seq-side\\)#' src/styles/site.css)",
+      "Bash(grep -n \"relic-seq__tail {\\\\|clamp\\(2rem,5vh,3.5rem\\) var\\(--seq-side\\)\" src/styles/site.css)",
+      "Bash(sed -i \"s#for \\(const p of \\\\[.24, .3, .34, 'max'\\\\]\\)#for \\(const p of [.34, .4, .46]\\)#\" fade.cjs)",
+      "Bash(node fade.cjs)",
+      "Bash(sed -i \"s#for \\(const p of \\\\[.34, .4, .46\\\\]\\)#for \\(const p of [0, .4, .46]\\)#\" fade.cjs)",
+      "PowerShell(if \\(-not \\(Test-Path node_modules\\)\\) { yarn install }; yarn dev)",
+      "mcp__plugin_hostinger_hostinger__execute",
+      "Bash(rtk curl *)",
+      "Bash(curl -s https://tan.tanlatour.fr/)"
+    ]
+  }
+}

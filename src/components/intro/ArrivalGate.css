@@ -1,0 +1,100 @@
+.arrival {
+  --cream: #f1e3c3;
+  /* Hauteur de la croix : tout le sceau est dimensionné à partir d'elle. */
+  --cross: clamp(240px, 46vh, 500px);
+  /* Espacement unique entre les éléments empilés : sceau, nom, bienvenue, bouton. */
+  --space: clamp(1.4rem, 3.6vh, 2.6rem);
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #030303;
+  color: var(--cream);
+  isolation: isolate;
+  transition: opacity .62s ease, visibility .62s step-end;
+}
+
+.arrival.is-leaving { opacity: 0; visibility: hidden; pointer-events: none; }
+.arrival__stage { display: flex; flex-direction: column; align-items: center; padding: 1.5rem 1rem; text-align: center; }
+
+/* [1] Sceau : la croix, fixe, traverse le cercle, comme sur la maquette. */
+.arrival__sigil { position: relative; display: block; flex: none; width: calc(var(--cross) * .464); height: var(--cross); translate: 0 var(--lift, 0px); }
+.arrival__mark { position: absolute; inset: 0; width: 100%; height: 100%; filter: invert(1); }
+.arrival__ring { position: absolute; top: calc(var(--cross) * .235); left: 50%; width: calc(var(--cross) * .69); height: calc(var(--cross) * .69); overflow: visible; translate: -50% 0; fill: none; stroke-width: 2.2; }
+
+/* Acte 1 — Chargement : barre circulaire, de 6 h dans le sens horaire, au rythme du chargement réel. */
+.arrival__track { stroke: #ffffff26; }
+.arrival__bar { stroke: #fff; stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--progress, 0) * 100); transition: stroke-dashoffset .6s linear; }
+
+/* Acte 2 — Le sceau se ferme : court éclat, puis le sceau remonte doucement à sa place. */
+.at-sealed .arrival__sigil { translate: 0 0; transition: translate .95s .25s cubic-bezier(.65, 0, .35, 1); }
+.at-sealed .arrival__ring { animation: arrival-flash .9s ease-out; }
+
+/* [3] Titre — Glitch Text (React Bits, preset Classic, mode Slices, trigger Always).
+   Le texte principal ne bouge jamais ; deux copies découpées en tranches, ombrées en couleur, glitchent par-dessus. */
+.arrival__name {
+  --glitch-text: #ffffff;
+  --glitch-shadow-1: #b20f0f;
+  --glitch-shadow-2: #eab308;
+  --glitch-offset: 10px;
+  --glitch-skew: 16deg;
+  --glitch-intensity: .5;
+  --glitch-refresh: 1s;
+  --glitch-burst: .8s;
+  position: relative; margin: var(--space) 0 0; color: var(--glitch-text); font: 700 clamp(4.2rem, 13.5vw, 13rem)/.95 'UnifrakturCook', 'Grenze Gotisch', Georgia, serif; letter-spacing: -.01em; white-space: nowrap; cursor: pointer; user-select: none; opacity: 0; }
+/* Acte 3 — Le nom apparaît, fixe et net. */
+.at-name .arrival__name { opacity: 1; }
+/* Les copies masquent le texte d'origine (fond de la page) là où une tranche est décalée. */
+.arrival__name::before, .arrival__name::after { content: attr(data-text); position: absolute; inset: 0; color: var(--glitch-text); background: #030303; opacity: 0; pointer-events: none; clip-path: inset(0 0 100% 0); }
+.arrival__name::before { text-shadow: calc(var(--glitch-offset) * -1) 0 var(--glitch-shadow-1); }
+.arrival__name::after { text-shadow: var(--glitch-offset) 0 var(--glitch-shadow-2); }
+/* Survol : le glitch tourne tant que la souris est sur le nom (une fois le nom apparu). */
+.at-name .arrival__name:hover::before { opacity: 1; animation: arrival-slices-a calc(var(--glitch-refresh) * 2) steps(1, end) infinite; }
+.at-name .arrival__name:hover::after { opacity: 1; animation: arrival-slices-b calc(var(--glitch-refresh) * 3) steps(1, end) infinite; }
+/* Clic : rafale courte, relancée à chaque clic. */
+.arrival__name.is-glitching::before { opacity: 1; animation: arrival-slices-a var(--glitch-burst) steps(1, end); }
+.arrival__name.is-glitching::after { opacity: 1; animation: arrival-slices-b var(--glitch-burst) steps(1, end); }
+
+/* Acte 4 — La bienvenue s'écrit (TextType). Acte 5 — Le bouton apparaît en invitation finale. */
+.arrival__welcome { min-height: 1.6em; margin: var(--space) 0 0; color: var(--cream); font: 500 clamp(.8rem, 1.15vw, 1rem)/1.6 Cinzel, Georgia, serif; letter-spacing: .28em; text-transform: uppercase; }
+.arrival__enter { margin-top: var(--space); padding: .95rem 2.6rem; border: 1px solid #f1e3c340; background: #ffffff0a; color: var(--cream); font: 600 .85rem/1 Cinzel, Georgia, serif; letter-spacing: .32em; text-transform: uppercase; cursor: pointer; opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .6s ease, transform .6s ease, background .25s ease, border-color .25s ease, color .25s ease; }
+.at-done .arrival__enter { opacity: 1; transform: none; pointer-events: auto; }
+.arrival__enter:hover, .arrival__enter:focus-visible { border-color: var(--cream); background: var(--cream); color: #030303; }
+.arrival__enter:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
+
+@keyframes arrival-flash { 0% { filter: none; } 30% { filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 26px #ffffffaa); } 100% { filter: none; } }
+/* Tranches : chaque palier découpe une bande différente, décalée et cisaillée (bouclé). */
+@keyframes arrival-slices-a {
+  0% { clip-path: inset(6% 0 78% 0); transform: translateX(calc(var(--glitch-offset) * -1)) skewX(calc(var(--glitch-skew) * var(--glitch-intensity))); }
+  14% { clip-path: inset(38% 0 44% 0); transform: translateX(var(--glitch-offset)) skewX(calc(var(--glitch-skew) * var(--glitch-intensity) * -1)); }
+  28% { clip-path: inset(70% 0 12% 0); transform: translateX(calc(var(--glitch-offset) * -.6)); }
+  42% { clip-path: inset(22% 0 62% 0); transform: translateX(calc(var(--glitch-offset) * .8)) skewX(calc(var(--glitch-skew) * var(--glitch-intensity))); }
+  56% { clip-path: inset(52% 0 30% 0); transform: translateX(calc(var(--glitch-offset) * -1)); }
+  70% { clip-path: inset(84% 0 2% 0); transform: translateX(calc(var(--glitch-offset) * .5)) skewX(calc(var(--glitch-skew) * var(--glitch-intensity) * -1)); }
+  84% { clip-path: inset(30% 0 58% 0); transform: translateX(calc(var(--glitch-offset) * -.4)); }
+  100% { clip-path: inset(6% 0 78% 0); }
+}
+@keyframes arrival-slices-b {
+  0% { clip-path: inset(60% 0 22% 0); transform: translateX(var(--glitch-offset)); }
+  14% { clip-path: inset(12% 0 72% 0); transform: translateX(calc(var(--glitch-offset) * -.8)) skewX(calc(var(--glitch-skew) * var(--glitch-intensity))); }
+  28% { clip-path: inset(44% 0 40% 0); transform: translateX(calc(var(--glitch-offset) * .6)); }
+  42% { clip-path: inset(78% 0 6% 0); transform: translateX(calc(var(--glitch-offset) * -1)) skewX(calc(var(--glitch-skew) * var(--glitch-intensity) * -1)); }
+  56% { clip-path: inset(4% 0 84% 0); transform: translateX(calc(var(--glitch-offset) * .9)); }
+  70% { clip-path: inset(34% 0 50% 0); transform: translateX(calc(var(--glitch-offset) * -.5)); }
+  84% { clip-path: inset(66% 0 18% 0); transform: translateX(calc(var(--glitch-offset) * .7)) skewX(calc(var(--glitch-skew) * var(--glitch-intensity))); }
+  100% { clip-path: inset(60% 0 22% 0); }
+}
+
+@media (max-width: 580px) {
+  .arrival { --cross: clamp(220px, 40vh, 340px); }
+  .arrival__name { font-size: clamp(3.2rem, 16vw, 4.6rem); }
+  .arrival__welcome { max-width: 20rem; font-size: .72rem; letter-spacing: .16em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrival__sigil, .arrival__bar, .arrival__enter { transition: none !important; }
+  .arrival__ring, .arrival__name, .arrival__name::before, .arrival__name::after { animation: none !important; }
+  .arrival__name::before, .arrival__name::after { opacity: 0 !important; }
+}
