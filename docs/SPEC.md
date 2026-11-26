@@ -76,7 +76,7 @@ Séquence au défilement : le buste kintsugi pivote et se déplace pendant que l
 ### Projets — 🔧 à améliorer
 Liste en alternance stèle / récit, puis « Sur l'établi » pour les projets à venir (`draft`). Chaque projet a une étude de cas (`#/projets/<id>`) aux sections facultatives : contexte, rôle, démarche, difficultés, résultat.
 - Aucune étude de cas n'est encore rédigée (`caseStudy`).
-- BookyDou : visuel erroné (`portrait.jpg`) et logo vide alors que `logos/bookydou.png` existe.
+- Pas encore de captures d'écran des projets.
 
 ### Contact — 🚨 à refaire
 Aujourd'hui : seulement l'adresse e-mail sur fond de manuscrit. Attendu : e-mail, liens GitLab et LinkedIn, CV en PDF téléchargeable, mise en scène cohérente avec la DA (piste à choisir : sceau, autel ou colophon).
@@ -90,8 +90,9 @@ Aujourd'hui : seulement l'adresse e-mail sur fond de manuscrit. Attendu : e-mail
 
 ## 5. Reste à faire (par priorité)
 
-1. **Nettoyage :** supprimer les composants inutilisés (`SplashCursor`, `LightPillar`, `ClickSpark`, `CurvedLoop`, `ScrollReveal`, `ShinyText`, `GothicArch`, `ProjectCard`, `home/*`, `useActiveSection`, `useFinalViewLock`, l'essentiel de `config/site.ts`), les ~18 Mo d'images inutilisées dans `public/media/`, et déplacer `@/components/` dans `src/components/`.
+1. ~~**Nettoyage**~~ ✅ fait le 2026-11-26 : composants, hooks, CSS, médias, données et dépendances inutilisés supprimés.
 2. **Performances :** charger la page À propos (three.js) à part ; compresser `relic.glb` (9,2 Mo) ; passer les PNG lourds en WebP/AVIF.
-3. **Contenu :** mettre à jour `PROFILE.about` (mentionne encore une recherche d'alternance) ; rédiger les études de cas ; corriger BookyDou.
+3. **Contenu :** le texte de la page À propos (`PROFILE.about`) dit encore « à la recherche d'une alternance » alors que Tan est en poste chez ELA Software depuis 2024. Page validée : à corriger seulement avec l'accord de Tan. Rédiger aussi les études de cas.
 4. **Contact :** refaire la page (voir §3).
-5. **SEO et partage :** corriger la meta description, ajouter les balises Open Graph ; envisager de vraies URL (`.htaccess`) à la place du hash.
+5. **SEO et partage :** ajouter les balises Open Graph ; envisager de vraies URL (`.htaccess`) à la place du hash.
+6. **Outillage :** ESLint ne vérifie que les fichiers `.js`/`.jsx`, donc aucun fichier du site ; ajouter `typescript-eslint`.

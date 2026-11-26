@@ -1,11 +1,8 @@
 // Transcription du contenu du portfolio WordPress fourni par Tan.
 export const PROFILE = {
   name: 'Tan Latour',
-  role: 'Développeur logiciel, artiste pluridisciplinaire et passionné de reconstitution',
   email: 'tandelatour@gmail.com',
-  phone: '(+33) 6 56 67 25 39',
   location: 'Nantes',
-  secret: 'Je suis également un amateur de musique, pratiquant la guitare.',
   welcome: ['Je suis Tan Latour, développeur logiciel, artiste pluridisciplinaire et passionné de reconstitution. Explorez mes projets et découvrez mes univers.'],
   about: [
     'Bonjour, je suis Tan Latour, et j’ai récemment franchi la barre des 30 ans.',
@@ -15,7 +12,6 @@ export const PROFILE = {
     'En dehors du développement web, je suis passionné par la reconstitution historique, les jeux de rôle, les jeux vidéo, et je suis également un amateur de musique, pratiquant la guitare.',
     'N’hésitez pas à parcourir mon site pour en savoir plus sur mon travail et mes projets.',
   ],
-  projectIntro: 'Découvrez mes réalisations de projets informatiques, où après une phase d’analyse et de conception, j’ai utilisé différentes technologies telles que C#, JavaScript, PostgreSQL, ASP.NET, ainsi que des outils comme WordPress et ses différents plugins. Choisissant les outils adaptés en fonction des projets, je me suis également chargé de la création de chartes graphiques, du maquettage, de la réalisation de logos et de travaux de vectorisation pour offrir une identité visuelle unique à chaque projet.',
   practices: ['Développement logiciel', 'Graphisme', 'Reconstitution historique', 'Jeux de rôle, jeux vidéo et guitare'],
 }
 
@@ -38,7 +34,6 @@ export type Project = {
   year: string
   /** Projet annoncé mais pas encore présenté : stèle « à venir », pas de lien externe. */
   draft?: boolean
-  images: string[]
   brand: ProjectBrand
   summary: string
   description: string
@@ -49,7 +44,7 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
-    id: 'alliance-des-lions-d-anjou', title: "Alliance des Lions D'Anjou", kind: 'Refonte web · association', year: '2024', images: ['/media/camp-night.jpg'],
+    id: 'alliance-des-lions-d-anjou', title: "Alliance des Lions D'Anjou", kind: 'Refonte web · association', year: '2024',
     // Couleurs relevées sur le logo : bleu de l'écu, or des lions, rouge de la bordure.
     brand: { logo: '/media/logos/alliance-lions-anjou.png', deep: '#060b18', tint: '#3a5da8', vein: '#fdc738', accent: '#fdc738', glow: '#3a5da8', edge: '#0b1430', seed: 7 },
     summary: 'J’ai entrepris la refonte du site web de mon association de reconstitution médiévale.',
@@ -57,7 +52,7 @@ export const PROJECTS: Project[] = [
     links: [{ label: 'www.alliancedeslionsdanjou.fr', href: 'https://www.alliancedeslionsdanjou.fr/' }], tags: ['CMS : WordPress', 'Plugins : Elementor', 'Yoast SEO'],
   },
   {
-    id: 'bookydou', title: 'BookyDou', kind: 'Application de gestion de livres', year: '2023', images: ['/media/portrait.jpg'],
+    id: 'bookydou', title: 'BookyDou', kind: 'Application de gestion de livres', year: '2023',
     // Couleurs relevées sur le logo : fond chartreuse, livres crème, vert profond et vert feuille.
     brand: { logo: '', wordmark: true, deep: '#0b0b05', tint: '#8f8e3a', vein: '#e9e9a8', accent: '#cfcf5a', glow: '#a5a350', edge: '#151407', seed: 23 },
     summary: 'BookyDou est né pendant mon stage, mon premier projet professionnel personnel.',
@@ -65,12 +60,12 @@ export const PROJECTS: Project[] = [
     links: [{ label: 'gitlab.com/Tandelatour/bookydou', href: 'https://gitlab.com/Tandelatour/bookydou' }], tags: ['MySQL', 'C#, HTML, CSS, JavaScript', 'ASP.NET Core', 'GitLab', 'Google Books API', 'Tesseract', 'jQuery'],
   },
   {
-    id: 'plugin-asso', title: 'Plugin asso', kind: 'Plugin · association', year: 'À venir', draft: true, images: [],
+    id: 'plugin-asso', title: 'Plugin asso', kind: 'Plugin · association', year: 'À venir', draft: true,
     brand: { logo: '', deep: '#0a0705', tint: '#6b4a1f', vein: '#e3bc62', accent: '#c99b42', glow: '#8a6427', edge: '#140e08', seed: 41 },
     summary: 'Présentation en préparation.', description: '', links: [], tags: [],
   },
   {
-    id: 'le-hameau', title: 'Le Hameau', kind: 'Projet en cours', year: 'À venir', draft: true, images: [],
+    id: 'le-hameau', title: 'Le Hameau', kind: 'Projet en cours', year: 'À venir', draft: true,
     brand: { logo: '', deep: '#09090a', tint: '#4d4741', vein: '#d8cfc2', accent: '#b9ab98', glow: '#5c544b', edge: '#121111', seed: 57 },
     summary: 'Présentation en préparation.', description: '', links: [], tags: [],
   },
@@ -116,8 +111,3 @@ export const HOME = {
     lead: 'Un projet, une question ou une collaboration : la porte de la nef reste ouverte.',
   },
 }
-
-// Base extensible : ajouter un projet ou un article ici le rendra disponible aux deux expériences.
-export const BLOG_POSTS = [
-  { slug: 'en-construction', title: 'Les chroniques arrivent bientôt', excerpt: 'Cet espace accueillera des notes de création, des retours d’expérience et des fragments de projets.', date: 'À venir', category: 'Carnet' },
-]

@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 945" preserveAspectRatio="xMidYMid slice">
-  <rect width="1680" height="945" fill="#000"/>
-  <g fill="#fff">
-    <path d="M653 808V394C653 324 694 274 744 274C794 274 835 324 835 394V808Z"/>
-    <path d="M775 808V184C775 98 813 44 840 44C867 44 905 98 905 184V808Z"/>
-    <path d="M845 808V394C845 324 886 274 936 274C986 274 1027 324 1027 394V808Z"/>
-  </g>
-</svg>

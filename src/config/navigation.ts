@@ -2,8 +2,6 @@ import type { StaticRouteId } from '../app/router'
 
 // Glyphes de « chiffrement » : le code se décante en lettres, signature tech goth du site.
 export const CODE_GLYPHS = '01{}[]<>/\\#*†✝︎=;'
-export const GOLD = '#c99b42'
-export const GOLD_LIGHT = '#efd28a'
 export const NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII']
 
 // Les chapelles de la nef, dans l'ordre de la visite.

@@ -10,9 +10,6 @@
     "allowSyntheticDefaultImports": true,
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "paths": {
-      "@/*": ["./src/*"]
-    },
     "allowImportingTsExtensions": false,
     "isolatedModules": true,
     "moduleDetection": "force",

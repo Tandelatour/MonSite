@@ -45,7 +45,7 @@ export function loadKintsugiMaps() {
 }
 
 // Images des autres pages : simplement mises dans le cache du navigateur.
-const PAGE_IMAGES = ['/media/portrait.jpg', '/media/camp-night.jpg', '/media/logos/alliance-lions-anjou.png', '/media/contact-manuscript-lorem.png']
+const PAGE_IMAGES = ['/media/portrait.jpg', '/media/logos/alliance-lions-anjou.png', '/media/contact-manuscript-lorem.png']
 
 let preloaded = false
 export function preloadSite() {
