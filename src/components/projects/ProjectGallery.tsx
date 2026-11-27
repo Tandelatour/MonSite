@@ -3,32 +3,34 @@ import { projectHref } from '../../app/router'
 import { PROJECTS } from '../../config/content'
 import type { Project } from '../../config/content'
 import Emblem from './Emblem'
-import { brandStyle, marbleStyle, useMarble } from './useMarble'
+import { brandStyle } from './useMarble'
 import './ProjectGallery.css'
 
 // Une série complète est répétée trois fois : on boucle sans jamais voir de bord.
 const COPIES = 3
-const DRIFT = .35 // px par image, défilement de repos
 const EASE = .1
+// Teinte de la rosace : aplat à la couleur du projet, ou aplat noir cerné d'une lueur colorée.
+const MEDAL_TONE: 'bright' | 'dark' = 'bright'
 
-function Tile({ project, copy }: { project: Project, copy: number }) {
-  const style = { ...brandStyle(project), ...marbleStyle(useMarble(project)) }
+function Tile({ project, index, copy }: { project: Project, index: number, copy: number }) {
   const hidden = copy !== 1
   return <li className="gallery__item" aria-hidden={hidden || undefined}>
     <a className="gallery__link" href={projectHref(project.id)} tabIndex={hidden ? -1 : undefined} draggable={false}>
-      <span className="gallery__frame">
-        <span className="gallery__tile" style={style}>
-          <Emblem project={project} />
-        </span>
+      {/* Cadre fin à repères d'angle ; au centre, la rosace en aplat et l'emblème. */}
+      <span className="gallery__card" style={brandStyle(project)}>
+        <span className="gallery__tag" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+        <span className="gallery__tag gallery__tag--end" aria-hidden="true">{project.draft ? '—' : project.year}</span>
+        <span className="gallery__halo" aria-hidden="true"><span className="gallery__medal" /></span>
+        <span className="gallery__emblem"><Emblem project={project} /></span>
       </span>
       <span className="gallery__title">{project.title}</span>
-      <span className="gallery__kind">{project.draft ? 'À venir' : `${project.kind} · ${project.year}`}</span>
+      <span className="gallery__kind">{project.draft ? 'À venir' : project.kind}</span>
     </a>
   </li>
 }
 
-// [1] Galerie des projets : bande horizontale infinie, en noir et blanc, qui prend couleur au survol.
-// Glisser, molette horizontale, flèches ou Tab : tout fait défiler. Elle dérive doucement au repos.
+// [1] Galerie des projets : bande horizontale infinie, immobile tant qu'on ne la manipule pas.
+// Glisser, molette horizontale, flèches ou Tab : tout fait défiler.
 export default function ProjectGallery() {
   const viewportRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLUListElement>(null)
@@ -40,7 +42,6 @@ export default function ProjectGallery() {
     if (!viewport || !track) return
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let setWidth = 0, offset = 0, target = 0, frame = 0
-    let paused = false, visible = true, hovered = false
     let drag: { x: number, start: number, last: number, time: number, velocity: number, moved: boolean, id: number } | null = null
     let suppressClick = false
 
@@ -52,7 +53,6 @@ export default function ProjectGallery() {
       while (offset > 0) { offset -= setWidth; target -= setWidth }
     }
     const render = () => {
-      if (!reduced && !paused && !hovered && !drag && visible) target -= DRIFT
       offset += (target - offset) * (reduced ? 1 : EASE)
       wrap()
       track.style.transform = `translate3d(${offset - setWidth}px,0,0)`
@@ -101,20 +101,14 @@ export default function ProjectGallery() {
     }
     // Au clavier, le projet qui reçoit le focus est ramené au centre.
     const onFocusIn = (event: FocusEvent) => {
-      paused = true
       const item = (event.target as HTMLElement).closest('.gallery__item') as HTMLElement | null
       if (!item) return
       viewport.scrollLeft = 0
       const box = item.getBoundingClientRect(), frameBox = viewport.getBoundingClientRect()
       target += (frameBox.left + frameBox.width / 2) - (box.left + box.width / 2)
     }
-    const onFocusOut = (event: FocusEvent) => { if (!viewport.contains(event.relatedTarget as Node)) paused = false }
-    const onEnter = () => { hovered = true }
-    const onLeave = () => { hovered = false }
     control.current.step = direction => { target += direction * itemStep() }
 
-    const visibility = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting })
-    visibility.observe(viewport)
     const resize = new ResizeObserver(measure)
     resize.observe(track)
     measure()
@@ -125,13 +119,9 @@ export default function ProjectGallery() {
     viewport.addEventListener('click', onClick, true)
     viewport.addEventListener('wheel', onWheel, { passive: false })
     viewport.addEventListener('focusin', onFocusIn)
-    viewport.addEventListener('focusout', onFocusOut)
-    viewport.addEventListener('pointerenter', onEnter)
-    viewport.addEventListener('pointerleave', onLeave)
     frame = requestAnimationFrame(render)
     return () => {
       cancelAnimationFrame(frame)
-      visibility.disconnect()
       resize.disconnect()
       viewport.removeEventListener('pointerdown', onPointerDown)
       viewport.removeEventListener('pointermove', onPointerMove)
@@ -140,16 +130,13 @@ export default function ProjectGallery() {
       viewport.removeEventListener('click', onClick, true)
       viewport.removeEventListener('wheel', onWheel)
       viewport.removeEventListener('focusin', onFocusIn)
-      viewport.removeEventListener('focusout', onFocusOut)
-      viewport.removeEventListener('pointerenter', onEnter)
-      viewport.removeEventListener('pointerleave', onLeave)
     }
   }, [])
 
-  return <div className="gallery">
+  return <div className={`gallery gallery--${MEDAL_TONE}`}>
     <div className="gallery__viewport" ref={viewportRef}>
       <ul className="gallery__track" ref={trackRef} aria-label="Projets">
-        {Array.from({ length: COPIES }, (_, copy) => PROJECTS.map(project => <Tile key={`${copy}-${project.id}`} project={project} copy={copy} />))}
+        {Array.from({ length: COPIES }, (_, copy) => PROJECTS.map((project, index) => <Tile key={`${copy}-${project.id}`} project={project} index={index} copy={copy} />))}
       </ul>
     </div>
     <div className="gallery__controls">

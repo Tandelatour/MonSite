@@ -1,34 +1,52 @@
 /* [1] Bande de la galerie : fondue sur les bords, saisissable à la main. */
 .gallery { position:relative; width:100%; }
-.gallery__viewport { overflow:hidden; padding-block:1.5rem 2rem; cursor:grab; touch-action:pan-y; user-select:none; -webkit-user-select:none;
-  -webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent); mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent); }
+.gallery__viewport { overflow:hidden; padding-block:1.5rem 2.5rem; cursor:grab; touch-action:pan-y; user-select:none; -webkit-user-select:none;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); }
 .gallery__viewport.is-dragging { cursor:grabbing; }
 .gallery__track { display:flex; width:max-content; margin:0; padding:0; list-style:none; will-change:transform; }
-.gallery__item { container-type:inline-size; flex:none; width:clamp(220px,22vw,300px); padding-inline:clamp(.8rem,1.4vw,1.4rem); }
+.gallery__item { flex:none; width:clamp(260px,26vw,380px); padding-inline:clamp(.9rem,1.4vw,1.4rem); box-sizing:content-box; }
 
-/* [2] Une tuile en ogive, comme les stèles : le marbre du projet et son emblème, en gris ;
-   la couleur revient au survol ou au focus. L'ombre est portée par le cadre (le masque la couperait). */
-.gallery__link { display:grid; gap:.35rem; color:inherit; text-decoration:none; -webkit-user-drag:none; }
-.gallery__frame { display:block; filter:drop-shadow(0 22px 26px #0000008c); transition:filter .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
-.gallery__tile { position:relative; display:grid; place-items:center; height:calc(100cqw * 1.36); padding-top:28cqw;
-  background:radial-gradient(ellipse 80% 60% at 50% 45%,#ffffff0d,transparent 70%),var(--marble,var(--brand-deep)) center / cover no-repeat,var(--brand-deep);
-  -webkit-mask:var(--crown) top center / 100% calc(71.25cqw + 1px) no-repeat, linear-gradient(#000 0 0) bottom center / 84.69% calc(100% - 71.25cqw) no-repeat;
-  mask:var(--crown) top center / 100% calc(71.25cqw + 1px) no-repeat, linear-gradient(#000 0 0) bottom center / 84.69% calc(100% - 71.25cqw) no-repeat;
-  filter:grayscale(1) brightness(.82); transition:filter .7s ease; }
-.gallery__tile .emblem { width:44cqw; margin:0; }
-.gallery__tile .emblem--logo { width:52cqw; }
-.gallery__link:hover .gallery__frame, .gallery__link:focus-visible .gallery__frame { transform:translateY(-6px); filter:drop-shadow(0 30px 30px #000000a6) drop-shadow(0 0 26px color-mix(in srgb,var(--brand-glow) 40%,transparent)); }
-.gallery__link:hover .gallery__tile, .gallery__link:focus-visible .gallery__tile { filter:none; }
-.gallery__link:focus-visible { outline:2px solid #efd28a; outline-offset:6px; }
-/* Écrans tactiles : pas de survol, les couleurs restent visibles. */
-@media (hover:none) { .gallery__tile { filter:none; } }
-.gallery__title { margin-top:1rem; text-align:center; color:var(--bone); font:600 clamp(1.3rem,1.8vw,1.65rem)/1.1 'Cormorant Garamond',serif; }
-.gallery__kind { text-align:center; color:var(--muted); font:500 .7rem Cinzel,serif; letter-spacing:.16em; text-transform:uppercase; }
+/* [2] Tuile : cadre d'un pixel aux repères d'angle, rosace en aplat, lueur discrète. Rien ne bouge au repos ;
+   au survol, le cadre et la lueur prennent la couleur du projet. */
+.gallery__link { --ease:cubic-bezier(.22,.61,.24,1); display:block; color:inherit; text-decoration:none; -webkit-user-drag:none; }
+.gallery__card { --line:#ffffff1a; --mark:#ffffff59; --tick:14px; --glow:color-mix(in srgb,var(--brand-accent) 30%,transparent);
+  position:relative; display:grid; place-items:center; aspect-ratio:1; container-type:inline-size; border:1px solid var(--line);
+  background:
+    linear-gradient(var(--mark),var(--mark)) top left / var(--tick) 1px, linear-gradient(var(--mark),var(--mark)) top left / 1px var(--tick),
+    linear-gradient(var(--mark),var(--mark)) top right / var(--tick) 1px, linear-gradient(var(--mark),var(--mark)) top right / 1px var(--tick),
+    linear-gradient(var(--mark),var(--mark)) bottom left / var(--tick) 1px, linear-gradient(var(--mark),var(--mark)) bottom left / 1px var(--tick),
+    linear-gradient(var(--mark),var(--mark)) bottom right / var(--tick) 1px, linear-gradient(var(--mark),var(--mark)) bottom right / 1px var(--tick),
+    #0a0908;
+  background-repeat:no-repeat; transition:border-color .6s var(--ease); }
+.gallery__tag { position:absolute; top:1rem; left:1.1rem; color:var(--muted); font:500 .66rem/1 Manrope,sans-serif; letter-spacing:.22em; }
+.gallery__tag--end { left:auto; right:1.1rem; }
+
+/* La lueur est portée par le halo, parent de la rosace : le masque la couperait. */
+.gallery__halo { position:absolute; inset:16%; filter:drop-shadow(0 0 12px var(--glow)); transition:filter .6s var(--ease); }
+.gallery__medal { position:absolute; inset:0; background:color-mix(in oklab,var(--brand) 85%,#fff);
+  -webkit-mask:url('/media/masque-rosace-symetrique.svg') center / 100% 100% no-repeat; mask:url('/media/masque-rosace-symetrique.svg') center / 100% 100% no-repeat; }
+.gallery__emblem { position:relative; display:grid; place-items:center; width:26cqw; pointer-events:none; }
+.gallery__emblem .emblem { width:100%; margin:0; }
+.gallery__emblem .emblem--logo { width:118%; }
+.gallery__emblem .emblem__mark { filter:none; }
+.gallery__emblem .emblem__initial { color:#f6f1e6; font-size:20cqw; opacity:1; text-shadow:none; }
+
+/* Variante sombre : rosace noire, la couleur du projet n'existe plus que dans son contour lumineux. */
+.gallery--dark .gallery__medal { background:#0a0908; }
+.gallery--dark .gallery__halo { filter:drop-shadow(0 0 .7px var(--brand-accent)) drop-shadow(0 0 10px var(--glow)); }
+
+.gallery__title { display:block; margin-top:1.1rem; color:var(--bone); font:500 clamp(1.45rem,1.9vw,1.85rem)/1.1 'Cormorant Garamond',serif; transition:color .6s var(--ease); }
+.gallery__kind { display:block; margin-top:.4rem; color:var(--muted); font:500 .66rem/1.5 Manrope,sans-serif; letter-spacing:.22em; text-transform:uppercase; }
+
+.gallery__link:hover .gallery__card, .gallery__link:focus-visible .gallery__card { --mark:var(--brand-accent); border-color:color-mix(in srgb,var(--brand-accent) 35%,transparent); }
+.gallery__link:hover .gallery__card, .gallery__link:focus-visible .gallery__card { --glow:color-mix(in srgb,var(--brand-accent) 50%,transparent); }
+.gallery__link:hover .gallery__title, .gallery__link:focus-visible .gallery__title { color:#fff; }
+.gallery__link:focus-visible { outline:none; }
 
 .gallery__controls { display:flex; justify-content:center; gap:.8rem; }
 .gallery__controls button { display:grid; width:2.8rem; height:2.8rem; place-items:center; border:1px solid #c99b4259; background:transparent; color:#efd28a; font-size:1rem; transition:border-color .3s ease, background .3s ease; }
 .gallery__controls button:hover { border-color:#efd28a; background:#c99b421a; }
 
 @media (prefers-reduced-motion:reduce) {
-  .gallery__tile { transition:none; }
+  .gallery__card, .gallery__title { transition:none; }
 }
