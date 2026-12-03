@@ -43,7 +43,8 @@ function useGlitchBursts() {
 
 const ROLE = 'Développeur logiciel, un œil de graphiste, reconstituteur le week-end.'
 
-// Petit gag à l'arrivée sur l'accueil, une seule fois par visite : « Skyblog », on se reprend, puis « Portfolio ».
+// Petit gag en trois actes à l'arrivée sur l'accueil, une seule fois par visite :
+// « Skyblog · Nantes · France », puis « Ah non… Skyblog, ça fait pas pro. », et enfin « Portfolio · Nantes · France ».
 // Il attend la fin de l'intro pour être vu.
 let kickerGagPlayed = false
 function HeroKicker() {
@@ -52,7 +53,7 @@ function HeroKicker() {
   const final = `Portfolio · ${PROFILE.location} · France`
   useEffect(() => { if (playing && entered) kickerGagPlayed = true }, [playing, entered])
   return <p className="nave__kicker" aria-label={final}><span aria-hidden="true">
-    {!playing ? final : entered && <TextType text={['Skyblog… ah non, merde, ça fait pas pro', final]} typingSpeed={55} deletingSpeed={25} pauseDuration={1300} initialDelay={400} hideCursorWhenDone cursorCharacter="_" />}
+    {!playing ? final : entered && <TextType text={[`Skyblog · ${PROFILE.location} · France`, 'Ah non… Skyblog, ça fait pas pro.', final]} typingSpeed={75} deletingSpeed={40} pauseDuration={2200} initialDelay={600} hideCursorWhenDone cursorCharacter="_" />}
   </span></p>
 }
 
