@@ -47,13 +47,15 @@ const ROLE = 'Développeur logiciel, un œil de graphiste, reconstituteur le wee
 // « Skyblog · Nantes · France », puis « Ah non… Skyblog, ça fait pas pro. », et enfin « Portfolio · Nantes · France ».
 // Il attend la fin de l'intro pour être vu.
 let kickerGagPlayed = false
+// TextType n'a qu'une seule pause : ces espaces insécables, tapés sans se voir, laissent « ça fait pas pro » affiché un peu plus longtemps (~0,8 s).
+const LINGER = '\u00a0'.repeat(20)
 function HeroKicker() {
   const entered = useHasEntered()
   const [playing] = useState(() => !kickerGagPlayed && !SEEN_THIS_SESSION && !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const final = `Portfolio · ${PROFILE.location} · France`
   useEffect(() => { if (playing && entered) kickerGagPlayed = true }, [playing, entered])
   return <p className="nave__kicker" aria-label={final}><span aria-hidden="true">
-    {!playing ? final : entered && <TextType text={[`Skyblog · ${PROFILE.location} · France`, 'Ah non… Skyblog, ça fait pas pro.', final]} typingSpeed={75} deletingSpeed={40} pauseDuration={2200} initialDelay={600} hideCursorWhenDone cursorCharacter="_" />}
+    {!playing ? final : entered && <TextType text={[`Skyblog · ${PROFILE.location} · France`, 'Ah non… Skyblog, ça fait pas pro.' + LINGER, final]} typingSpeed={40} deletingSpeed={20} pauseDuration={1000} initialDelay={400} hideCursorWhenDone cursorCharacter="_" />}
   </span></p>
 }
 
