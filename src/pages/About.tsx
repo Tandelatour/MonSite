@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useSyncExternalStore } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { CV, HOME, PROFILE } from '../config/content'
+import { CV, PROFILE } from '../config/content'
 import RelicViewer from '../components/goth/RelicViewer'
 import type { RelicPose } from '../components/goth/RelicViewer'
 import { ChapterHeading, Reveal } from '../components/goth/Reveal'
@@ -92,7 +92,7 @@ function AboutCopy() {
   return <>
     <AboutTitle />
     <p className="eyebrow">Développement · création · histoire</p>
-    <h3 data-seq="hook">{HOME.about.hook[0]}<br /><em>{HOME.about.hook[1]}</em></h3>
+    <h3 data-seq="hook">{PROFILE.aboutHook[0]}<br /><em>{PROFILE.aboutHook[1]}</em></h3>
     <div className="relic-seq__body" data-seq="body">{PROFILE.about.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
   </>
 }
@@ -102,8 +102,8 @@ function Journey() {
     <ChapterHeading numeral="II" title="Parcours" id="cv-title" />
     <p className="relic-seq__lead">J’ai appris à écouter les gens avant d’apprendre à coder. Ça me sert encore tous les jours.</p>
     <ol className="journey__milestones journey__milestones--night">
-      <li><Reveal distance={20}><p>Depuis 2024</p><strong>ELA Software</strong><small>Développement, support & produit</small></Reveal></li>
-      <li><Reveal distance={20} delay={.12}><p>2023</p><strong>ENI Nantes</strong><small>Développement web & mobile</small></Reveal></li>
+      <li><Reveal distance={20}><p>Depuis 2024</p><strong>ELA Software</strong><small>Développement, support logiciel</small></Reveal></li>
+      <li><Reveal distance={20} delay={.12}><p>2022–2023</p><strong>ENI Nantes</strong><small>Développement web & mobile</small></Reveal></li>
       <li><Reveal distance={20} delay={.24}><p>2013 — 2022</p><strong>Arts appliqués</strong><small>Graphisme, dessin, évènementiel</small></Reveal></li>
     </ol>
     <div className="timeline-grid"><Timeline title="Expérience" items={CV.experience} /><Timeline title="Formation" items={CV.education} /></div>

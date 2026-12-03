@@ -3,17 +3,15 @@ export const PROFILE = {
   name: 'Tan Latour',
   email: 'tandelatour@gmail.com',
   location: 'Nantes',
-  welcome: ['Moi c’est Tan, développeur logiciel. La journée, je code chez ELA Software. Le soir… je code aussi (oui, je sais). Et quand il reste du temps, je dessine, je joue de la guitare ou j’enfile une cotte de mailles. Ce site range un peu tout ça au même endroit.'],
+  welcome: ['Moi, c’est Tan. La journée, je développe des applications et je fais du support technique logiciel chez ELA Software. Le soir… je continue à fabriquer des trucs. Ça peut être une appli, un site, un projet de couture ou d’artisanat. Depuis peu, je me suis aussi mis à l’électronique. Quand je décroche du clavier, je joue de la guitare, je dessine, je fais du jeu de rôle ou je joue aux jeux vidéo. Et je fais de la reconstitution historique depuis 2009.'],
   about: [
-    'Bonjour, moi c’est Tan. Je suis développeur logiciel, j’ai passé la trentaine et je vis près de Nantes.',
-    'L’informatique, j’ai toujours été à l’aise avec. Mon premier PC, c’est ma grand-mère qui me l’a offert, et je crois que tout part un peu de là. Avant d’en faire mon métier, j’ai quand même eu quelques vies : des études de graphisme en Belgique, des années à dessiner pour les autres, et de l’animation d’évènements.',
-    'En 2023, j’ai sauté le pas avec l’ENI de Nantes et le titre de Développeur Web & Web Mobile. Depuis août 2024, je suis développeur et technicien support chez ELA Software, où je travaille en C# et en React, sur des API et des microservices.',
-    'Je ne fais pas que coder : je participe à la conception des projets et à l’analyse du besoin, et je parle souvent avec les clients pour faire évoluer le produit. Petit à petit, je me retrouve à jouer un peu le rôle de responsable produit. Et franchement, c’est en discutant avec les utilisateurs qu’on comprend ce qui marche vraiment.',
-    'Et le soir, je continue. Ça fait des mois que j’enchaîne les projets perso : certains sont exposés ici, d’autres sont encore sur l’établi. C’est là que je teste, que je casse et que j’apprends le plus.',
-    'De mes autres vies, je garde un œil pour les interfaces, et l’habitude de bien comprendre ce que les gens veulent avant de me lancer.',
-    'À côté, je fais de la reconstitution médiévale avec l’Alliance des Lions d’Anjou, je lance des dés vingt autour d’une table de jeu de rôle, je joue aux jeux vidéo et je gratte la guitare.',
-    'Rien de tout ça ne s’est fait seul : des profs, des collègues, des amis et ma famille m’ont appris énormément. Faites le tour, prenez votre temps.',
+    'Moi, c’est Tan. Je vis à Nantes et je fais du dev et du support chez ELA Software depuis août 2024. Je bosse sur un logiciel métier en C# (.NET 10) côté back et en TypeScript avec React côté front. J’ai aussi eu l’occasion de suivre une formation en IA. Dans l’équipe, on utilise pas mal Claude. De mon côté, j’utilise aussi Codex et je teste des modèles locaux avec Ollama.',
+    'Une partie de ma journée se passe au téléphone ou par mail avec les clients. Ils me racontent ce qui coince ou ce qui leur manque. Ça me donne des pistes pour corriger un bug et, parfois, une idée d’amélioration à creuser avec mon responsable. Et franchement, j’aime bien quand un client retrouve dans une nouvelle version un truc dont on avait parlé ensemble.',
+    'J’ai eu mon premier ordi à 12 ans, et je crois que tout part un peu de là. Avant de me lancer dans le dev, j’ai étudié le graphisme en Belgique, fait du tatouage et bossé dans l’événementiel. J’imaginais les thèmes, j’engageais les prestataires et j’assurais aussi l’animation le jour J. En 2023, j’ai sauté le pas avec une formation en développement web à l’ENI de Nantes. Du graphisme, j’ai gardé le goût des interfaces et l’habitude de dessiner mes idées avant de me lancer.',
+    'Le soir, je bricole des projets perso. Ça peut être une appli, un site, un projet de couture ou, depuis peu, de l’électronique. Certains sont ici, d’autres sont encore sur l’établi. Quand je lâche le clavier, je dessine, je gratte la guitare ou je lance des dés à vingt faces autour d’une table. Je fais aussi de la reconstitution médiévale depuis 2009.',
   ],
+  /** Accroche de la page À propos. */
+  aboutHook: ['Du dev avant tout,', 'et pas mal de choses autour.'],
 }
 
 // Couleurs d'un projet : relevées sur son logo, elles teintent sa stèle de marbre et sa page.
@@ -50,7 +48,7 @@ export const PROJECTS: Project[] = [
     id: 'site-perso', title: 'Ce site', kind: 'Portfolio · refonte', year: '2026',
     // Couleurs du site lui-même : marbre noir, veines et accents d'or.
     brand: { logo: '/media/logos/tan-latour.svg', deep: '#0a0705', tint: '#5c4426', vein: '#efd28a', accent: '#c99b42', glow: '#8a6427', edge: '#140e08', seed: 13 },
-    summary: 'Mon portfolio, repris de zéro. Vous êtes dessus.',
+    summary: 'Ça peut paraître étrange de parler de mon site sur mon site, mais j’avais envie de le faire parce qu’il montre le chemin que j’ai parcouru.',
     description: 'Mon premier portfolio tournait sous WordPress. Il faisait le travail, mais il ressemblait à beaucoup d’autres et ne disait pas grand-chose de moi. Je l’ai refait en React, avec une direction plus personnelle.',
     links: [], tags: ['React, TypeScript', 'Vite', 'Three.js', 'GSAP, Motion', 'React Bits'],
     caseStudy: {
@@ -61,7 +59,7 @@ export const PROJECTS: Project[] = [
         'Donner du mouvement avec GSAP et Motion, et un buste en 3D avec Three.js.',
         'Garder le site léger : images en WebP, et la 3D chargée pendant l’intro.',
       ],
-      outcome: 'Le fond n’a pas tellement changé, la façon de le raconter, si. Les captures ci-dessous mettent l’ancienne version à côté de la nouvelle.',
+      outcome: 'Le fond n’a pas tellement changé. La façon de le raconter, si. Les captures ci-dessous mettent l’ancienne version à côté de la nouvelle.',
     },
     beforeAfter: [
       { label: 'Accueil', before: '/media/projects/site-perso/avant-accueil.webp', after: '/media/projects/site-perso/apres-accueil.webp' },
@@ -74,7 +72,7 @@ export const PROJECTS: Project[] = [
     id: 'pixels-coffee', title: 'Pixels Coffee', kind: 'Site vitrine · coffee shop', year: '2025',
     // Couleurs relevées sur le logo : ciel bleu, tasse blanche, lettres caramel et chocolat.
     brand: { logo: '/media/logos/pixels-coffee.png', wordmark: true, deep: '#07111a', tint: '#3c8fb8', vein: '#f3d8a8', accent: '#e0a861', glow: '#5fb6de', edge: '#0b1a24', seed: 31 },
-    summary: 'Le site d’un coffee shop geek à Nantes, aujourd’hui fermé.',
+    summary: 'Le site d’un coffee shop geek à Nantes.',
     description: 'Pixels Coffee, c’était un café pop culture à Nantes : du pixel art partout, des recettes clins d’œil aux jeux vidéo et aux mangas, et des ateliers créatifs. J’ai monté leur site vitrine avec WordPress et Elementor : le lieu, la carte, les avis et les infos pratiques, dans l’esprit rétro du logo. Le café a fermé depuis, mais j’aimais bien ce projet.',
     links: [], tags: ['CMS : WordPress', 'Plugins : Elementor', 'Site Kit by Google'],
   },
@@ -90,32 +88,47 @@ export const PROJECTS: Project[] = [
     id: 'bookydou', title: 'BookyDou', kind: 'Application de gestion de livres', year: '2023',
     // Couleurs relevées sur le logo : fond chartreuse, livres crème, vert profond et vert feuille.
     brand: { logo: '', wordmark: true, deep: '#0b0b05', tint: '#8f8e3a', vein: '#e9e9a8', accent: '#cfcf5a', glow: '#a5a350', edge: '#151407', seed: 23 },
-    summary: 'Mon premier vrai projet, né pendant mon stage.',
+    summary: 'Un projet né pendant mon stage.',
     description: 'Une application pour gérer sa collection de livres, sans prise de tête. On se crée un profil, on cherche un livre par son ISBN, et il rejoint sa bibliothèque. Pour la suite, j’aimerais ajouter le partage de collections et des recommandations de lecture.',
     links: [{ label: 'gitlab.com/Tandelatour/bookydou', href: 'https://gitlab.com/Tandelatour/bookydou' }], tags: ['MySQL', 'C#, HTML, CSS, JavaScript', 'ASP.NET Core', 'GitLab', 'Google Books API', 'Tesseract', 'jQuery'],
   },
   {
-    id: 'plugin-asso', title: 'Plugin asso', kind: 'Plugin · association', year: 'À venir', draft: true,
+    id: 'plugin-asso', title: 'Plugin WP de gestion de contrats', kind: 'Plugin · association', year: 'À venir', draft: true,
     brand: { logo: '', deep: '#0a0705', tint: '#6b4a1f', vein: '#e3bc62', accent: '#c99b42', glow: '#8a6427', edge: '#140e08', seed: 41 },
-    summary: 'Contenu à venir.', description: '', links: [], tags: [],
+    summary: 'Un plugin WordPress pour garder les coordonnées des clients, suivre les prestations de mon asso et générer les devis, contrats et factures.',
+    description: 'Quand je m’occupais de la prospection pour mon asso de reconstitution, je cherchais des dates de campement et je suivais les prestations. Pour préparer les documents, on reprenait des fichiers Word à la main. J’ai donc développé un petit plugin WordPress qui regroupe les coordonnées des clients et les informations de chaque prestation. Depuis la fiche d’une prestation, on peut générer le devis, le contrat et la facture. L’idée, c’était de passer moins de temps à recopier les documents, d’éviter les coquilles de copier-coller et de voir rapidement où on en est pour chaque date.',
+    links: [], tags: [],
   },
   {
     id: 'le-hameau', title: 'Le Hameau', kind: 'Projet en cours', year: 'À venir', draft: true,
     brand: { logo: '', deep: '#09090a', tint: '#4d4741', vein: '#d8cfc2', accent: '#b9ab98', glow: '#5c544b', edge: '#121111', seed: 57 },
-    summary: 'Contenu à venir.', description: '', links: [], tags: [],
+    summary: 'Un petit jeu 2D à l’ambiance douce et nostalgique, en cours de prototypage sous Unity pour PC et mobile.',
+    description: 'Le Hameau est un jeu 2D que je développe avec Unity, pour PC et mobile. J’ai envie d’en faire un jeu réconfortant, avec un petit côté nostalgique. Pour l’instant, je rédige le cahier des charges, je travaille sur les visuels et je teste mes premières idées dans un prototype. J’aimerais faire jouer mes proches d’ici quelques mois et m’appuyer sur leurs retours pour continuer à faire évoluer le jeu.',
+    links: [], tags: [],
   },
 ]
 
 export const CV = {
   experience: [
-    { period: 'Depuis août 2024', title: 'Développeur et Technicien Support', organisation: 'ELA Software', details: ['Développement C# et React', 'API et microservices', 'Conception de projet et analyse du besoin', 'Support utilisateurs, échanges réguliers avec les clients', 'Suivi et amélioration du produit, rôle proche du responsable produit', 'DevExpress, PostgreSQL'] },
-    { period: 'De mai à juin 2023', title: 'Stage Développement', organisation: 'Chez un Développeur Freelance', details: ['Création du projet professionnel Bookydou en C# avec ASP.NET', 'Base de données MySQL, hébergée chez Hostinger (mutualisé)'] },
-    { period: 'De mai 2017 à 2022', title: 'Artiste Tatoueur', organisation: '', details: ['Conseil et accompagnement clients', 'Conception de projets, dessins et réalisation de tatouages'] },
-    { period: 'De 2015 à 2021', title: 'Coordinateur d’Événements et Animateur', organisation: '', details: ['Organisation des animations et gestion des équipes'] },
+    { period: 'Depuis août 2024', title: 'Développeur logiciel et technicien support', organisation: 'ELA Software', details: [
+      'Développement en C# (.NET 10) côté back et en TypeScript avec React côté front',
+      'API et microservices',
+      'Conception de projets et analyse des besoins',
+      'Support aux utilisateurs et échanges réguliers avec les clients',
+      'Suivi et amélioration du produit',
+      'DevExpress, PostgreSQL',
+      'TanStack Router et TanStack Query (React Query)',
+      'Accompagnement des utilisateurs dans la prise en main et l’utilisation du logiciel, avec suivi des demandes dans Zendesk',
+      'Mise en place de procédures et rédaction de documentation',
+      'Outils IA pour le dev · Claude, Codex et modèles locaux avec Ollama',
+    ] },
+    { period: 'De mai à juin 2023', title: 'Stage en développement', organisation: 'Chez un développeur freelance', details: ['Création du projet professionnel BookyDou en C# avec ASP.NET', 'Base de données MySQL, hébergée chez Hostinger (mutualisé)'] },
+    { period: 'De mai 2017 à 2022', title: 'Artiste tatoueur', organisation: '', details: ['Conseil et accompagnement des clients', 'Conception de projets, dessins et réalisation de tatouages'] },
+    { period: 'De 2015 à 2021', title: 'Coordinateur et animateur événementiel', organisation: '', details: ['Organisation des animations et gestion des équipes'] },
   ],
   education: [
     { period: 'De novembre 2022 à juin 2023', title: 'Formation Développeur Web et Web Mobile', organisation: 'ENI École Informatique – Nantes', details: ['Titre RNCP de niveau 5 reconnu par l’État (Bac +2)'] },
-    { period: 'Juillet 2021 (France), Mai 2017 (Belgique)', title: 'Formation en Hygiène et Salubrité', organisation: 'Tatouage, piercing et maquillage permanent', details: [] },
+    { period: 'Juillet 2021 (France), mai 2017 (Belgique)', title: 'Formation en hygiène et salubrité', organisation: 'Tatouage, piercing et maquillage permanent', details: [] },
     { period: 'De 2013 à 2016', title: 'Études Supérieures à La HEPH – Condorcet', organisation: 'St-Ghislain, Belgique · Section Arts appliqués, option Graphisme', details: [] },
     { period: '2011', title: 'CESS – ETH à St-Ghislain', organisation: 'Section Arts Plastiques, technique de qualification', details: [] },
   ],
@@ -124,7 +137,7 @@ export const CV = {
 // Accueil : un résumé de chaque chapelle, qui renvoie vers la page complète.
 export const HOME = {
   about: {
-    hook: ['Du code avant tout,', 'et pas mal de choses autour.'],
+    hook: ['Du dev,', 'mais pas que !'],
     facets: [
       { title: 'Le développeur', text: 'C#, React, API et microservices. Le jour chez ELA Software, le soir sur mes projets perso. J’essaie de faire des choses simples et solides.' },
       { title: 'L’œil en plus', text: 'Graphisme et dessin. J’ai gardé l’habitude de dessiner avant de construire, et ça aide pour les interfaces.' },
@@ -133,6 +146,6 @@ export const HOME = {
   },
   contact: {
     title: 'Une quête à proposer ?',
-    lead: 'Un projet, une question ou juste l’envie d’échanger : écrivez-moi, je réponds.',
+    lead: 'Un projet, une question ou juste l’envie d’échanger ? Écrivez-moi, je vous répondrai avec plaisir.',
   },
 }

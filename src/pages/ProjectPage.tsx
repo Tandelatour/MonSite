@@ -58,7 +58,7 @@ export default function ProjectPage({ slug }: { slug?: string }) {
           ? <ol>{(story[key] as string[]).map(step => <li key={step}>{step}</li>)}</ol>
           : <p>{story[key]}</p>}
       </Reveal>)}
-      {(project.draft || !project.caseStudy) && <Reveal className="case__note">
+      {((project.draft && !project.description) || (!project.draft && !project.caseStudy)) && <Reveal className="case__note">
         <p>{project.draft ? 'Ce projet est encore sur l’établi. Contenu à venir.' : 'J’écris encore l’histoire de ce projet : la démarche, les choix techniques et des captures arrivent bientôt.'}</p>
       </Reveal>}
     </div>

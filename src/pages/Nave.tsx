@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { hrefOf } from '../app/router'
-import { HOME, PROFILE, PROJECTS } from '../config/content'
+import { HOME, PROFILE } from '../config/content'
 import { CODE_GLYPHS } from '../config/navigation'
 import { Reveal } from '../components/goth/Reveal'
 import DecryptedText from '../components/reactbits/DecryptedText'
@@ -42,16 +42,14 @@ function useGlitchBursts() {
 
 export default function Nave() {
   const glitching = useGlitchBursts()
-  const published = PROJECTS.filter(project => !project.draft).length
-  const drafts = PROJECTS.length - published
 
   return <>
   <section className="nave" aria-labelledby="nave-title">
 
     <header className="nave__title">
-      <p className="nave__kicker">Portfolio · {PROFILE.location} · France</p>
+      <p className="nave__kicker">{PROFILE.name} · {PROFILE.location} · France</p>
       <h1 id="nave-title" className={`glitch ${glitching ? 'is-glitching' : ''}`} data-text={PROFILE.name}>{PROFILE.name}</h1>
-      <p className="nave__motto"><DecryptedText text="Chevalier du code" animateOn="view" sequential revealDirection="center" speed={70} characters={CODE_GLYPHS} encryptedClassName="glyph--encrypted" /></p>
+      <p className="nave__motto"><DecryptedText text="TechnoChevalier" animateOn="view" sequential revealDirection="center" speed={70} characters={CODE_GLYPHS} encryptedClassName="glyph--encrypted" /></p>
       <span className="nave__rule" aria-hidden="true">✦</span>
       <p className="nave__role"><TextType text="Développeur logiciel, un œil de graphiste, reconstituteur le week-end." typingSpeed={38} initialDelay={900} cursorCharacter="_" /></p>
     </header>
@@ -80,7 +78,7 @@ export default function Nave() {
   {/* III. Projets : la galerie infinie. */}
   <section className="nave-works" aria-labelledby="works-title">
     <Reveal distance={24}><BandHead kicker="III · Projets" title="La collection" id="works-title">
-      <p className="band__lead">{published} projets présentés{drafts > 0 && `, ${drafts} encore sur l’établi`}. Glissez la galerie, ouvrez une pièce.</p>
+      <p className="band__lead">Ici, je partage mes projets informatiques, des travaux plus anciens, des costumes et d’autres réalisations dont j’ai envie de parler.</p>
       <a className="relic__link" href={hrefOf('projects')}>Tous les projets<b aria-hidden="true">→</b></a>
     </BandHead></Reveal>
     <ProjectGallery />

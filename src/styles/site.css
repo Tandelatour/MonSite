@@ -161,8 +161,9 @@ img { display:block; max-width:100%; }
   .relic-seq__sticky { position:relative; display:block; height:auto; padding:2.6rem 0 0; overflow:visible; }
   .relic-seq__cue { display:none; }
   .journey__milestones.journey__milestones--night li + li { padding-left:0; }
-  .relic-seq .relic-seq__about { position:relative; top:auto; right:auto; width:auto; margin:0 1.25rem; padding-bottom:1rem; }
-  .relic-seq__cv { width:auto; padding:4.5rem 1.25rem 5rem; background:none; }
+  /* Fond noir derrière les textes, pour qu'ils restent lisibles par-dessus le buste. */
+  .relic-seq .relic-seq__about { position:relative; top:auto; right:auto; width:auto; margin:0 1.25rem; padding:1.25rem; background:#080604e6; }
+  .relic-seq__cv { width:auto; padding:4.5rem 1.25rem 5rem; background:#080604e6; }
   .relic-seq__cv::before { content:none; }
   .relic-seq__cv .chapter__title, .relic-still .chapter__title { font-size:clamp(3.2rem,16vw,4.6rem); }
   .relic-still__split { grid-template-columns:1fr; }
