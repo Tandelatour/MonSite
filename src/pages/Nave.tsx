@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { hrefOf } from '../app/router'
-import { useHasEntered } from '../app/entered'
+import { SEEN_THIS_SESSION, useHasEntered } from '../app/entered'
 import { HOME, PROFILE } from '../config/content'
 import { CODE_GLYPHS } from '../config/navigation'
 import { Reveal } from '../components/goth/Reveal'
@@ -41,12 +41,14 @@ function useGlitchBursts() {
   return glitching
 }
 
+const ROLE = 'Développeur logiciel, un œil de graphiste, reconstituteur le week-end.'
+
 // Petit gag à l'arrivée sur l'accueil, une seule fois par visite : « Skyblog », on se reprend, puis « Portfolio ».
 // Il attend la fin de l'intro pour être vu.
 let kickerGagPlayed = false
 function HeroKicker() {
   const entered = useHasEntered()
-  const [playing] = useState(() => !kickerGagPlayed && !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [playing] = useState(() => !kickerGagPlayed && !SEEN_THIS_SESSION && !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const final = `Portfolio · ${PROFILE.location} · France`
   useEffect(() => { if (playing && entered) kickerGagPlayed = true }, [playing, entered])
   return <p className="nave__kicker" aria-label={final}><span aria-hidden="true">
@@ -63,9 +65,9 @@ export default function Nave() {
     <header className="nave__title">
       <HeroKicker />
       <h1 id="nave-title" className={`glitch ${glitching ? 'is-glitching' : ''}`} data-text={PROFILE.name}>{PROFILE.name}</h1>
-      <p className="nave__motto"><DecryptedText text="TechnoChevalier" animateOn="view" sequential revealDirection="center" speed={70} characters={CODE_GLYPHS} encryptedClassName="glyph--encrypted" /></p>
+      <p className="nave__motto">{SEEN_THIS_SESSION ? 'TechnoChevalier' : <DecryptedText text="TechnoChevalier" animateOn="view" sequential revealDirection="center" speed={70} characters={CODE_GLYPHS} encryptedClassName="glyph--encrypted" />}</p>
       <span className="nave__rule" aria-hidden="true">✦</span>
-      <p className="nave__role"><TextType text="Développeur logiciel, un œil de graphiste, reconstituteur le week-end." typingSpeed={38} initialDelay={900} cursorCharacter="_" /></p>
+      <p className="nave__role">{SEEN_THIS_SESSION ? ROLE : <TextType text={ROLE} typingSpeed={38} initialDelay={900} cursorCharacter="_" />}</p>
     </header>
   </section>
 
