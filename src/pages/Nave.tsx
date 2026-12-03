@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { hrefOf } from '../app/router'
+import { useHasEntered } from '../app/entered'
 import { HOME, PROFILE } from '../config/content'
 import { CODE_GLYPHS } from '../config/navigation'
 import { Reveal } from '../components/goth/Reveal'
@@ -40,6 +41,19 @@ function useGlitchBursts() {
   return glitching
 }
 
+// Petit gag à l'arrivée sur l'accueil, une seule fois par visite : « Skyblog », on se reprend, puis « Portfolio ».
+// Il attend la fin de l'intro pour être vu.
+let kickerGagPlayed = false
+function HeroKicker() {
+  const entered = useHasEntered()
+  const [playing] = useState(() => !kickerGagPlayed && !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const final = `Portfolio · ${PROFILE.location} · France`
+  useEffect(() => { if (playing && entered) kickerGagPlayed = true }, [playing, entered])
+  return <p className="nave__kicker" aria-label={final}><span aria-hidden="true">
+    {!playing ? final : entered && <TextType text={['Skyblog… ah non, merde, ça fait pas pro', final]} typingSpeed={55} deletingSpeed={25} pauseDuration={1300} initialDelay={400} hideCursorWhenDone cursorCharacter="_" />}
+  </span></p>
+}
+
 export default function Nave() {
   const glitching = useGlitchBursts()
 
@@ -47,8 +61,7 @@ export default function Nave() {
   <section className="nave" aria-labelledby="nave-title">
 
     <header className="nave__title">
-      {/* Petit gag au chargement : « Skyblog », puis on se reprend et on tape « Portfolio ». */}
-      <p className="nave__kicker" aria-label={`Portfolio · ${PROFILE.location} · France`}><span aria-hidden="true"><TextType text={['Skyblog… ah non, merde, ça fait pas pro', `Portfolio · ${PROFILE.location} · France`]} typingSpeed={55} deletingSpeed={25} pauseDuration={1300} hideCursorWhenDone cursorCharacter="_" /></span></p>
+      <HeroKicker />
       <h1 id="nave-title" className={`glitch ${glitching ? 'is-glitching' : ''}`} data-text={PROFILE.name}>{PROFILE.name}</h1>
       <p className="nave__motto"><DecryptedText text="TechnoChevalier" animateOn="view" sequential revealDirection="center" speed={70} characters={CODE_GLYPHS} encryptedClassName="glyph--encrypted" /></p>
       <span className="nave__rule" aria-hidden="true">✦</span>

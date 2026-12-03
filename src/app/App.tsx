@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { pageOf, parseRoute, usePath } from './router'
 import { useDocumentMeta } from './useDocumentMeta'
+import { EnteredContext } from './entered'
 import { CROWN_MASK } from '../components/goth/lancet'
 import { preloadSite } from '../components/goth/preload'
 import ArrivalGate from '../components/intro/ArrivalGate'
@@ -74,7 +75,7 @@ export default function App() {
     <div className="tg" style={{ '--crown': CROWN_MASK } as CSSProperties}>
       <SiteFrame route={shown.id === 'project' ? 'projects' : shown.id}>
         <main id="contenu" ref={mainRef} tabIndex={-1} className={`page page--${pageOf(shown.id)}`}>
-          <Page key={pageKey(shownPath)} slug={shown.slug} />
+          <EnteredContext.Provider value={hasEntered}><Page key={pageKey(shownPath)} slug={shown.slug} /></EnteredContext.Provider>
         </main>
       </SiteFrame>
     </div>
