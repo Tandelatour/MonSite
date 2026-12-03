@@ -1,0 +1,51 @@
+# À chaque push sur main : build du site puis envoi de dist/ sur Hostinger (tanlatour.fr) en FTP.
+# Secrets à définir dans GitHub (Settings → Secrets and variables → Actions) :
+#   FTP_SERVER      ex. ftp.tanlatour.fr (ou l'IP donnée dans hPanel → Fichiers → Comptes FTP)
+#   FTP_USERNAME    utilisateur FTP
+#   FTP_PASSWORD    mot de passe FTP
+#   FTP_SERVER_DIR  dossier du site vu depuis le FTP, avec / final (ex. public_html/ ou domains/tanlatour.fr/public_html/)
+name: Déploiement
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Remplace la détection de secrets de GitLab : bloque si un mot de passe ou une clé a été commité.
+      - name: Détection de secrets
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # L'intro doit être active en production (voir CLAUDE.md).
+      - name: Vérifier que l'intro est activée
+        run: grep -q "const SHOW_ARRIVAL = true" src/app/App.tsx || (echo "SHOW_ARRIVAL est à false dans src/app/App.tsx" && exit 1)
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: yarn
+
+      - run: yarn install --frozen-lockfile
+      - run: yarn build
+
+      - name: Envoi sur Hostinger
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          local-dir: ./dist/

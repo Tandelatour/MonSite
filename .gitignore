@@ -8,7 +8,8 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
-# dist (versionné volontairement)
+# dist : généré par la CI GitHub Actions
+dist
 dist-ssr
 *.local
 
