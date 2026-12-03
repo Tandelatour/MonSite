@@ -56,16 +56,6 @@
 .home-about__hook { margin:1rem 0 0 clamp(-9rem,-7vw,-3rem); color:var(--bone); font:500 clamp(2.8rem,5.2vw,5rem)/.98 'Cormorant Garamond',serif; letter-spacing:-.015em; text-shadow:0 4px 30px #000, 0 0 2px #080604; }
 .home-about__hook em { display:inline-block; margin-left:clamp(1.5rem,5vw,4.5rem); color:var(--gold-light); }
 .home-about__lead { max-width:34rem; margin:1.4rem 0 0; color:#d9cbb3; font-size:clamp(.98rem,1.1vw,1.08rem); line-height:1.75; }
-.facets { width:100%; margin:.2rem 0 0; padding:0; list-style:none; }
-.facets li { border-top:1px solid var(--line); }
-.facets li:last-child { border-bottom:1px solid var(--line); }
-.facets__row { position:relative; display:grid; grid-template-columns:3rem 11rem minmax(0,1fr); align-items:baseline; gap:.4rem 1rem; padding:1.15rem 0; }
-.facets__row::before { content:''; position:absolute; top:-1px; left:0; width:100%; height:1px; background:var(--gold-light); transform:scaleX(0); transform-origin:left; transition:transform .7s cubic-bezier(.6,0,.2,1); }
-.facets li:hover .facets__row::before { transform:scaleX(1); }
-.facets__num { color:var(--gold); font:400 .78rem 'DM Mono',monospace; letter-spacing:.08em; }
-.facets strong { color:var(--bone); font:500 .8rem/1.3 Cinzel,serif; letter-spacing:.16em; text-transform:uppercase; transition:color .4s ease; }
-.facets li:hover strong { color:var(--gold-light); }
-.facets__text { color:var(--muted); font-size:.92rem; line-height:1.6; }
 
 
 /* III. Les œuvres : la galerie des projets. */
@@ -84,7 +74,5 @@
 }
 @media (max-width:620px) {
   .band { padding-inline:1.25rem; }
-  .facets__row { grid-template-columns:2.4rem minmax(0,1fr); }
-  .facets__text { grid-column:2; }
   .nave__role { padding-inline:1rem; }
 }

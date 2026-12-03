@@ -5,8 +5,8 @@ export const PROFILE = {
   location: 'Nantes',
   welcome: ['Moi, c’est Tan. La journée, je développe des applications et je fais du support technique logiciel chez ELA Software. Le soir… je continue à fabriquer des trucs. Ça peut être une appli, un site, un projet de couture ou d’artisanat. Depuis peu, je me suis aussi mis à l’électronique. Quand je décroche du clavier, je joue de la guitare, je dessine, je fais du jeu de rôle ou je joue aux jeux vidéo. Et je fais de la reconstitution historique depuis 2009.'],
   about: [
-    'Moi, c’est Tan. Je vis à Nantes et je fais du dev et du support chez ELA Software depuis août 2024. Je bosse sur un logiciel métier en C# (.NET 10) côté back et en TypeScript avec React côté front. J’ai aussi eu l’occasion de suivre une formation en IA. Dans l’équipe, on utilise pas mal Claude. De mon côté, j’utilise aussi Codex et je teste des modèles locaux avec Ollama.',
-    'Une partie de ma journée se passe au téléphone ou par mail avec les clients. Ils me racontent ce qui coince ou ce qui leur manque. Ça me donne des pistes pour corriger un bug et, parfois, une idée d’amélioration à creuser avec mon responsable. Et franchement, j’aime bien quand un client retrouve dans une nouvelle version un truc dont on avait parlé ensemble.',
+    'Moi, c’est Tan. Je vis à Nantes et je suis développeur chez ELA Software depuis août 2024, avec un peu de support en plus. Je travaille sur un logiciel métier, en C# côté back et en TypeScript avec React côté front. J’ai aussi suivi une formation en IA, et ces outils font maintenant partie du quotidien : Claude au boulot, Codex à côté, et quelques modèles locaux que je teste avec Ollama.',
+    'Il m’arrive aussi d’avoir des clients au téléphone ou par mail. Ils me racontent ce qui coince ou ce qui leur manque. Ça me donne des pistes pour corriger un bug et, parfois, une idée d’amélioration à creuser avec mon responsable. Et franchement, j’aime bien quand un client retrouve dans une nouvelle version un truc dont on avait parlé ensemble.',
     'J’ai eu mon premier ordi à 12 ans, et je crois que tout part un peu de là. Avant de me lancer dans le dev, j’ai étudié le graphisme en Belgique, fait du tatouage et bossé dans l’événementiel. J’imaginais les thèmes, j’engageais les prestataires et j’assurais aussi l’animation le jour J. En 2023, j’ai sauté le pas avec une formation en développement web à l’ENI de Nantes. Du graphisme, j’ai gardé le goût des interfaces et l’habitude de dessiner mes idées avant de me lancer.',
     'Le soir, je bricole des projets perso. Ça peut être une appli, un site, un projet de couture ou, depuis peu, de l’électronique. Certains sont ici, d’autres sont encore sur l’établi. Quand je lâche le clavier, je dessine, je gratte la guitare ou je lance des dés à vingt faces autour d’une table. Je fais aussi de la reconstitution médiévale depuis 2009.',
   ],
@@ -129,7 +129,7 @@ export const CV = {
   education: [
     { period: 'De novembre 2022 à juin 2023', title: 'Formation Développeur Web et Web Mobile', organisation: 'ENI École Informatique – Nantes', details: ['Titre RNCP de niveau 5 reconnu par l’État (Bac +2)'] },
     { period: 'Juillet 2021 (France), mai 2017 (Belgique)', title: 'Formation en hygiène et salubrité', organisation: 'Tatouage, piercing et maquillage permanent', details: [] },
-    { period: 'De 2013 à 2016', title: 'Études Supérieures à La HEPH – Condorcet', organisation: 'St-Ghislain, Belgique · Section Arts appliqués, option Graphisme', details: [] },
+    { period: 'De 2013 à 2016', title: 'Études Supérieures à La HEPH – Condorcet', organisation: 'St-Ghislain, Belgique · Section Arts appliqués, option Graphisme (équivalent bac +3)', details: [] },
     { period: '2011', title: 'CESS – ETH à St-Ghislain', organisation: 'Section Arts Plastiques, technique de qualification', details: [] },
   ],
 }
@@ -138,11 +138,6 @@ export const CV = {
 export const HOME = {
   about: {
     hook: ['Du dev,', 'mais pas que !'],
-    facets: [
-      { title: 'Le développeur', text: 'C#, React, API et microservices. Le jour chez ELA Software, le soir sur mes projets perso. J’essaie de faire des choses simples et solides.' },
-      { title: 'L’œil en plus', text: 'Graphisme et dessin. J’ai gardé l’habitude de dessiner avant de construire, et ça aide pour les interfaces.' },
-      { title: 'Le reconstituteur', text: 'Reconstitution médiévale, jeu de rôle, guitare. Ça m’occupe pas mal, et ça finit souvent par nourrir le reste.' },
-    ],
   },
   contact: {
     title: 'Une quête à proposer ?',

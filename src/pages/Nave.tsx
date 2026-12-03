@@ -47,7 +47,8 @@ export default function Nave() {
   <section className="nave" aria-labelledby="nave-title">
 
     <header className="nave__title">
-      <p className="nave__kicker">{PROFILE.name} · {PROFILE.location} · France</p>
+      {/* Petit gag au chargement : « Skyblog », puis on se reprend et on tape « Portfolio ». */}
+      <p className="nave__kicker" aria-label={`Portfolio · ${PROFILE.location} · France`}><span aria-hidden="true"><TextType text={['Skyblog… ah non, merde, ça fait pas pro', `Portfolio · ${PROFILE.location} · France`]} typingSpeed={55} deletingSpeed={25} pauseDuration={1300} hideCursorWhenDone cursorCharacter="_" /></span></p>
       <h1 id="nave-title" className={`glitch ${glitching ? 'is-glitching' : ''}`} data-text={PROFILE.name}>{PROFILE.name}</h1>
       <p className="nave__motto"><DecryptedText text="TechnoChevalier" animateOn="view" sequential revealDirection="center" speed={70} characters={CODE_GLYPHS} encryptedClassName="glyph--encrypted" /></p>
       <span className="nave__rule" aria-hidden="true">✦</span>
@@ -64,13 +65,6 @@ export default function Nave() {
         <h2 id="home-about-title" className="home-about__hook">{HOME.about.hook[0]}<br /><em>{HOME.about.hook[1]}</em></h2>
         <p className="home-about__lead">{PROFILE.welcome[0]}</p>
       </Reveal>
-      <ol className="facets">{HOME.about.facets.map((facet, index) => <li key={facet.title}>
-        <Reveal distance={20} delay={.1 + index * .1} className="facets__row">
-          <span className="facets__num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-          <strong>{facet.title}</strong>
-          <span className="facets__text">{facet.text}</span>
-        </Reveal>
-      </li>)}</ol>
       <Reveal delay={.4} distance={16}><a className="relic__link" href={hrefOf('about')}>Faire connaissance<b aria-hidden="true">→</b></a></Reveal>
     </div>
   </section>
