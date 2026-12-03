@@ -29,6 +29,8 @@
 /* Le logo seul, posé dans la pierre ; le nom gravé en capitales romaines. */
 .emblem { display:grid; place-items:center; width:46cqw; aspect-ratio:1; margin-top:auto; }
 .emblem__mark { width:100%; height:auto; filter:drop-shadow(0 6px 14px #000c); }
+/* Logo en image : il tient dans le carré de l'emblème, même s'il est plus haut que large. */
+img.emblem__mark { height:100%; min-height:0; object-fit:contain; }
 
 .emblem__initial { color:color-mix(in srgb,var(--brand-accent) 70%,#fff); font:700 30cqw/1 'UnifrakturCook',serif; text-shadow:0 -1px 0 #000, 0 1px 0 #ffffff1a, 0 8px 24px #000c; opacity:.85; }
 .slab__name { margin:auto 0 .7rem; color:#efe4cf; font:500 clamp(.8rem,4cqw,1rem)/1.5 Cinzel,serif; letter-spacing:.24em; text-transform:uppercase; text-shadow:0 -1px 0 #000, 0 1px 0 #ffffff12; }

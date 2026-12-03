@@ -1,12 +1,5 @@
-/* [1] La nef statique : titre au fond, quatre chapelles en ogive alignées comme des portails. */
-.nave { position:relative; isolation:isolate; display:grid; align-content:center; justify-items:center; gap:clamp(2.5rem,6vh,4.5rem); min-height:100svh; padding:clamp(7rem,14vh,9rem) var(--gutter) clamp(3rem,8vh,5rem); overflow:hidden; background:radial-gradient(ellipse 60% 50% at 50% 30%,#6e4a1830,transparent 70%),#080604; }
-.nave__embers { position:absolute; z-index:-1; inset:0; pointer-events:none; -webkit-mask:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 75%); mask:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 75%); }
-.nave__embers .ember-field { position:absolute; inset:0; width:100%; height:100%; }
-/* Lignes de fuite d'une voûte : nervures dorées très fines qui convergent vers le titre. */
-.nave__vault { position:absolute; z-index:-1; inset:0; pointer-events:none; opacity:.5; background:
-  repeating-conic-gradient(from 180deg at 50% 32%, transparent 0 7.5deg, #c99b4226 7.5deg 7.7deg);
-  -webkit-mask:radial-gradient(ellipse 70% 80% at 50% 32%,transparent 12%,#000 40%,transparent 85%); mask:radial-gradient(ellipse 70% 80% at 50% 32%,transparent 12%,#000 40%,transparent 85%); }
-
+/* [1] La nef : le titre seul, centré sur fond nuit uni. */
+.nave { position:relative; isolation:isolate; display:grid; align-content:center; justify-items:center; gap:clamp(2.5rem,6vh,4.5rem); min-height:100svh; padding:clamp(7rem,14vh,9rem) var(--gutter) clamp(3rem,8vh,5rem); overflow:hidden; background:var(--ink); }
 .nave__title { display:grid; justify-items:center; color:#f4e6c5; text-align:center; text-shadow:0 3px 24px #000; }
 .nave__kicker { margin:0; color:#efd28a; font:500 clamp(.64rem,1vw,.78rem)/1 Cinzel,serif; letter-spacing:.35em; text-transform:uppercase; }
 .nave__title h1 { margin:.9rem 0 0; font:700 clamp(4rem,11vw,10rem)/.78 'UnifrakturCook',serif; letter-spacing:-.045em; }
@@ -46,36 +39,6 @@
 .nave__rule::before, .nave__rule::after { content:''; flex:1; height:1px; background:linear-gradient(90deg,transparent,var(--gold)); }
 .nave__rule::after { transform:scaleX(-1); }
 
-.nave__chapels { width:min(100%,1120px); }
-.nave__chapels ul { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(1rem,2.5vw,2.4rem); margin:0; padding:0; list-style:none; }
-.chapel { position:relative; isolation:isolate; display:grid; justify-items:center; align-content:end; gap:.55rem; min-height:clamp(15rem,34vh,22rem); padding:0 12% 1.6rem; color:var(--bone); text-align:center; text-decoration:none; }
-.chapel__arch { position:absolute; z-index:-1; inset:0; }
-.chapel__arch i { position:relative; display:block; height:100%; background:linear-gradient(180deg,#c99b4214,#0806040d 55%,#c99b421f),#0d0a07; box-shadow:inset 0 0 0 1px #c99b4259; }
-/* Halo intérieur qui suit l'ogive : on dessine l'extérieur de la forme (masque inversé), son ombre portée
-   déborde vers l'intérieur, et le masque de l'ogive parente ne garde que cette lueur intérieure.
-   Le calque descend sous la carte pour que le bas reçoive aussi la lueur. */
-.chapel__glow { position:absolute; inset:0 0 -3rem; opacity:0; filter:drop-shadow(0 0 8px #efd28acc) drop-shadow(0 0 24px #c99b4299); transition:opacity .5s ease; }
-.chapel__glow::before { content:''; position:absolute; inset:0; background:#c99b42;
-  -webkit-mask:linear-gradient(#000 0 0), var(--crown) top center / 100% calc(71.25cqw + 1px) no-repeat, linear-gradient(#000 0 0) center 71.25cqw / 84.69% calc(100% - 71.25cqw - 3rem) no-repeat;
-  -webkit-mask-composite:source-out, source-over;
-  mask:linear-gradient(#000 0 0), var(--crown) top center / 100% calc(71.25cqw + 1px) no-repeat, linear-gradient(#000 0 0) center 71.25cqw / 84.69% calc(100% - 71.25cqw - 3rem) no-repeat;
-  mask-composite:subtract, add;
-}
-.chapel:hover .chapel__glow, .chapel:focus-visible .chapel__glow { opacity:1; }
-.chapel__numeral { position:relative; display:grid; width:2.8rem; height:2.8rem; place-items:center; margin-bottom:auto; color:#f4dfa5; font:500 .9rem Cinzel,serif; }
-.chapel__numeral::before { content:''; position:absolute; z-index:-1; inset:.55rem; border:1px solid var(--gold); background:#080604b3; transform:rotate(45deg); }
-.chapel__label { font:500 clamp(1.8rem,2.6vw,2.6rem)/.9 'Grenze Gotisch',serif; }
-.chapel__teaser { min-height:2.7em; color:var(--muted); font:italic 1rem/1.35 'Cormorant Garamond',serif; }
-.chapel:focus-visible { outline-offset:8px; }
-
-@media (max-width:860px) {
-  .nave__chapels ul { grid-template-columns:repeat(2,minmax(0,1fr)); }
-}
-@media (max-width:520px) {
-  .nave__chapels ul { gap:.8rem; }
-  .chapel { min-height:13rem; padding-inline:8%; }
-  .chapel__teaser { display:none; }
-}
 
 /* Sous-titre de la nef : le rôle en une ligne. */
 .nave__role { max-width:34rem; min-height:2.9em; margin:1.3rem 0 0; color:var(--muted); font:italic clamp(1.05rem,1.4vw,1.25rem)/1.45 'Cormorant Garamond',serif; letter-spacing:.02em; }
@@ -85,37 +48,25 @@
 .band__head { display:grid; justify-items:center; gap:.9rem; text-align:center; }
 .band__head h2 { margin:0; color:var(--bone); font:500 clamp(3rem,6vw,5.4rem)/.9 'Grenze Gotisch',serif; }
 .band__lead { max-width:36rem; margin:.2rem 0 .4rem; color:var(--muted); font:italic clamp(1.15rem,1.6vw,1.4rem)/1.45 'Cormorant Garamond',serif; }
-.band__more { display:flex; justify-content:center; margin-top:clamp(2.5rem,5vw,3.5rem); }
 
-/* I. À propos : portrait en ogive à gauche, accroche et facettes à droite. */
-.home-about { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); align-items:center; gap:clamp(3rem,7vw,7rem); background:radial-gradient(ellipse 45% 60% at 28% 50%,#6e4a1826,transparent 70%),#080604; }
-.home-about > * { max-width:720px; }
-.home-about__portrait { justify-self:end; width:min(100%,380px); }
-.portrait { position:relative; margin:0; aspect-ratio:3 / 4.1; filter:drop-shadow(0 0 1px #efd28a) drop-shadow(0 0 1px #c99b42) drop-shadow(0 0 26px #c99b4240); }
-.portrait__window { position:absolute; inset:0; display:block; overflow:hidden; background:#16100c; }
-.portrait__window img { width:100%; height:100%; object-fit:cover; object-position:42% 30%; filter:sepia(.45) contrast(1.08) brightness(.82); transition:filter 1s ease, transform 1.6s ease; }
-.portrait:hover .portrait__window img { filter:sepia(.2) contrast(1.05) brightness(.92); transform:scale(1.03); }
-.portrait__window::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,#0806041a,transparent 45%,#080604c0); }
-.home-about__copy { display:grid; justify-items:start; gap:1.6rem; }
-.home-about__hook { margin:.9rem 0 0; color:var(--bone); font:500 clamp(2.4rem,4.4vw,4rem)/1.02 'Cormorant Garamond',serif; }
-.home-about__hook em { color:var(--gold-light); }
-.home-about__lead { max-width:36rem; margin:1.2rem 0 0; color:#d9cbb3; font-size:clamp(.98rem,1.1vw,1.08rem); line-height:1.75; }
-.facets { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.4rem; width:100%; margin:.4rem 0 0; padding:1.4rem 0 0; border-top:1px solid var(--line); list-style:none; }
-.facets strong { display:block; margin-bottom:.45rem; color:var(--gold); font:500 .78rem/1.3 Cinzel,serif; letter-spacing:.16em; text-transform:uppercase; }
-.facets span { color:var(--muted); font-size:.9rem; line-height:1.6; }
+/* I. À propos : grande planche portrait à gauche ; l'accroche déborde sur le bord sombre de la photo. */
+.home-about { isolation:isolate; display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); align-items:center; gap:clamp(3rem,6vw,6rem); overflow:hidden; background:radial-gradient(ellipse 50% 60% at 25% 50%,#6e4a1830,transparent 70%),#080604; }
+.home-about__portrait { justify-self:end; width:min(100%,640px); padding-left:clamp(0rem,2.6vw,2.4rem); }
+.home-about__copy { position:relative; z-index:2; display:grid; justify-items:start; gap:1.8rem; max-width:620px; }
+.home-about__hook { margin:1rem 0 0 clamp(-9rem,-7vw,-3rem); color:var(--bone); font:500 clamp(2.8rem,5.2vw,5rem)/.98 'Cormorant Garamond',serif; letter-spacing:-.015em; text-shadow:0 4px 30px #000, 0 0 2px #080604; }
+.home-about__hook em { display:inline-block; margin-left:clamp(1.5rem,5vw,4.5rem); color:var(--gold-light); }
+.home-about__lead { max-width:34rem; margin:1.4rem 0 0; color:#d9cbb3; font-size:clamp(.98rem,1.1vw,1.08rem); line-height:1.75; }
+.facets { width:100%; margin:.2rem 0 0; padding:0; list-style:none; }
+.facets li { border-top:1px solid var(--line); }
+.facets li:last-child { border-bottom:1px solid var(--line); }
+.facets__row { position:relative; display:grid; grid-template-columns:3rem 11rem minmax(0,1fr); align-items:baseline; gap:.4rem 1rem; padding:1.15rem 0; }
+.facets__row::before { content:''; position:absolute; top:-1px; left:0; width:100%; height:1px; background:var(--gold-light); transform:scaleX(0); transform-origin:left; transition:transform .7s cubic-bezier(.6,0,.2,1); }
+.facets li:hover .facets__row::before { transform:scaleX(1); }
+.facets__num { color:var(--gold); font:400 .78rem 'DM Mono',monospace; letter-spacing:.08em; }
+.facets strong { color:var(--bone); font:500 .8rem/1.3 Cinzel,serif; letter-spacing:.16em; text-transform:uppercase; transition:color .4s ease; }
+.facets li:hover strong { color:var(--gold-light); }
+.facets__text { color:var(--muted); font-size:.92rem; line-height:1.6; }
 
-/* II. Parcours : quatre jalons reliés par un filet ; le poste actuel brille. */
-.home-journey { background:radial-gradient(ellipse 60% 50% at 50% 100%,#6e4a1820,transparent 70%),#080604; }
-.milestones { position:relative; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); max-width:1180px; margin:clamp(3rem,6vw,4.5rem) auto 0; padding:0; list-style:none; }
-.milestones::before { content:''; position:absolute; top:0; right:6%; left:6%; height:1px; background:linear-gradient(90deg,transparent,var(--gold) 15% 85%,transparent); opacity:.55; }
-.milestones li { position:relative; padding:2.2rem 1.2rem 0; text-align:center; }
-.milestones li::before { content:''; position:absolute; top:-5px; left:50%; width:9px; height:9px; border:1px solid var(--gold); background:#080604; transform:translateX(-50%) rotate(45deg); }
-.milestones li.is-current::before { background:var(--gold-light); box-shadow:0 0 14px #efd28a; }
-.milestones__period { margin:0; color:var(--gold); font:500 .78rem 'DM Mono',monospace; letter-spacing:.06em; }
-.milestones__period span { color:var(--gold-light); }
-.milestones strong { display:block; margin:.7rem 0 .45rem; color:var(--bone); font:600 clamp(1.5rem,2.2vw,2rem)/1 'Cormorant Garamond',serif; }
-.milestones small { display:block; color:var(--muted); font-size:.88rem; line-height:1.5; }
-.milestones li.is-current strong { color:var(--gold-light); }
 
 /* III. Les œuvres : la galerie des projets. */
 .nave-works { position:relative; padding:clamp(4rem,8vw,7rem) 0 clamp(5rem,9vw,8rem); border-top:1px solid var(--line); background:radial-gradient(ellipse 60% 40% at 50% 0,#6e4a181c,transparent 70%),#080604; }
@@ -125,20 +76,15 @@
 .home-contact { isolation:isolate; display:grid; justify-items:center; overflow:hidden; padding-bottom:clamp(6rem,11vw,10rem); text-align:center; background:#0c0906; }
 .home-contact__glow { position:absolute; z-index:-1; bottom:-55%; left:50%; width:min(980px,130vw); aspect-ratio:1; border-radius:50%; background:radial-gradient(#c9933f24,transparent 62%); transform:translateX(-50%); animation:breathe 8s ease-in-out infinite alternate; pointer-events:none; }
 .home-contact .contact__mail { margin-top:clamp(1.6rem,4vw,3rem); font-size:clamp(1.4rem,3.6vw,3.4rem); }
-.home-contact .relic__link--quiet { border-color:transparent; color:var(--muted); }
-.home-contact .relic__link--quiet:hover { color:var(--gold-light); }
 
 @media (max-width:980px) {
   .home-about { grid-template-columns:1fr; justify-items:center; }
-  .home-about__portrait { justify-self:center; width:min(70%,320px); }
-  .home-about__copy { justify-items:center; text-align:center; }
-  .milestones { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:2.5rem; }
-  .milestones::before { display:none; }
-  .milestones li { border-top:1px solid var(--line); }
+  .home-about__portrait { justify-self:center; width:min(100%,560px); padding-left:0; }
+  .home-about__hook { margin-left:0; }
 }
 @media (max-width:620px) {
   .band { padding-inline:1.25rem; }
-  .facets { grid-template-columns:1fr; }
-  .milestones { grid-template-columns:1fr; }
+  .facets__row { grid-template-columns:2.4rem minmax(0,1fr); }
+  .facets__text { grid-column:2; }
   .nave__role { padding-inline:1rem; }
 }

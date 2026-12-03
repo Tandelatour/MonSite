@@ -22,20 +22,20 @@ Chaque indice utilise un moyen de dissimulation différent.
 |---|---|---|---|
 | 1 | **Console du navigateur** | `console.log` au chargement : ogive en ASCII + message. Point d'entrée de la chasse. | « *Les bâtisseurs signent toujours leur ouvrage. Lisez la pierre.* » |
 | 2 | **Commentaire HTML** (`index.html`) | Message en latin ou en chiffres romains à décoder. | Indique la page suivante à fouiller. |
-| 3 | **`robots.txt`** | `Disallow: /#/crypte  # nihil hic est` | Fait connaître l'existence de la crypte. |
+| 3 | **`robots.txt`** | `Disallow: /crypte/  # nihil hic est` (à ajouter dans `seo/prerender.js`) | Fait connaître l'existence de la crypte. |
 | 4 | **Texte déchiffré** (`DecryptedText`) | Rarement, pendant le brouillage, les glyphes forment un vrai mot une fraction de seconde. | Le mot est une clé (ex. pour le Scriptorium). |
 | 5 | **Revers d'une stèle** (Projets) | Petite marque de tailleur de pierre gravée dans le marbre, cliquable. | Donne un sceau. |
-| 6 | **Manuscrit de Contact** | Champ discret façon colophon : « *Quid scriptum est ?* ». Taper `lorem ipsum` (le fond `contact-manuscript-lorem.png` en est couvert). | Le flou du manuscrit se dissipe, le texte se « décante » en lettres dorées et révèle le vrai message. À intégrer à la refonte de Contact. |
+| 6 | **Manuscrit de Contact** | Champ discret façon colophon : « *Quid scriptum est ?* ». Taper `lorem ipsum` (le fond `contact-manuscript-lorem.webp` en est couvert). | Le flou du manuscrit se dissipe, le texte se « décante » en lettres dorées et révèle le vrai message. À intégrer à la refonte de Contact. |
 | 7 | **Code Konami** (↑↑↓↓←→←→BA) | Écoute clavier globale. | Rafale de glitch rouge/or sur toute la nef. |
 
 ## 3. Pages cachées
 
 | Page | Route | Contenu |
 |---|---|---|
-| **Chapelle 0 — La Crypte** | `#/crypte` | Récompense finale : coulisses du site (croquis, DA rejetées, ratés) et un message : « *Vous savez fouiller. On devrait travailler ensemble.* » + e-mail. |
-| **Le Scriptorium** | `#/scriptorium` | Mini-jeu de déchiffrement : texte chiffré (César ou Vigenère), clé cachée ailleurs sur le site (indice 4). |
-| **Le Clocher** | `#/clocher` | Jeu de mémoire type Simon : sonner les cloches dans l'ordre (son facultatif). |
-| **Le Reliquaire** | `#/reliquaire` | Vitrine des sceaux trouvés et vides, avec un indice flou pour chacun de ceux qui manquent. |
+| **Chapelle 0 — La Crypte** | `/crypte/` | Récompense finale : coulisses du site (croquis, DA rejetées, ratés) et un message : « *Vous savez fouiller. On devrait travailler ensemble.* » + e-mail. |
+| **Le Scriptorium** | `/scriptorium/` | Mini-jeu de déchiffrement : texte chiffré (César ou Vigenère), clé cachée ailleurs sur le site (indice 4). |
+| **Le Clocher** | `/clocher/` | Jeu de mémoire type Simon : sonner les cloches dans l'ordre (son facultatif). |
+| **Le Reliquaire** | `/reliquaire/` | Vitrine des sceaux trouvés et vides, avec un indice flou pour chacun de ceux qui manquent. |
 
 ## 4. Règles
 

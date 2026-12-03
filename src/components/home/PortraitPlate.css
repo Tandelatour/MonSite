@@ -1,0 +1,43 @@
+/* [1] Planche portrait : rectangle gothique aux coins creusés (masque-rectangle-gothique.svg, 4:5),
+   filet doré décalé qui épouse la même forme, repères de coupe et légende technique. */
+.plate { --plate-pad:clamp(.9rem,1.6vw,1.4rem); position:relative; width:100%; max-width:calc(84svh * .8); margin:0; padding:0 0 3.2rem; }
+
+/* Cadre doré décalé derrière la photo, comme un second tirage glissé dessous. */
+.plate__frame { position:absolute; z-index:0; top:var(--plate-pad); left:var(--plate-pad); width:100%; aspect-ratio:4 / 5; overflow:visible; pointer-events:none; }
+.plate__frame path { fill:none; stroke:#c99b4280; stroke-width:1px; }
+
+/* L’ombre est portée par l’enveloppe ; le masque par la photo elle-même. */
+.plate__window { position:relative; z-index:1; filter:drop-shadow(0 30px 40px #000c); }
+.plate__cut { position:relative; overflow:hidden; aspect-ratio:4 / 5; background:#16100c;
+  -webkit-mask:url(/media/masque-rectangle-gothique.svg) center / 100% 100% no-repeat; mask:url(/media/masque-rectangle-gothique.svg) center / 100% 100% no-repeat; }
+/* Filet doré sur le bord même de la photo (le trait est coupé de moitié par le masque : ~1px visible). */
+.plate__edge { position:absolute; z-index:3; inset:0; width:100%; height:100%; pointer-events:none; }
+.plate__edge path { fill:none; stroke:#efd28a73; stroke-width:2px; }
+/* Image nette dessous, mosaïque (canevas) dessus pendant les animations : même filtre, même cadrage. */
+.pixel-portrait { position:absolute; inset:0; transform-origin:50% 40%; will-change:transform; }
+.pixel-portrait img, .pixel-portrait canvas { position:absolute; inset:0; width:100%; height:100%; filter:grayscale(1) contrast(1.12) brightness(.86); }
+.pixel-portrait img { object-fit:cover; object-position:46% 32%; }
+.pixel-portrait canvas { visibility:hidden; image-rendering:pixelated; }
+/* Virage doré : les noirs restent profonds, les lumières prennent l'or. */
+.plate__tone { position:absolute; inset:0; pointer-events:none; background:linear-gradient(160deg,#efd28a 0%,#8a6427 55%,#1a130c 100%); mix-blend-mode:soft-light; opacity:.75; transition:opacity 1.2s ease; }
+.plate__cut::after { z-index:2; content:''; position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg,transparent 55%,#080604d9), radial-gradient(ellipse 90% 70% at 45% 35%,transparent 50%,#08060499); }
+/* Repères de coupe aux quatre coins, à l'extérieur de la photo. */
+.plate__mark { position:absolute; z-index:2; width:1.1rem; height:1.1rem; border:0 solid var(--gold-light); pointer-events:none; }
+.plate__mark--tl { top:-.7rem; left:-.7rem; border-width:1px 0 0 1px; }
+.plate__mark--tr { top:-.7rem; right:-.7rem; border-width:1px 1px 0 0; }
+.plate__mark--bl { bottom:2.5rem; left:-.7rem; border-width:0 0 1px 1px; }
+.plate__mark--br { bottom:2.5rem; right:-.7rem; border-width:0 1px 1px 0; }
+
+/* Nom en vertical le long du bord gauche. */
+.plate__side { position:absolute; z-index:2; top:0; left:calc(-1 * clamp(1.6rem,2.6vw,2.4rem)); color:var(--gold); font:500 .75rem/1 Cinzel,serif; letter-spacing:.42em; text-transform:uppercase; white-space:nowrap; writing-mode:vertical-rl; transform:rotate(180deg); }
+
+/* Légende technique sous la photo. */
+.plate__caption { position:absolute; z-index:2; right:0; bottom:0; left:0; display:flex; justify-content:space-between; gap:1rem; padding-top:.9rem; color:var(--muted); font:400 .75rem/1.3 'DM Mono',monospace; letter-spacing:.06em; }
+.plate__caption span:first-child { color:var(--gold-light); }
+
+@media (max-width:980px) {
+  .plate__side { display:none; }
+}
+@media (max-width:620px) {
+  .plate__caption span:nth-child(2) { display:none; }
+}

@@ -3,6 +3,7 @@ import { PROJECTS } from '../config/content'
 import type { CaseStudy } from '../config/content'
 import { Reveal } from '../components/goth/Reveal'
 import ProjectSlab from '../components/projects/ProjectSlab'
+import BeforeAfter from '../components/projects/BeforeAfter'
 import { brandStyle } from '../components/projects/useMarble'
 import { ExternalLink } from './Projects'
 import './ProjectPage.css'
@@ -58,11 +59,19 @@ export default function ProjectPage({ slug }: { slug?: string }) {
           : <p>{story[key]}</p>}
       </Reveal>)}
       {(project.draft || !project.caseStudy) && <Reveal className="case__note">
-        <p>{project.draft ? 'Ce projet est encore sur l’établi : sa présentation arrive bientôt.' : 'L’étude de cas complète est en cours de rédaction : démarche, choix techniques et captures arrivent bientôt.'}</p>
+        <p>{project.draft ? 'Ce projet est encore sur l’établi. Contenu à venir.' : 'J’écris encore l’histoire de ce projet : la démarche, les choix techniques et des captures arrivent bientôt.'}</p>
       </Reveal>}
     </div>
 
-    {next && <nav className="case__next section" aria-label="Projet suivant" style={brandStyle(next)}>
+    {project.beforeAfter && project.beforeAfter.length > 0 && <section className="case__compare section" aria-labelledby="case-compare-title">
+      <Reveal className="case__compare-head">
+        <p>Glisser pour comparer</p>
+        <h2 id="case-compare-title">Avant, après</h2>
+      </Reveal>
+      {project.beforeAfter.map(shot => <Reveal key={shot.label}><BeforeAfter {...shot} /></Reveal>)}
+    </section>}
+
+    {next &&<nav className="case__next section" aria-label="Projet suivant" style={brandStyle(next)}>
       <p>Projet suivant</p>
       <a href={projectHref(next.id)}>{next.title}<b aria-hidden="true">→</b></a>
     </nav>}

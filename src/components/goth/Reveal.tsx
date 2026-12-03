@@ -9,13 +9,13 @@ export function Reveal(props: AnimatedContentProps) {
 
 // [2] En-tête de chapitre : numéro romain, filet ornemental, titre révélé lettre à lettre.
 // L'identifiant permet à la section de se nommer par son titre (aria-labelledby).
-export function ChapterHeading({ numeral, title, id }: { numeral: string, title: string, id?: string }) {
+export function ChapterHeading({ numeral, title, id, tag = 'h2' }: { numeral: string, title: string, id?: string, tag?: 'h1' | 'h2' }) {
   return (
     <header className="chapter">
       <Reveal distance={16}>
         <p className="chapter__numeral" aria-hidden="true"><span />{numeral}<span /></p>
       </Reveal>
-      <SplitText id={id} text={title} tag="h2" className="chapter__title" splitType="chars" effect="rise" mask delay={35} duration={1.1} />
+      <SplitText id={id} text={title} tag={tag} className="chapter__title" splitType="chars" effect="rise" mask delay={35} duration={1.1} />
     </header>
   )
 }

@@ -58,6 +58,12 @@
   .frame__side a { font-size:.66rem; letter-spacing:.06em; }
   .frame__footer { padding-bottom:5.5rem; }
 }
+/* Petits téléphones (320–380 px) : « À propos » passait sur deux lignes. */
+@media (max-width:380px) {
+  .frame__bar nav, .is-scrolled .frame__bar nav { gap:.35rem; padding-inline:.5rem; }
+  .frame__side { gap:.35rem; }
+  .frame__side a { font-size:.6rem; letter-spacing:.03em; }
+}
 @media (prefers-reduced-motion:reduce) {
   .veil { -webkit-mask:none; mask:none; opacity:0; transition:opacity .25s linear; }
   .veil.is-closed { opacity:1; }

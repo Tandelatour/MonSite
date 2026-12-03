@@ -8,7 +8,7 @@ export default function Contact() {
   return <section className="contact section" aria-labelledby="contact-title">
     <div className="contact__glow" aria-hidden="true" />
     <div className="contact__content">
-      <ChapterHeading numeral="IV" title="Contact" id="contact-title" />
+      <ChapterHeading numeral="IV" title="Contact" id="contact-title" tag="h1" />
       <Reveal delay={.1}>
         <a className="contact__mail" href={'mailto:' + PROFILE.email}>
           <DecryptedText text={PROFILE.email} animateOn="inViewHover" sequential speed={35} characters={CODE_GLYPHS} encryptedClassName="glyph--encrypted" />

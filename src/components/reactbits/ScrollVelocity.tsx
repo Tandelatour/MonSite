@@ -42,6 +42,7 @@ interface VelocityTextProps {
   fontWeight?: number | string;
   color?: string;
   draggable: boolean;
+  nudgeRef?: React.RefObject<((distance: number) => void) | null>;
 }
 
 interface ScrollVelocityProps {
@@ -68,6 +69,8 @@ interface ScrollVelocityProps {
   fontWeight?: number | string;
   color?: string;
   draggable?: boolean;
+  /** Ajout SiteTan : reçoit une fonction qui fait glisser la bande de `distance` pixels, en douceur. */
+  nudgeRef?: React.RefObject<((distance: number) => void) | null>;
 }
 
 const smootherstep = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
@@ -137,7 +140,8 @@ function VelocityText({
   fontSize,
   fontWeight,
   color,
-  draggable
+  draggable,
+  nudgeRef
 }: VelocityTextProps) {
   const baseX = useMotionValue(0);
   const skewX = useMotionValue(0);
@@ -166,6 +170,20 @@ function VelocityText({
   const pace = useRef<number>(1);
   const fling = useRef<number>(0);
   const drag = useRef({ active: false, pointerId: -1, lastX: 0, lastTime: 0, velocity: 0, travel: 0 });
+  const nudge = useRef<number>(0);
+
+  // Ajout SiteTan : décalage commandé de l'extérieur (flèches). Sans animation, il s'applique d'un coup.
+  useLayoutEffect(() => {
+    if (!nudgeRef) return;
+    nudgeRef.current = (distance: number) => {
+      fling.current = 0;
+      if (reduceMotion) baseX.set(baseX.get() + distance);
+      else nudge.current += distance;
+    };
+    return () => {
+      nudgeRef.current = null;
+    };
+  }, [nudgeRef, reduceMotion, baseX]);
 
   useAnimationFrame((t, delta) => {
     if (reduceMotion) return;
@@ -185,6 +203,12 @@ function VelocityText({
 
     moveBy += directionFactor.current * moveBy * velocityFactor.get();
     let travel = moveBy * pace.current;
+
+    if (nudge.current !== 0) {
+      const step = Math.abs(nudge.current) < 0.5 ? nudge.current : nudge.current * (1 - Math.exp(-delta / 120));
+      nudge.current -= step;
+      travel += step;
+    }
 
     if (!grab.active && fling.current !== 0) {
       travel += fling.current * seconds;
@@ -221,6 +245,7 @@ function VelocityText({
     grab.velocity = 0;
     grab.travel = 0;
     fling.current = 0;
+    nudge.current = 0;
     event.currentTarget.setPointerCapture?.(event.pointerId);
     event.currentTarget.style.cursor = 'grabbing';
   };
@@ -329,7 +354,8 @@ export const ScrollVelocity: React.FC<ScrollVelocityProps> = ({
   fontSize,
   fontWeight,
   color,
-  draggable = false
+  draggable = false,
+  nudgeRef
 }) => {
   const hoveredRef = useRef(false);
 
@@ -368,6 +394,7 @@ export const ScrollVelocity: React.FC<ScrollVelocityProps> = ({
           fontWeight={fontWeight}
           color={color}
           draggable={draggable}
+          nudgeRef={index === 0 ? nudgeRef : undefined}
         >
           {text}
         </VelocityText>

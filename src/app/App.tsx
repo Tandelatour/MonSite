@@ -1,8 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { pageOf, parseRoute, usePath } from './router'
+import { useDocumentMeta } from './useDocumentMeta'
 import { CROWN_MASK } from '../components/goth/lancet'
-import { preloadSite } from '../components/goth/relicAssets'
+import { preloadSite } from '../components/goth/preload'
 import ArrivalGate from '../components/intro/ArrivalGate'
 import SiteFrame from '../components/frame/SiteFrame'
 import Nave from '../pages/Nave'
@@ -10,6 +11,7 @@ import About from '../pages/About'
 import Projects from '../pages/Projects'
 import Contact from '../pages/Contact'
 import ProjectPage from '../pages/ProjectPage'
+import TargetCursor from '../components/reactbits/TargetCursor'
 
 // Durée de fermeture du voile (doit correspondre à la transition .veil dans SiteFrame.css).
 const VEIL_MS = 640
@@ -28,6 +30,8 @@ export default function App() {
   // Chemin affiché : il ne change qu'une fois le voile refermé.
   const [shownPath, setShownPath] = useState(path)
   const shown = parseRoute(shownPath)
+  // Adresse inconnue : l'accueil s'affiche, mais la page est marquée introuvable pour les moteurs.
+  useDocumentMeta(shown, shownPath !== '' && shown.id === 'nave')
   const mainRef = useRef<HTMLElement>(null)
   const isFirstShow = useRef(true)
   const closing = path !== shownPath
@@ -74,6 +78,14 @@ export default function App() {
         </main>
       </SiteFrame>
     </div>
+    {/* Curseur React Bits en version calme : spinDuration à 0, il ne tourne pas. */}
+    <TargetCursor
+      targetSelector="a, button, summary, [role='button'], .cursor-target"
+      spinDuration={0}
+      cursorColor="#efd28a"
+      cursorColorOnTarget="#c99b42"
+      blendMode="normal"
+    />
     <div className={`veil ${closing && changingPage ? 'is-closed' : ''}`} aria-hidden="true" />
   </>
 }

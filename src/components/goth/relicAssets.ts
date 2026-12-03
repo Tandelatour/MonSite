@@ -1,27 +1,28 @@
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import type { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 
 // Ressources de la relique, chargées une seule fois pour tout le site.
-// Le préchargement démarre dès l'arrivée (pendant l'intro) ; les viewers réutilisent ensuite
-// le même modèle et les mêmes textures, sans nouveau téléchargement ni décodage.
+// Le préchargement démarre dès l'arrivée (pendant l'intro, voir preload.ts) ; les viewers réutilisent
+// ensuite le même modèle et les mêmes textures, sans nouveau téléchargement ni décodage.
+// Le modèle est compressé (EXT_meshopt_compression + quantification) : ~2 Mo au lieu de ~9 Mo.
 
-export type KintsugiMaps = { base: THREE.Texture, normal: THREE.Texture, roughness: THREE.Texture, metallic: THREE.Texture, ao: THREE.Texture, detail: THREE.Texture }
+export type KintsugiMaps = { base: THREE.Texture, normal: THREE.Texture, ao: THREE.Texture, detail: THREE.Texture }
 
+// Pas de carte de rugosité ni de métal : le shader kintsugi recalcule entièrement ces deux facteurs.
 const KINTSUGI_FILES = {
-  base: '/media/kintsugi-basecolor.png',
-  normal: '/media/kintsugi-normal.png',
-  roughness: '/media/kintsugi-roughness.png',
-  metallic: '/media/kintsugi-metallic.png',
-  ao: '/media/kintsugi-ao.png',
-  detail: '/media/kintsugi-worn.png',
+  base: '/media/kintsugi-basecolor.webp',
+  normal: '/media/kintsugi-normal.webp',
+  ao: '/media/kintsugi-ao.webp',
+  detail: '/media/kintsugi-worn.webp',
 } as const
 
 let relicPromise: Promise<GLTF> | null = null
 let mapsPromise: Promise<KintsugiMaps> | null = null
 
 export function loadRelic() {
-  relicPromise ??= new GLTFLoader().loadAsync('/media/relic.glb').catch(error => {
+  relicPromise ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('/media/relic.glb').catch(error => {
     relicPromise = null // nouvel essai possible à la prochaine demande
     throw error
   })
@@ -42,16 +43,4 @@ export function loadKintsugiMaps() {
     throw error
   })
   return mapsPromise
-}
-
-// Images des autres pages : simplement mises dans le cache du navigateur.
-const PAGE_IMAGES = ['/media/portrait.jpg', '/media/logos/alliance-lions-anjou.png', '/media/contact-manuscript-lorem.png']
-
-let preloaded = false
-export function preloadSite() {
-  if (preloaded) return
-  preloaded = true
-  loadRelic().catch(() => {})
-  loadKintsugiMaps().catch(() => {})
-  PAGE_IMAGES.forEach(src => { const image = new Image(); image.decoding = 'async'; image.src = src })
 }

@@ -1,0 +1,18 @@
+/* [1] Cadre : les deux captures se superposent, la nouvelle est découpée à partir du filet. */
+.compare { margin:0; }
+.compare__frame { position:relative; overflow:hidden; aspect-ratio:16/10; border:1px solid var(--line); background:#000; box-shadow:0 30px 60px -30px #000; user-select:none; }
+.compare__img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; }
+.compare__img--after { clip-path:inset(0 0 0 var(--pos)); }
+
+/* [2] Filet doré et poignée, posés sur la ligne de découpe. */
+.compare__line { position:absolute; inset:0 auto 0 var(--pos); width:2px; translate:-50% 0; background:var(--gold); box-shadow:0 0 14px #c99b4299; pointer-events:none; }
+.compare__line b { position:absolute; top:50%; left:50%; display:grid; place-items:center; width:2.6rem; height:2.6rem; translate:-50% -50%; border:1px solid var(--gold); border-radius:50%; background:#0a0705e6; color:var(--gold-light); font:400 .8rem Cinzel,serif; letter-spacing:.1em; }
+.compare__tag { position:absolute; top:1rem; padding:.35rem .7rem; background:#0a0705d9; color:var(--gold-light); font:var(--label); letter-spacing:.22em; text-transform:uppercase; pointer-events:none; }
+.compare__tag--before { left:1rem; }
+.compare__tag--after { right:1rem; }
+
+/* [3] Curseur natif invisible : toute l'image sert de poignée. */
+.compare__range { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize; }
+.compare__frame:has(.compare__range:focus-visible) { outline:2px solid var(--gold-light); outline-offset:4px; }
+
+.compare figcaption { margin-top:.9rem; color:var(--muted); font:var(--label); letter-spacing:.2em; text-align:center; text-transform:uppercase; }

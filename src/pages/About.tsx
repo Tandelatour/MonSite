@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useSyncExternalStore } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { CV, PROFILE } from '../config/content'
+import { CV, HOME, PROFILE } from '../config/content'
 import RelicViewer from '../components/goth/RelicViewer'
 import type { RelicPose } from '../components/goth/RelicViewer'
 import { ChapterHeading, Reveal } from '../components/goth/Reveal'
@@ -85,14 +85,14 @@ function Timeline({ title, items }: { title: string, items: typeof CV.experience
 }
 
 function AboutTitle() {
-  return <h2 className="relic-seq__heading" id="apropos-title"><span aria-hidden="true">I</span>À propos</h2>
+  return <h1 className="relic-seq__heading" id="apropos-title"><span aria-hidden="true">I</span>À propos</h1>
 }
 
 function AboutCopy() {
   return <>
     <AboutTitle />
     <p className="eyebrow">Développement · création · histoire</p>
-    <h3 data-seq="hook">Des outils précis,<br /><em>des univers vivants.</em></h3>
+    <h3 data-seq="hook">{HOME.about.hook[0]}<br /><em>{HOME.about.hook[1]}</em></h3>
     <div className="relic-seq__body" data-seq="body">{PROFILE.about.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
   </>
 }
@@ -100,11 +100,11 @@ function AboutCopy() {
 function Journey() {
   return <>
     <ChapterHeading numeral="II" title="Parcours" id="cv-title" />
-    <p className="relic-seq__lead">Une pratique du code construite sur le regard, le geste et l’expérience du terrain.</p>
+    <p className="relic-seq__lead">J’ai appris à écouter les gens avant d’apprendre à coder. Ça me sert encore tous les jours.</p>
     <ol className="journey__milestones journey__milestones--night">
-      <li><Reveal distance={20}><p>Depuis 2024</p><strong>ELA Software</strong><small>Développement & support</small></Reveal></li>
+      <li><Reveal distance={20}><p>Depuis 2024</p><strong>ELA Software</strong><small>Développement, support & produit</small></Reveal></li>
       <li><Reveal distance={20} delay={.12}><p>2023</p><strong>ENI Nantes</strong><small>Développement web & mobile</small></Reveal></li>
-      <li><Reveal distance={20} delay={.24}><p>2013 — 2022</p><strong>Arts appliqués</strong><small>Graphisme, tatouage, évènementiel</small></Reveal></li>
+      <li><Reveal distance={20} delay={.24}><p>2013 — 2022</p><strong>Arts appliqués</strong><small>Graphisme, dessin, évènementiel</small></Reveal></li>
     </ol>
     <div className="timeline-grid"><Timeline title="Expérience" items={CV.experience} /><Timeline title="Formation" items={CV.education} /></div>
   </>
@@ -113,7 +113,7 @@ function Journey() {
 // Mouvement réduit : pas d'épinglage, trois bustes immobiles et une lecture classique.
 function StillRelic({ pose }: { pose: RelicPose }) {
   const poseRef = useRef<RelicPose>({ ...pose, breathe: 0 })
-  return <RelicViewer variant="kintsugi" pose={poseRef} label={RELIC_LABEL} className="relic-still__canvas" />
+  return <RelicViewer pose={poseRef} label={RELIC_LABEL} className="relic-still__canvas" />
 }
 
 function StillAbout() {
@@ -223,7 +223,7 @@ function RelicSequence() {
       measure(trigger.start, trigger.end)
       apply()
 
-      // Arrivée directe (#/parcours, rechargement) : on se place sans rejouer toute la séquence.
+      // Arrivée directe (/parcours/, rechargement) : on se place sans rejouer toute la séquence.
       let frame = requestAnimationFrame(() => {
         frame = requestAnimationFrame(() => {
           trigger.update()
@@ -243,7 +243,7 @@ function RelicSequence() {
 
   return <div className="relic-seq" ref={rootRef}>
     <div className="relic-seq__stage" ref={stageRef}>
-      <RelicViewer variant="kintsugi" pose={poseRef} label={RELIC_LABEL} className="relic-seq__canvas" />
+      <RelicViewer pose={poseRef} label={RELIC_LABEL} className="relic-seq__canvas" />
     </div>
 
     <section className="relic-seq__intro" ref={introRef} aria-labelledby="apropos-title">
@@ -260,7 +260,7 @@ function RelicSequence() {
   </div>
 }
 
-// [3] À propos + Parcours (routes #/a-propos et #/parcours).
+// [3] À propos + Parcours (routes /a-propos/ et /parcours/).
 export default function About() {
   const reduced = useReducedMotion()
   return reduced ? <StillAbout /> : <RelicSequence />

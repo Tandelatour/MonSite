@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Mono:wght@400;500&family=Jost:wght@400&family=Grenze+Gotisch:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=UnifrakturCook:wght@700&display=swap');
-
 /* [1] Base : fond nuit, typographie lisible (aucun texte sous 12 px), focus toujours visible. */
 :root { color:#eee3d0; background:#080604; font-synthesis:none; }
 * { box-sizing:border-box; }
@@ -30,15 +28,7 @@ img { display:block; max-width:100%; }
 /* Glyphes « chiffrés » de DecryptedText : le code brûle en or avant de devenir lettre. */
 .glyph--encrypted { color:var(--gold); text-shadow:0 0 12px #c99b4299; }
 
-/* [2] Forme en ogive réutilisable : couronne d'origine (--crown) + corps rectangulaire.
-   Le parent .lancet sert de conteneur : 71.25cqw = hauteur de la couronne pour sa largeur. */
-.lancet { container-type:inline-size; }
-.lancet__shape {
-  -webkit-mask:var(--crown) top center / 100% calc(71.25cqw + 1px) no-repeat, linear-gradient(#000 0 0) bottom center / 84.69% calc(100% - 71.25cqw) no-repeat;
-  mask:var(--crown) top center / 100% calc(71.25cqw + 1px) no-repeat, linear-gradient(#000 0 0) bottom center / 84.69% calc(100% - 71.25cqw) no-repeat;
-}
-
-/* [3] Chapitres : grands titres gothiques centrés, beaucoup d'air. */
+/* [2] Chapitres : grands titres gothiques centrés, beaucoup d'air. */
 .section { position:relative; padding:clamp(9rem,16vw,15rem) var(--gutter); overflow:hidden; }
 .chapter { position:relative; display:grid; justify-items:center; text-align:center; }
 .chapter__numeral { display:flex; align-items:center; gap:1rem; margin:0; color:var(--gold); font:500 .9rem Cinzel,serif; letter-spacing:.3em; }
@@ -48,7 +38,7 @@ img { display:block; max-width:100%; }
 .section-intro { max-width:44rem; margin:2rem auto 0; text-align:center; }
 .section-intro p { margin:0; color:var(--muted); font:italic clamp(1.3rem,1.9vw,1.65rem)/1.5 'Cormorant Garamond',serif; }
 
-/* [4] À propos + Parcours : séquence du buste kintsugi pilotée par le défilement.
+/* [3] À propos + Parcours : séquence du buste kintsugi pilotée par le défilement.
    Un seul canvas, épinglé (ScrollTrigger) derrière une piste collante (titre, À propos), puis la colonne du CV. */
 /* --seq-side : marge latérale de la composition. Les deux moitiés (buste / texte) vivent dans une colonne
    centrée de 1200px au plus, à distance des arches d'angle ; les % se rapportent toujours à la pleine largeur. */
@@ -104,13 +94,6 @@ img { display:block; max-width:100%; }
 .relic-still .relic-seq__cv { width:auto; padding:0; background:none; }
 .relic-still .relic-seq__cv::before { content:none; }
 
-/* [5] Frise : les pratiques défilent en grandes lettres gothiques, pleines puis en filet. */
-.frieze { position:relative; padding:clamp(2.5rem,6vw,5rem) 0; border-block:1px solid var(--line); background:linear-gradient(90deg,#c99b420d,transparent 30%,transparent 70%,#c99b420d),var(--ink); overflow:hidden; }
-.frieze__row { position:relative; overflow:hidden; padding-block:.15em; }
-.frieze__scroller { display:flex; color:var(--gold); font:600 clamp(3rem,8.5vw,8rem)/1 'Grenze Gotisch',serif; white-space:nowrap; }
-.frieze__scroller > span { flex-shrink:0; }
-.frieze__row + .frieze__row .frieze__scroller { color:#eee3d099; }
-
 /* Jalons du parcours (page À propos). */
 .journey__milestones { display:grid; grid-template-columns:repeat(3,1fr); width:100%; margin:clamp(3rem,7vw,6rem) 0 0; padding:0; border-top:1px solid #8a642766; list-style:none; }
 .journey__milestones li { padding:1.6rem 1.2rem 0; text-align:center; }
@@ -132,22 +115,16 @@ img { display:block; max-width:100%; }
 .timeline ul li { position:relative; padding-left:1rem; color:var(--muted); font-size:.9rem; line-height:1.55; }
 .timeline ul li::before { content:'·'; position:absolute; left:0; color:var(--gold); }
 
-/* [6] Projets : stèles en ogive qui se retournent, liens dorés. */
+/* [4] Projets : fond de la page et liens dorés (les stèles sont dans ProjectSlab.css). */
 .work { background:radial-gradient(ellipse at 50% 0,#3b27112e,transparent 42rem),var(--ink); }
-.project-flip { container-type:inline-size; width:min(100%,400px)!important; --fc-radius:0px!important; }
-.project-flip .flip-card__face, .project-flip .flip-card__shadow {
-  -webkit-mask:var(--crown) top center / 100% calc(71.25cqw + 1px) no-repeat, linear-gradient(#000 0 0) bottom center / 84.69% calc(100% - 71.25cqw) no-repeat;
-  mask:var(--crown) top center / 100% calc(71.25cqw + 1px) no-repeat, linear-gradient(#000 0 0) bottom center / 84.69% calc(100% - 71.25cqw) no-repeat;
-}
-.project-flip .flip-card__shadow { inset:4% 4% -3%; background:#c99b4240; filter:blur(28px); }
 .project-flip:focus-visible { outline-offset:10px; }
 .relic__link { display:inline-flex; gap:.6rem; padding-bottom:.4rem; border-bottom:1px solid var(--gold); color:var(--gold-light); font:500 .8rem Cinzel,serif; letter-spacing:.14em; text-decoration:none; text-transform:uppercase; transition:color .3s ease; }
 .relic__link b { font-weight:400; transition:transform .3s ease; }
 .relic__link:hover b { transform:translate(3px,-3px); }
 
-/* [7] Contact : composition éditoriale nette sur un manuscrit mis en retrait. */
+/* [5] Contact : composition éditoriale nette sur un manuscrit mis en retrait. */
 .contact { min-height:85svh; isolation:isolate; display:grid; place-items:center; padding-block:clamp(7rem,12vw,11rem); text-align:center; background:#100c08; }
-.contact::before { content:''; position:absolute; z-index:-2; inset:-7%; background:linear-gradient(180deg,#080604cc,#080604a8 45%,#080604d9),url('/media/contact-manuscript-lorem.png') left top / cover no-repeat; filter:blur(3px) saturate(.7) brightness(.78); transform:perspective(1500px) rotateX(2deg) rotateY(-2deg) scale(1.05); transform-origin:45% center; pointer-events:none; }
+.contact::before { content:''; position:absolute; z-index:-2; inset:-7%; background:linear-gradient(180deg,#080604cc,#080604a8 45%,#080604d9),url('/media/contact-manuscript-lorem.webp') left top / cover no-repeat; filter:blur(3px) saturate(.7) brightness(.78); transform:perspective(1500px) rotateX(2deg) rotateY(-2deg) scale(1.05); transform-origin:45% center; pointer-events:none; }
 .contact::after { content:''; position:absolute; z-index:-1; inset:0; background:radial-gradient(ellipse at center,#08060438 0 24%,#080604bc 88%),linear-gradient(90deg,#08060494,transparent 32% 68%,#08060494); pointer-events:none; }
 .contact__content { position:relative; z-index:1; width:min(100%,900px); }
 .contact__glow { z-index:-1!important; position:absolute; bottom:-40%; left:50%; width:min(980px,130vw); aspect-ratio:1; border-radius:50%; background:radial-gradient(#c9933f1f,transparent 62%); transform:translateX(-50%); animation:breathe 8s ease-in-out infinite alternate; pointer-events:none; }
@@ -159,7 +136,7 @@ img { display:block; max-width:100%; }
 .contact__mail:hover { color:#fff1c4; }
 
 
-/* [8] Adaptations : tablette puis téléphone. */
+/* [6] Adaptations : tablette puis téléphone. */
 @media (max-width:980px) {
   .timeline-grid { grid-template-columns:1fr; }
 }
@@ -193,7 +170,7 @@ img { display:block; max-width:100%; }
   .relic-still__split--cv > .relic-still__canvas { order:-1; }
 }
 
-/* [9] Mouvement réduit : animations et défilement doux coupés. */
+/* [7] Mouvement réduit : animations et défilement doux coupés. */
 @media (prefers-reduced-motion:reduce) {
   *, *::before, *::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
 }
