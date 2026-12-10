@@ -71,7 +71,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'pixels-coffee', title: 'Pixels Coffee', kind: 'Site vitrine · coffee shop', year: '2025',
     // Couleurs relevées sur le logo : ciel bleu, tasse blanche, lettres caramel et chocolat.
-    brand: { logo: '/media/logos/pixels-coffee.png', wordmark: true, deep: '#07111a', tint: '#3c8fb8', vein: '#f3d8a8', accent: '#e0a861', glow: '#5fb6de', edge: '#0b1a24', seed: 31 },
+    brand: { logo: '/media/logos/pixels-coffee.webp', wordmark: true, deep: '#07111a', tint: '#3c8fb8', vein: '#f3d8a8', accent: '#e0a861', glow: '#5fb6de', edge: '#0b1a24', seed: 31 },
     summary: 'Le site d’un coffee shop geek à Nantes.',
     description: 'Pixels Coffee, c’était un café pop culture à Nantes : du pixel art partout, des recettes clins d’œil aux jeux vidéo et aux mangas, et des ateliers créatifs. J’ai monté leur site vitrine avec WordPress et Elementor : le lieu, la carte, les avis et les infos pratiques, dans l’esprit rétro du logo. Le café a fermé depuis, mais j’aimais bien ce projet.',
     links: [], tags: ['CMS : WordPress', 'Plugins : Elementor', 'Site Kit by Google'],
@@ -79,7 +79,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'alliance-des-lions-d-anjou', title: "Alliance des Lions D'Anjou", kind: 'Refonte web · association', year: '2024',
     // Couleurs relevées sur le logo : bleu de l'écu, or des lions, rouge de la bordure.
-    brand: { logo: '/media/logos/alliance-lions-anjou.png', deep: '#060b18', tint: '#3a5da8', vein: '#fdc738', accent: '#fdc738', glow: '#3a5da8', edge: '#0b1430', seed: 7 },
+    brand: { logo: '/media/logos/alliance-lions-anjou.webp', deep: '#060b18', tint: '#3a5da8', vein: '#fdc738', accent: '#fdc738', glow: '#3a5da8', edge: '#0b1430', seed: 7 },
     summary: 'Le site de mon association de reconstitution médiévale, refait de zéro.',
     description: 'L’ancien site datait de 2008 et ne s’affichait pas sur mobile. Il fallait aller vite, alors j’ai pris WordPress et Elementor plutôt que de tout coder à la main. On y trouve l’essentiel des activités de l’association.',
     links: [{ label: 'www.alliancedeslionsdanjou.fr', href: 'https://www.alliancedeslionsdanjou.fr/' }], tags: ['CMS : WordPress', 'Plugins : Elementor', 'Yoast SEO'],

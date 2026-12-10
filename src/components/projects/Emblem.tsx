@@ -16,7 +16,7 @@ function BookyDouLogo() {
 export default function Emblem({ project }: { project: Project }) {
   return <span className={`emblem ${project.id === 'bookydou' ? 'emblem--logo' : ''}`} aria-hidden="true">
     {project.brand.logo
-      ? <img className="emblem__mark" src={project.brand.logo} alt="" draggable={false} />
+      ? <img className="emblem__mark" src={project.brand.logo} alt="" width={400} height={400} decoding="async" draggable={false} />
       : project.id === 'bookydou'
         ? <BookyDouLogo />
         : <span className="emblem__initial">{project.title.charAt(0)}</span>}

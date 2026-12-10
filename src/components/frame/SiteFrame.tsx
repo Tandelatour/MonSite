@@ -42,12 +42,12 @@ export default function SiteFrame({ route, children }: { route: RouteId, childre
       <nav aria-label="Navigation principale">
         <ul className="frame__side">{left.map(chapel => <ChapelLink key={chapel.route} chapel={chapel} current={route} />)}</ul>
         <a className="frame__seal" href={hrefOf('nave')} aria-current={route === 'nave' ? 'page' : undefined} aria-label="Retour à la nef (accueil)">
-          <img src="/favicon.svg" alt="" />
+          <img src="/favicon.svg" alt="" width="123" height="265" />
         </a>
         <ul className="frame__side">{right.map(chapel => <ChapelLink key={chapel.route} chapel={chapel} current={route} />)}</ul>
       </nav>
     </header>
     {children}
-    <footer className="frame__footer"><img src="/favicon.svg" alt="" /><p>© 2026 · {PROFILE.name}</p></footer>
+    <footer className="frame__footer"><img src="/favicon.svg" alt="" width="123" height="265" /><p>© 2026 · {PROFILE.name}</p></footer>
   </>
 }

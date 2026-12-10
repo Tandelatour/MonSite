@@ -221,6 +221,41 @@
     "@eslint/core" "^1.2.1"
     levn "^0.4.1"
 
+"@fontsource/cinzel@^5.3.1":
+  version "5.3.1"
+  resolved "https://registry.yarnpkg.com/@fontsource/cinzel/-/cinzel-5.3.1.tgz#8a603cf0a45bc7409398d0945256b34bce0c831f"
+  integrity sha512-ufbWVewK5gDCQ2PFu4JX2jQ6IQxXyyLfcLBTHew8DXnF20/sXwewVK/mE1awA4/c03zKSJk5L/YxwEwcBRXmzg==
+
+"@fontsource/cormorant-garamond@^5.3.1":
+  version "5.3.1"
+  resolved "https://registry.yarnpkg.com/@fontsource/cormorant-garamond/-/cormorant-garamond-5.3.1.tgz#e98c0326063aa01448cfff36bcc52edf54f49152"
+  integrity sha512-p4s1hwOL1LRi3yttsa53gytDm1PwcBI7ImJ5K/IRtLOxajZCCaQKLsNPE6VBs4e2YL3WkB6vEMon5ocHqPeO6w==
+
+"@fontsource/dm-mono@^5.3.1":
+  version "5.3.1"
+  resolved "https://registry.yarnpkg.com/@fontsource/dm-mono/-/dm-mono-5.3.1.tgz#f830f1c101431c5afd94e176bcda0f3d8ddfe632"
+  integrity sha512-yoXra+9ITIeHYnFfAxL99LyS3kbDsELwTDeO4V4S9NejRdZotGggEz40tr/a6zg0CO/pvLqw1FoySRgicng6Wg==
+
+"@fontsource/grenze-gotisch@^5.3.1":
+  version "5.3.1"
+  resolved "https://registry.yarnpkg.com/@fontsource/grenze-gotisch/-/grenze-gotisch-5.3.1.tgz#a18ee12bd2c6a3190e1735a90c0f5d9afc00664e"
+  integrity sha512-Safdi6uymCVD1GUrPfFAnIh92+m71gqu+Et5GjlVqlTKL41E93b5/p3/UDAsY4zuzU+Ts2o+8vO7uHcNk1T+Pg==
+
+"@fontsource/jost@^5.3.1":
+  version "5.3.1"
+  resolved "https://registry.yarnpkg.com/@fontsource/jost/-/jost-5.3.1.tgz#c85f985f1021c0936d47459aab2b340f3fc274b3"
+  integrity sha512-6UPWMmnf1toSJKwYy/h1bVrUo+ORtkOwlJWwfxQHGpdPc1306UKajSAEAEVU0OKVila82QMdj2Am5ckzkhW+Bw==
+
+"@fontsource/manrope@^5.3.2":
+  version "5.3.2"
+  resolved "https://registry.yarnpkg.com/@fontsource/manrope/-/manrope-5.3.2.tgz#03ce5ad32cb99255c54ff2faf424a09b27bcea5c"
+  integrity sha512-XoKwTV3pk08nYlKOwqAIbKeqVUvAy5pmnZU2QzV4L7Jg1V9oyhGeXK23/+OeW80BEdmssChwp+uw1Tl2FGtJDQ==
+
+"@fontsource/unifrakturcook@^5.3.1":
+  version "5.3.1"
+  resolved "https://registry.yarnpkg.com/@fontsource/unifrakturcook/-/unifrakturcook-5.3.1.tgz#fa67bd85d27bf38b856b92de5de3864fc3bac8ca"
+  integrity sha512-9F/v7UhJiSjl2yatGLooZkShEOsYiqx6roWc63nMbNyjjog3ntdBnS0PhjYP1ej+damjnxApnl1z4h1QCQ8CeQ==
+
 "@gsap/react@^2.1.2":
   version "2.1.2"
   resolved "https://registry.npmjs.org/@gsap/react/-/react-2.1.2.tgz"
