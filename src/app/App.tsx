@@ -55,7 +55,7 @@ export default function App() {
     isFirstShow.current = false
   }, [shownPath])
 
-  // Dès l'arrivée (pendant l'intro), on télécharge et décode la relique 3D et les images des pages :
+  // Une fois l'accueil chargé (en général pendant l'intro), on télécharge la relique 3D et les images des pages :
   // « À propos » s'affiche ensuite sans attente.
   useEffect(() => { preloadSite() }, [])
 

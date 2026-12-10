@@ -7,9 +7,9 @@ import { useCallback, useEffect, useRef } from 'react'
 const REVEAL = { steps: [80, 64, 52, 44, 36, 30, 25, 21, 17, 14, 11, 9, 7, 5, 4, 3, 2, 1], stepMs: 150 }
 const PULSE = { steps: [2, 3, 4, 6, 8, 11, 15, 20, 26, 32, 26, 20, 15, 11, 8, 6, 4, 3, 2, 1], stepMs: 110 }
 
-type Props = { src: string, alt: string, width: number, height: number, focus?: [number, number] }
+type Props = { src: string, srcSet?: string, sizes?: string, alt: string, width: number, height: number, focus?: [number, number] }
 
-export default function PixelPortrait({ src, alt, width, height, focus = [.5, .5] }: Props) {
+export default function PixelPortrait({ src, srcSet, sizes, alt, width, height, focus = [.5, .5] }: Props) {
   const [focusX, focusY] = focus
   const imgRef = useRef<HTMLImageElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -76,7 +76,7 @@ export default function PixelPortrait({ src, alt, width, height, focus = [.5, .5
   }
 
   return <div className="pixel-portrait" onPointerEnter={onPointerEnter}>
-    <img ref={imgRef} src={src} alt={alt} decoding="async" width={width} height={height} />
+    <img ref={imgRef} src={src} srcSet={srcSet} sizes={sizes} alt={alt} decoding="async" width={width} height={height} />
     <canvas ref={canvasRef} aria-hidden="true" />
   </div>
 }

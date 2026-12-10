@@ -38,7 +38,8 @@ export default function PortraitPlate() {
     <FrameLine className="plate__frame" />
     <div className="plate__window">
       <div className="plate__cut">
-        <PixelPortrait src="/media/portrait.jpg" alt={`Portrait de ${PROFILE.name}`} width={1080} height={1114} focus={PORTRAIT_FOCUS} />
+        {/* WebP en deux tailles : le téléphone charge la petite (40 Ko au lieu de 160 Ko pour le JPEG). */}
+        <PixelPortrait src="/media/portrait.webp" srcSet="/media/portrait-640.webp 640w, /media/portrait.webp 960w" sizes="(max-width: 620px) 100vw, 640px" alt={`Portrait de ${PROFILE.name}`} width={960} height={990} focus={PORTRAIT_FOCUS} />
         <span className="plate__tone" aria-hidden="true" />
         <FrameLine className="plate__edge" />
       </div>
