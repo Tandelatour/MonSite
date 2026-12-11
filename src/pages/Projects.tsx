@@ -40,6 +40,7 @@ function WorkSection() {
     <div className="work-pro__list">
       {WORK.items.map((item, index) => <Reveal key={item.id} className="work-pro__item" delay={.15 + index * .1} distance={30}>
         <article aria-labelledby={`work-${item.id}`}>
+          <div className="work-pro__logo"><img src={item.logo} alt="" loading="lazy" decoding="async" /></div>
           <p className="slab-row__meta">{item.kind}</p>
           <h3 id={`work-${item.id}`}>{item.title}</h3>
           <p className="slab-row__summary">{item.summary}</p>
