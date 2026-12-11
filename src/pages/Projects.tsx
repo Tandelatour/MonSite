@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { projectHref } from '../app/router'
-import { PROJECTS } from '../config/content'
+import { PROJECTS, WORK } from '../config/content'
 import type { Project } from '../config/content'
 import { NUMERALS } from '../config/navigation'
 import { ChapterHeading, Reveal } from '../components/goth/Reveal'
@@ -32,12 +32,33 @@ function ProjectRow({ project, index }: { project: Project, index: number }) {
   </article>
 }
 
+// [2] Mon boulot : le travail chez ELA Software, à part des projets perso. Des plaques simples, sans stèle de marbre.
+function WorkSection() {
+  return <section className="work-pro" aria-labelledby="mon-boulot-title">
+    <Reveal><h2 id="mon-boulot-title" className="work-pro__title">Mon boulot</h2></Reveal>
+    <Reveal delay={.1}><p className="work-pro__intro">{WORK.intro}</p></Reveal>
+    <div className="work-pro__list">
+      {WORK.items.map((item, index) => <Reveal key={item.id} className="work-pro__item" delay={.15 + index * .1} distance={30}>
+        <article aria-labelledby={`work-${item.id}`}>
+          <p className="slab-row__meta">{item.kind}</p>
+          <h3 id={`work-${item.id}`}>{item.title}</h3>
+          <p className="slab-row__summary">{item.summary}</p>
+          <p className="work-pro__text">{item.description}</p>
+          <ExternalLink className="relic__link" href={item.link.href}>Voir le site</ExternalLink>
+        </article>
+      </Reveal>)}
+    </div>
+  </section>
+}
+
 export default function Projects() {
   const published = PROJECTS.filter(project => !project.draft)
   const drafts = PROJECTS.filter(project => project.draft)
   return <section className="work section" aria-labelledby="projets-title">
     <ChapterHeading numeral="III" title="Projets" id="projets-title" tag="h1" />
     <Reveal className="section-intro"><p>Des projets perso, associatifs ou de formation. Chacun m’a appris quelque chose, c’est un peu pour ça qu’ils sont exposés ici.</p></Reveal>
+    <WorkSection />
+    <h2 className="work-pro__title work-pro__title--perso">Projets perso</h2>
     <div className="slab-list">
       {published.map((project, index) => <ProjectRow key={project.id} project={project} index={index} />)}
       {drafts.length > 0 && <section className="slab-drafts" aria-label="Projets à venir">

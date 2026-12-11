@@ -43,6 +43,27 @@ export type Project = {
   beforeAfter?: { label: string, before: string, after: string }[]
 }
 
+// Mon boulot : le travail chez ELA Software, présenté à part des projets perso (page Projets).
+export type WorkItem = { id: string, kind: string, title: string, summary: string, description: string, link: { label: string, href: string } }
+
+export const WORK = {
+  intro: 'La journée, je suis développeur chez ELA Software. Voici où je passe mes heures de bureau, et sur quoi.',
+  items: [
+    {
+      id: 'ela-software', kind: 'Mon employeur · Depuis août 2024', title: 'ELA Software',
+      summary: 'Un éditeur de logiciels pour le bâtiment, installé à Basse-Goulaine, près de Nantes.',
+      description: 'Ses outils aident les maîtres d’œuvre, les économistes et les bureaux d’études à rédiger leurs pièces écrites, chiffrer leurs projets et analyser les offres. J’y développe en C# côté back et en React côté front, et je fais un peu de support. Avoir les clients au bout du fil, c’est encore la meilleure façon de savoir ce qui les aide vraiment.',
+      link: { label: 'elasoftware.fr', href: 'https://www.elasoftware.fr/' },
+    },
+    {
+      id: 'quantiplan', kind: 'Logiciel · ELA Software', title: 'Quantiplan',
+      summary: 'Le logiciel de métré sur plans : on mesure directement sur le dessin.',
+      description: 'On importe ses plans en PDF ou en DWG, on cale l’échelle, puis on relève longueurs, surfaces et quantités à même le plan, avec des calques et des compteurs. Les chiffres partent ensuite vers les autres outils de la maison, comme Multidoc. Je fais partie de l’équipe qui le fait avancer.',
+      link: { label: 'Quantiplan', href: 'https://www.elasoftware.fr/logiciel/decouvrez-notre-logiciel-quantiplan' },
+    },
+  ] as WorkItem[],
+}
+
 export const PROJECTS: Project[] = [
   {
     id: 'site-perso', title: 'Ce site', kind: 'Portfolio · refonte', year: '2026',

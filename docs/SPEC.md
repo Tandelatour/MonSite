@@ -77,6 +77,7 @@ Séquence au défilement : le buste kintsugi pivote et se déplace pendant que l
 
 ### Projets — 🔧 à améliorer
 Liste en alternance stèle / récit, puis « Sur l'établi » pour les projets à venir (`draft`). Chaque projet a une étude de cas (`/projets/<id>/`) aux sections facultatives : contexte, rôle, démarche, difficultés, résultat.
+- Section « Mon boulot » en tête de page (ajoutée le 2026-12-11) : ELA Software et Quantiplan, textes et liens dans `WORK` (`content.ts`), à part des projets perso.
 - Seule l'étude de cas de « Ce site » (`site-perso`, ajouté le 2026-11-28) est rédigée.
 - Captures avant / après (`beforeAfter` dans `content.ts`, comparées au curseur) : uniquement pour « Ce site », ancien WordPress tanlatour.fr face au nouveau site. Images dans `public/media/projects/site-perso/`.
 
