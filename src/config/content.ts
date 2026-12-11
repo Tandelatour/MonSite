@@ -52,13 +52,13 @@ export const WORK = {
     {
       id: 'ela-software', kind: 'Mon employeur · Depuis août 2024', title: 'ELA Software',
       summary: 'Un éditeur de logiciels pour les pros du bâtiment, installé à Basse-Goulaine, près de Nantes.',
-      description: 'Ses outils aident les maîtres d’œuvre, les économistes et les bureaux d’études à rédiger, chiffrer et mesurer leurs projets. J’y fais aussi du support : au téléphone, les clients me disent ce qui les aide vraiment, et ça finit souvent dans le code.',
+      description: 'Multidoc pour rédiger les pièces écrites et chiffrer, Quantiplan pour mesurer sur plans, ELA Build pour travailler à plusieurs en ligne. J’y fais aussi du support : au téléphone, les clients me disent ce qui les aide vraiment, et ça finit souvent dans le code.',
       link: { label: 'elasoftware.fr', href: 'https://www.elasoftware.fr/' },
     },
     {
       id: 'quantiplan', kind: 'Logiciel · Je développe dessus', title: 'Quantiplan',
       summary: 'Le logiciel de métré sur plans : on mesure directement sur le dessin.',
-      description: 'Je suis autonome dessus, de l’échange avec les clients jusqu’à la livraison. Et en ce moment, je crée de zéro sa petite sœur en ligne : un module Quantiplan qui viendra s’ajouter à ELA Build, l’outil collaboratif de la maison.',
+      description: 'On importe ses plans en PDF ou en DWG, on cale l’échelle, puis on relève longueurs, surfaces et quantités directement dessus, avec des calques et des compteurs. Les métrés partent ensuite vers Multidoc pour chiffrer le projet. Je suis autonome sur le logiciel, et je travaille aussi sur le futur module de métré d’ELA Build, la version en ligne.',
       link: { label: 'Quantiplan', href: 'https://www.elasoftware.fr/logiciel/decouvrez-notre-logiciel-quantiplan' },
     },
   ] as WorkItem[],
