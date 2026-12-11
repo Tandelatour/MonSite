@@ -58,7 +58,7 @@ export const WORK = {
     {
       id: 'quantiplan', kind: 'Logiciel · Je développe dessus', title: 'Quantiplan',
       summary: 'Le logiciel de métré sur plans : on mesure directement sur le dessin.',
-      description: 'On importe ses plans en PDF ou en DWG, on cale l’échelle, puis on relève longueurs, surfaces et quantités directement dessus, avec des calques et des compteurs. Les métrés partent ensuite vers Multidoc pour chiffrer le projet. Je suis autonome sur le logiciel, et je travaille aussi sur le futur module de métré d’ELA Build, la version en ligne.',
+      description: 'Architectes, économistes, maîtres d’œuvre et bureaux d’études y importent leurs plans en PDF, en DWG ou en image, calent l’échelle, puis relèvent longueurs, surfaces et quantités directement dessus. Les quantités partent ensuite dans Multidoc ou dans Excel pour chiffrer le projet. Je suis autonome sur le logiciel, et je travaille aussi sur le futur module de métré d’ELA Build, la version en ligne.',
       link: { label: 'Quantiplan', href: 'https://www.elasoftware.fr/logiciel/decouvrez-notre-logiciel-quantiplan' },
     },
   ] as WorkItem[],
