@@ -52,17 +52,17 @@ export const WORK = {
     {
       id: 'ela-software', kind: 'Mon employeur · Depuis août 2024', title: 'ELA Software',
       summary: 'Un éditeur de logiciels pour les pros du bâtiment, installé à Basse-Goulaine, près de Nantes.',
-      description: 'Ses outils aident les maîtres d’œuvre, les économistes et les bureaux d’études à rédiger, chiffrer et mesurer leurs projets. Côté support, je réponds aux clients au téléphone, je les aide à prendre en main les logiciels et, pendant un temps, j’ai assuré seul les démos et le support. Un client qui appelle agacé et raccroche content, c’est une petite victoire à chaque fois. Et ce que j’entends au téléphone finit souvent dans le code.',
+      description: 'Ses outils aident les maîtres d’œuvre, les économistes et les bureaux d’études à rédiger, chiffrer et mesurer leurs projets. J’y fais aussi du support : au téléphone, les clients me disent ce qui les aide vraiment, et ça finit souvent dans le code.',
       link: { label: 'elasoftware.fr', href: 'https://www.elasoftware.fr/' },
     },
     {
       id: 'quantiplan', kind: 'Logiciel · Je développe dessus', title: 'Quantiplan',
       summary: 'Le logiciel de métré sur plans : on mesure directement sur le dessin.',
-      description: 'On importe ses plans en PDF ou en DWG, on cale l’échelle, puis on relève longueurs, surfaces et quantités à même le plan. En un an, j’y ai livré 6 versions, avec 18 évolutions et 15 correctifs : à peu près une contribution tous les dix jours, en parallèle du support. Parmi elles, l’échelle numérique, très attendue par les clients. J’ai aussi mis en place une méthode agile dans l’équipe, et je participe maintenant à la version web, Quantiplan Online.',
+      description: 'Je suis autonome dessus, de l’échange avec les clients jusqu’à la livraison. Et en ce moment, je crée de zéro sa petite sœur en ligne : un module Quantiplan qui viendra s’ajouter à ELA Build, l’outil collaboratif de la maison.',
       link: { label: 'Quantiplan', href: 'https://www.elasoftware.fr/logiciel/decouvrez-notre-logiciel-quantiplan' },
     },
   ] as WorkItem[],
-  outro: 'À côté, je continue d’apprendre : OpenClassrooms pour TypeScript et React, Root Me pour la sécurité. En ce moment, je creuse le code propre, l’architecture logicielle et la performance.',
+  outro: 'À côté, je continue d’apprendre : OpenClassrooms pour TypeScript et React, Root Me pour la sécurité.',
 }
 
 export const PROJECTS: Project[] = [
