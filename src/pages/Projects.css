@@ -34,6 +34,7 @@
 /* [2] Mon boulot : deux plaques côte à côte, cadre doré discret, avant les projets perso. */
 .work-pro { max-width:1080px; margin:clamp(5rem,10vw,8rem) auto 0; --brand-accent:var(--gold); }
 .work-pro__title { margin:0; color:var(--gold); font:var(--label); letter-spacing:.3em; text-align:center; text-transform:uppercase; }
+.work-pro__outro { margin-top:clamp(2.5rem,5vw,3.5rem); }
 .work-pro__title--perso { margin-top:clamp(6rem,11vw,9rem); }
 .work-pro__intro { max-width:38rem; margin:1.2rem auto 0; color:var(--muted); font:italic clamp(1.15rem,1.6vw,1.35rem)/1.5 'Cormorant Garamond',serif; text-align:center; }
 .work-pro__list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1.5rem,4vw,3rem); margin-top:clamp(2.5rem,5vw,4rem); }

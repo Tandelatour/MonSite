@@ -48,6 +48,7 @@ function WorkSection() {
         </article>
       </Reveal>)}
     </div>
+    <Reveal delay={.1}><p className="work-pro__intro work-pro__outro">{WORK.outro}</p></Reveal>
   </section>
 }
 
