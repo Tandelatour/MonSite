@@ -36,36 +36,27 @@ export type Project = {
   brand: ProjectBrand
   summary: string
   description: string
-  links: { label: string, href: string }[]
+  /** cta : texte du bouton, sinon « Voir le code » ou « Voir le site ». */
+  links: { label: string, href: string, cta?: string }[]
   tags: string[]
   caseStudy?: CaseStudy
   /** Captures avant / après, comparées au curseur sur la page du projet. */
   beforeAfter?: { label: string, before: string, after: string }[]
 }
 
-// Mon boulot : le travail chez ELA Software, présenté à part des projets perso (page Projets).
-export type WorkItem = { id: string, /** Logo officiel, sur fond transparent. */ logo: string, kind: string, title: string, summary: string, description: string, link: { label: string, href: string } }
-
-export const WORK = {
-  intro: 'La journée, je suis chez ELA Software, avec deux casquettes : développeur sur Quantiplan et support technique sur les logiciels de la maison.',
-  items: [
-    {
-      id: 'ela-software', logo: '/media/logos/ela-software.webp', kind: 'Mon employeur · Depuis août 2024', title: 'ELA Software',
-      summary: 'Un éditeur de logiciels pour les pros du bâtiment, installé à Basse-Goulaine, près de Nantes.',
-      description: 'Multidoc pour rédiger les pièces écrites et chiffrer, Quantiplan pour mesurer sur plans, ELA Build pour travailler à plusieurs en ligne. J’y fais aussi du support : au téléphone, les clients me disent ce qui les aide vraiment, et ça finit souvent dans le code.',
-      link: { label: 'elasoftware.fr', href: 'https://www.elasoftware.fr/' },
-    },
-    {
-      id: 'quantiplan', logo: '/media/logos/quantiplan.webp', kind: 'Logiciel · Je développe dessus', title: 'Quantiplan',
-      summary: 'Le logiciel de métré sur plans : on mesure directement sur le dessin.',
-      description: 'Architectes, économistes, maîtres d’œuvre et bureaux d’études y importent leurs plans en PDF, en DWG ou en image, calent l’échelle, puis relèvent longueurs, surfaces et quantités directement dessus. Les quantités partent ensuite dans Multidoc ou dans Excel pour chiffrer le projet. J’ai une belle part d’autonomie sur le logiciel, et je travaille aussi sur le futur module de métré d’ELA Build, la version en ligne.',
-      link: { label: 'Quantiplan', href: 'https://www.elasoftware.fr/logiciel/decouvrez-notre-logiciel-quantiplan' },
-    },
-  ] as WorkItem[],
-  outro: 'À côté, je continue d’apprendre : OpenClassrooms pour TypeScript et React, Root Me pour la sécurité.',
-}
-
 export const PROJECTS: Project[] = [
+  {
+    id: 'mon-boulot', title: 'Mon boulot', kind: 'Pro · ELA Software', year: 'Depuis 2024',
+    // Couleurs relevées sur le logo Quantiplan : verts sur marbre noir.
+    brand: { logo: '/media/logos/quantiplan.webp', wordmark: true, deep: '#050806', tint: '#15823a', vein: '#b3cf5a', accent: '#67b231', glow: '#3aa635', edge: '#0a120c', seed: 23 },
+    summary: 'Développeur chez ELA Software, un éditeur de logiciels pour les pros du bâtiment, près de Nantes. Mon terrain de jeu : Quantiplan.',
+    description: 'Quantiplan est un logiciel de métré : architectes, économistes et bureaux d’études y importent leurs plans en PDF ou en DWG, calent l’échelle, puis relèvent longueurs, surfaces et quantités directement dessus, avant de les envoyer vers Multidoc ou Excel pour chiffrer le projet. J’ai une belle part d’autonomie sur le logiciel, et je travaille aussi sur le futur module de métré d’ELA Build, la version en ligne. À côté, je fais du support : les clients me disent ce qui les aide vraiment, et ça finit souvent dans le code.',
+    links: [
+      { label: 'Quantiplan', href: 'https://www.elasoftware.fr/logiciel/decouvrez-notre-logiciel-quantiplan', cta: 'Voir Quantiplan' },
+      { label: 'ELA Software', href: 'https://www.elasoftware.fr/', cta: 'Voir ELA Software' },
+    ],
+    tags: ['C#, .NET', 'TypeScript, React', 'PostgreSQL', 'Support client'],
+  },
   {
     id: 'site-perso', title: 'Ce site', kind: 'Portfolio · refonte', year: '2026',
     // Couleurs du site lui-même : marbre noir, veines et accents d'or.
