@@ -1,0 +1,16 @@
+/* Le mot déclencheur : rien ne le distingue, sauf un pointillé à peine visible. */
+.egg-childhood__trigger { all:unset; pointer-events:auto; cursor:help; border-bottom:1px dotted #c99b4255; transition:color .3s, border-color .3s; }
+.egg-childhood__trigger:hover, .egg-childhood__trigger[aria-expanded="true"] { color:var(--gold-light); border-bottom-color:var(--gold-light); }
+.egg-childhood__trigger:focus-visible { outline:1px solid var(--gold-light); outline-offset:2px; }
+
+/* La photo : un tirage qui glisse depuis le bord gauche, légèrement de travers. */
+.egg-childhood { position:fixed; z-index:60; left:clamp(.75rem,3vw,3rem); top:50%; width:min(78vw,340px); margin:0; padding:.6rem .6rem .75rem;
+  border:1px solid #c99b4245; background:#14100b; box-shadow:0 24px 60px #000c;
+  opacity:0; transform:translate(-130%,-50%) rotate(-9deg); transition:transform .7s cubic-bezier(.2,.8,.2,1), opacity .4s; pointer-events:none; }
+.egg-childhood.is-open { opacity:1; transform:translate(0,-50%) rotate(-3deg); pointer-events:auto; }
+.egg-childhood img { display:block; width:100%; height:auto; filter:sepia(.12) saturate(.92); }
+.egg-childhood figcaption { margin-top:.55rem; color:#bfae92; font:italic 400 1rem/1.35 'Cormorant Garamond',serif; }
+@media (prefers-reduced-motion:reduce) { .egg-childhood { transition:opacity .3s; } }
+/* La scène du buste est épinglée par GSAP dans un .pin-spacer qui recouvre le texte :
+   on le laisse transparent aux clics pour que le mot reste atteignable (le buste n'est pas interactif). */
+.relic-seq > .pin-spacer { pointer-events:none; }
