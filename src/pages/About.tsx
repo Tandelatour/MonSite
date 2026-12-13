@@ -5,6 +5,7 @@ import { CV, PROFILE } from '../config/content'
 import RelicViewer from '../components/goth/RelicViewer'
 import type { RelicPose } from '../components/goth/RelicViewer'
 import { ChapterHeading, Reveal } from '../components/goth/Reveal'
+import ChildhoodEgg from '../components/egg/ChildhoodEgg'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -88,12 +89,20 @@ function AboutTitle() {
   return <h1 className="relic-seq__heading" id="apropos-title"><span aria-hidden="true">I</span>À propos</h1>
 }
 
+// Easter egg : « premier ordi » fait apparaître la photo de 1997 (le texte validé ne change pas).
+const EGG_WORDS = 'premier ordi'
+function withChildhoodEgg(paragraph: string) {
+  const at = paragraph.indexOf(EGG_WORDS)
+  if (at < 0) return paragraph
+  return <>{paragraph.slice(0, at)}<ChildhoodEgg>{EGG_WORDS}</ChildhoodEgg>{paragraph.slice(at + EGG_WORDS.length)}</>
+}
+
 function AboutCopy() {
   return <>
     <AboutTitle />
     <p className="eyebrow">Développement · création · histoire</p>
     <h3 data-seq="hook">{PROFILE.aboutHook[0]}<br /><em>{PROFILE.aboutHook[1]}</em></h3>
-    <div className="relic-seq__body" data-seq="body">{PROFILE.about.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
+    <div className="relic-seq__body" data-seq="body">{PROFILE.about.map(paragraph => <p key={paragraph}>{withChildhoodEgg(paragraph)}</p>)}</div>
   </>
 }
 
