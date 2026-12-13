@@ -83,6 +83,13 @@ export default function Nave() {
         <h2 id="home-about-title" className="home-about__hook">{HOME.about.hook[0]}<br /><em>{HOME.about.hook[1]}</em></h2>
         <p className="home-about__lead">{PROFILE.welcome[0]}</p>
       </Reveal>
+      {/* Le souvenir : une photo d'album, posée comme un tirage. */}
+      <Reveal delay={.25} distance={16}>
+        <figure className="home-about__souvenir">
+          <img src="/media/debuts-ordinateur-1997.webp" alt="Tan à 4 ans, la main sur la souris d’un ordinateur" width={742} height={498} loading="lazy" decoding="async" />
+          <figcaption>Mes débuts à l’ordinateur, sur le bureau de Papy. 4 ans, 1997.</figcaption>
+        </figure>
+      </Reveal>
       <Reveal delay={.4} distance={16}><a className="relic__link" href={hrefOf('about')}>Faire connaissance<b aria-hidden="true">→</b></a></Reveal>
     </div>
   </section>
