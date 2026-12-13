@@ -26,7 +26,7 @@ export default function ChildhoodEgg({ children }: { children: React.ReactNode }
     {createPortal(
       <figure className={`egg-childhood ${open ? 'is-open' : ''}`} aria-hidden={!open} onClick={() => setOpen(false)}>
         <img src="/media/debuts-ordinateur-1997.webp" alt="Tan à 4 ans, la main sur la souris de l’ordinateur de son grand-père" width={742} height={498} loading="lazy" decoding="async" />
-        <figcaption>Avant le mien, il y avait celui de Papy. 4 ans, 1997.</figcaption>
+        <figcaption>Avant le mien, il y avait celui de mon grand-père. 4 ans, 1997.</figcaption>
       </figure>,
       document.body,
     )}
