@@ -41,7 +41,12 @@ jobs:
       - run: yarn install --frozen-lockfile
       - run: yarn build
 
+      # Le FTP d'Hostinger ne répond parfois pas à temps (« Timeout (control socket) »).
+      # On attend 2 minutes au lieu de 30 s, et si ça échoue quand même, on réessaie
+      # une seule fois après 30 s. Si le 2e essai échoue, le déploiement s'arrête.
       - name: Envoi sur Hostinger
+        id: ftp
+        continue-on-error: true
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -49,3 +54,19 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           server-dir: ${{ secrets.FTP_SERVER_DIR }}
           local-dir: ./dist/
+          timeout: 120000
+
+      - name: Pause avant le 2e essai
+        if: steps.ftp.outcome == 'failure'
+        run: sleep 30
+
+      - name: Envoi sur Hostinger (2e essai)
+        if: steps.ftp.outcome == 'failure'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          local-dir: ./dist/
+          timeout: 120000
