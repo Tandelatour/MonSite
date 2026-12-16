@@ -48,6 +48,6 @@ export default function SiteFrame({ route, children }: { route: RouteId, childre
       </nav>
     </header>
     {children}
-    <footer className="frame__footer"><img src="/favicon.svg" alt="" width="123" height="265" /><p>© 2026 · {PROFILE.name}</p></footer>
+    <footer className="frame__footer"><img src="/favicon.svg" alt="" width="123" height="265" /><p>© 2026 · {PROFILE.name} · <a href={hrefOf('legal')} aria-current={route === 'legal' ? 'page' : undefined}>Mentions légales</a></p></footer>
   </>
 }

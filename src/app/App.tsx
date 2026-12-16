@@ -12,6 +12,7 @@ import About from '../pages/About'
 import Projects from '../pages/Projects'
 import Contact from '../pages/Contact'
 import ProjectPage from '../pages/ProjectPage'
+import Legal from '../pages/Legal'
 import TargetCursor from '../components/reactbits/TargetCursor'
 
 // Durée de fermeture du voile (doit correspondre à la transition .veil dans SiteFrame.css).
@@ -20,7 +21,7 @@ const VEIL_MS = 640
 // Intro (ArrivalGate) désactivée pendant le développement : repasser à true avant la mise en ligne.
 const SHOW_ARRIVAL = true
 
-const PAGES ={ nave: Nave, about: About, projects: Projects, contact: Contact, project: ProjectPage }
+const PAGES ={ nave: Nave, about: About, projects: Projects, contact: Contact, legal: Legal, project: ProjectPage }
 
 // Clé de page : deux projets différents sont deux pages (le voile passe entre elles).
 const pageKey = (path: string) => { const route = parseRoute(path); return pageOf(route.id) + ':' + (route.slug ?? '') }

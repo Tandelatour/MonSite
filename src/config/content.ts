@@ -157,3 +157,35 @@ export const HOME = {
     lead: 'Un projet, une question ou juste l’envie d’échanger ? Écrivez-moi, je vous répondrai avec plaisir.',
   },
 }
+
+// Mentions légales (loi LCEN) et confidentialité. Éditeur non professionnel : seul le nom d'usage est affiché,
+// l'identité complète est confiée à l'hébergeur (art. 6, III, 2 de la loi n° 2004-575 du 21 juin 2004).
+export const LEGAL: { title: string, paragraphs: string[] }[] = [
+  {
+    title: 'Éditeur du site',
+    paragraphs: [
+      `Ce site est un portfolio personnel, sans activité commerciale, édité et publié par ${PROFILE.name}. Contact : ${PROFILE.email}.`,
+      'L’éditeur agit à titre non professionnel : comme le permet l’article 6, III, 2 de la loi n° 2004-575 du 21 juin 2004 (LCEN), ses coordonnées personnelles ne sont pas publiées ici. Elles ont été communiquées à l’hébergeur.',
+    ],
+  },
+  {
+    title: 'Hébergeur',
+    paragraphs: ['Hostinger International Ltd, 61 Lordou Vironos Street, 6023 Larnaca, Chypre. Site : www.hostinger.fr.'],
+  },
+  {
+    title: 'Données personnelles',
+    paragraphs: [
+      'Le site ne collecte aucune donnée personnelle : pas de formulaire, pas de compte, pas d’outil de statistiques ni de publicité. Les polices et les images sont hébergées avec le site, rien n’est chargé depuis un service tiers.',
+      'Comme tout hébergeur, Hostinger garde des journaux techniques (adresse IP, date, page demandée) pour la sécurité et le bon fonctionnement du serveur.',
+      `Si vous m’écrivez, votre message reste dans ma boîte mail et sert seulement à vous répondre. Vous pouvez demander à tout moment à le consulter ou à le faire supprimer à ${PROFILE.email}, et saisir la CNIL (cnil.fr) en cas de souci.`,
+    ],
+  },
+  {
+    title: 'Cookies',
+    paragraphs: ['Aucun cookie, donc aucun bandeau. Le navigateur retient seulement, le temps de l’onglet ouvert, que vous avez déjà vu l’intro, pour ne pas vous la remontrer. Cette information ne quitte pas votre appareil.'],
+  },
+  {
+    title: 'Propriété intellectuelle',
+    paragraphs: ['Les textes, dessins et visuels du site sont de Tan, sauf mention contraire. Les logos des projets appartiennent à leurs propriétaires respectifs. Pour réutiliser quelque chose, il suffit de demander.'],
+  },
+]

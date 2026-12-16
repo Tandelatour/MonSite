@@ -1,4 +1,4 @@
-import { CV, PROFILE, PROJECTS } from './content'
+import { CV, LEGAL, PROFILE, PROJECTS } from './content'
 import type { Project } from './content'
 
 // [1] Référencement : titre, description, adresse canonique et données structurées de chaque page.
@@ -93,6 +93,11 @@ const STATIC_PAGES = {
     title: 'Contact — Tan Latour, développeur logiciel',
     description: 'Un projet, une question ou juste l’envie d’échanger : écrivez à Tan Latour, développeur logiciel près de Nantes.',
   },
+  legal: {
+    path: '/mentions-legales/',
+    title: 'Mentions légales — Tan Latour',
+    description: 'Éditeur, hébergeur, données personnelles et cookies du site de Tan Latour : pas de traceur, pas de collecte.',
+  },
 } as const
 
 export type StaticPageId = keyof typeof STATIC_PAGES
@@ -115,6 +120,8 @@ export function staticMeta(id: StaticPageId): PageMeta {
     }
     case 'contact':
       return { ...base, type: 'website', jsonLd: [website, person, webPage('ContactPage', page.path, page.title, page.description, { mainEntity: { '@id': PERSON_ID } }), breadcrumb([{ name: 'Contact', path: page.path }])] }
+    case 'legal':
+      return { ...base, type: 'website', jsonLd: [website, webPage('WebPage', page.path, page.title, page.description), breadcrumb([{ name: 'Mentions légales', path: page.path }])] }
   }
 }
 
@@ -188,10 +195,12 @@ export function fallbackBody(meta: PageMeta) {
     main = `<h1>Projets</h1>${p('Des projets perso, associatifs ou de formation. Chacun m’a appris quelque chose, c’est un peu pour ça qu’ils sont exposés ici.')}<ul>${projectList}</ul>`
   } else if (meta.path === '/contact/') {
     main = `<h1>Contact</h1>${p('Un projet, une question ou juste l’envie d’échanger : écrivez-moi, je réponds.')}<p><a href="mailto:${esc(PROFILE.email)}">${esc(PROFILE.email)}</a></p>`
+  } else if (meta.path === '/mentions-legales/') {
+    main = `<h1>Mentions légales</h1>${LEGAL.map(part => `<h2>${esc(part.title)}</h2>${part.paragraphs.map(p).join('')}`).join('')}`
   } else if (meta.noindex && meta.path === '/404.html') {
     main = `<h1>Page introuvable</h1>${p(meta.description)}${p('')}${a('/', 'Retour à l’accueil')}`
   } else {
     main = `<h1>${esc(PROFILE.name)}</h1>${p('Développeur logiciel, un œil de graphiste, reconstituteur le week-end.')}${PROFILE.welcome.map(p).join('')}<h2>Projets</h2><ul>${projectList}</ul>`
   }
-  return `<div class="prerender">${nav}<main>${main}</main><footer>${p(`© 2026 · ${PROFILE.name}`)}</footer></div>`
+  return `<div class="prerender">${nav}<main>${main}</main><footer><p>© 2026 · ${esc(PROFILE.name)} · ${a('/mentions-legales/', 'Mentions légales')}</p></footer></div>`
 }

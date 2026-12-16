@@ -10,6 +10,7 @@ export const ROUTES = {
   journey: 'parcours',
   projects: 'projets',
   contact: 'contact',
+  legal: 'mentions-legales',
 } as const
 
 export type StaticRouteId = keyof typeof ROUTES
