@@ -57,7 +57,7 @@ const person = {
   address: { '@type': 'PostalAddress', addressLocality: PROFILE.location, addressRegion: 'Pays de la Loire', addressCountry: 'FR' },
   knowsAbout: ['C#', '.NET', 'ASP.NET Core', 'React', 'TypeScript', 'JavaScript', 'API REST', 'Microservices', 'SaaS', 'PostgreSQL', 'MySQL', 'SQL', 'Git', 'Three.js', 'WordPress', 'IA générative', 'Support technique logiciel', 'Graphisme', 'Conception d’interfaces', 'UI / UX'],
   knowsLanguage: 'fr',
-  sameAs: [GITLAB_URL, GITHUB_URL],
+  sameAs: [PROFILE.linkedin, GITLAB_URL, GITHUB_URL],
 }
 
 const website = { '@type': 'WebSite', '@id': WEBSITE_ID, name: SITE_NAME, url: url('/'), inLanguage: 'fr-FR', author: { '@id': PERSON_ID } }
@@ -203,7 +203,7 @@ export function fallbackBody(meta: PageMeta) {
   } else if (meta.path === '/projets/') {
     main = `<h1>Projets</h1>${p('Des projets perso, associatifs ou de formation. Chacun m’a appris quelque chose, c’est un peu pour ça qu’ils sont exposés ici.')}<ul>${projectList}</ul>`
   } else if (meta.path === '/contact/') {
-    main = `<h1>Contact</h1>${p('Un projet, une question ou juste l’envie d’échanger : écrivez-moi, je réponds.')}<p><a href="mailto:${esc(PROFILE.email)}">${esc(PROFILE.email)}</a></p>`
+    main = `<h1>Contact</h1>${p('Un projet, une question ou juste l’envie d’échanger : écrivez-moi, je réponds.')}<p><a href="mailto:${esc(PROFILE.email)}">${esc(PROFILE.email)}</a></p><p>${a(PROFILE.linkedin, 'LinkedIn')}</p>`
   } else if (meta.path === '/mentions-legales/') {
     main = `<h1>Mentions légales</h1>${LEGAL.map(part => `<h2>${esc(part.title)}</h2>${part.paragraphs.map(p).join('')}`).join('')}`
   } else if (meta.noindex && meta.path === '/404.html') {

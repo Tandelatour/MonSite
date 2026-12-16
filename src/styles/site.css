@@ -134,6 +134,8 @@ img { display:block; max-width:100%; }
 .contact__mail { position:relative; display:inline-flex; align-items:baseline; gap:1rem; max-width:100%; margin:clamp(2rem,5vw,4rem) auto 0; padding-bottom:.5rem; border-bottom:1px solid var(--gold); color:var(--gold-light); font:500 clamp(1.5rem,4.2vw,4.2rem)/1.1 'Cormorant Garamond',serif; text-decoration:none; overflow-wrap:anywhere; }
 .contact__mail b { font:400 1.1rem Cinzel,serif; }
 .contact__mail:hover { color:#fff1c4; }
+.contact__link { display:inline-block; margin-top:1.6rem; color:var(--gold); font:500 clamp(.95rem,1.6vw,1.15rem) Cinzel,serif; letter-spacing:.12em; text-transform:uppercase; text-decoration:none; }
+.contact__link:hover { color:#fff1c4; }
 
 
 /* [6] Adaptations : tablette puis téléphone. */

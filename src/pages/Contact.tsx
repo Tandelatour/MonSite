@@ -15,6 +15,9 @@ export default function Contact() {
           <b aria-hidden="true">↗</b>
         </a>
       </Reveal>
+      <Reveal delay={.2}>
+        <a className="contact__link" href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer me">LinkedIn <b aria-hidden="true">↗</b></a>
+      </Reveal>
     </div>
   </section>
 }

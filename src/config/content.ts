@@ -3,6 +3,7 @@ export const PROFILE = {
   name: 'Tan Latour',
   email: 'tandelatour@gmail.com',
   location: 'Nantes',
+  linkedin: 'https://www.linkedin.com/in/tan-latour-b1159b257/',
   welcome: ['Moi, c’est Tan. La journée, je développe des applications et je fais du support technique logiciel chez ELA Software. Le soir… je continue à fabriquer des trucs. Ça peut être une appli, un site, un projet de couture ou d’artisanat. Depuis peu, je me suis aussi mis à l’électronique. Quand je décroche du clavier, je joue de la guitare, je dessine, je fais du jeu de rôle ou je joue aux jeux vidéo. Et je fais de la reconstitution historique depuis 2009.'],
   about: [
     'Moi, c’est Tan. Je vis à Nantes et je suis développeur chez ELA Software depuis août 2024, avec un peu de support en plus. Je travaille sur un logiciel métier, en C# côté back et en TypeScript avec React côté front. J’ai aussi suivi une formation en IA, et ces outils font maintenant partie du quotidien : Claude au boulot, Codex à côté, et quelques modèles locaux que je teste avec Ollama.',
