@@ -5,8 +5,9 @@ import type { Project } from './content'
 // Fichier sans dépendance au navigateur : le build s'en sert aussi pour générer une page HTML par route.
 export const SITE_URL = 'https://tanlatour.fr'
 export const SITE_NAME = 'Tan Latour'
-export const OG_IMAGE = { url: `${SITE_URL}/media/og-image.png`, width: 1200, height: 630, alt: 'Tan Latour, développeur logiciel à Nantes' }
+export const OG_IMAGE = { url: `${SITE_URL}/media/og-image.png`, width: 1200, height: 630, alt: 'Tan Latour, développeur C# .NET et React à Nantes' }
 export const GITLAB_URL = 'https://gitlab.com/Tandelatour'
+export const GITHUB_URL = 'https://github.com/Tandelatour'
 
 export type PageMeta = {
   path: string
@@ -35,20 +36,28 @@ const person = {
   '@type': 'Person',
   '@id': PERSON_ID,
   name: PROFILE.name,
+  givenName: 'Tan',
   url: url('/'),
   image: url('/media/portrait.jpg'),
-  jobTitle: 'Développeur logiciel',
-  description: 'Développeur logiciel près de Nantes : C#, React, API et microservices.',
-  worksFor: { '@type': 'Organization', name: 'ELA Software' },
+  jobTitle: 'Développeur logiciel full stack C# .NET et React',
+  description: 'Développeur full stack près de Nantes : C# / .NET côté back, React et TypeScript côté front, sur un logiciel métier et sa version SaaS chez ELA Software.',
+  worksFor: { '@type': 'Organization', name: 'ELA Software', url: 'https://www.elasoftware.fr/' },
+  // [2] Métier et compétences dans le vocabulaire des offres d'emploi, pour les recruteurs et les moteurs de recherche.
+  hasOccupation: {
+    '@type': 'Occupation',
+    name: 'Développeur logiciel full stack',
+    occupationLocation: { '@type': 'City', name: 'Nantes' },
+    skills: 'C#, .NET, ASP.NET Core, React, TypeScript, JavaScript, API REST, SQL, Git, SaaS, support technique logiciel, conception d’interfaces',
+  },
   alumniOf: [
     { '@type': 'EducationalOrganization', name: 'ENI École Informatique', address: { '@type': 'PostalAddress', addressLocality: 'Nantes', addressCountry: 'FR' } },
     { '@type': 'CollegeOrUniversity', name: 'HEPH – Condorcet', address: { '@type': 'PostalAddress', addressLocality: 'Saint-Ghislain', addressCountry: 'BE' } },
   ],
   hasCredential: { '@type': 'EducationalOccupationalCredential', name: 'Titre RNCP Développeur Web et Web Mobile (niveau 5)', credentialCategory: 'Titre professionnel' },
   address: { '@type': 'PostalAddress', addressLocality: PROFILE.location, addressRegion: 'Pays de la Loire', addressCountry: 'FR' },
-  knowsAbout: ['C#', '.NET', 'ASP.NET Core', 'React', 'TypeScript', 'JavaScript', 'API REST', 'Microservices', 'PostgreSQL', 'MySQL', 'Three.js', 'WordPress', 'Graphisme', 'Conception d’interfaces'],
+  knowsAbout: ['C#', '.NET', 'ASP.NET Core', 'React', 'TypeScript', 'JavaScript', 'API REST', 'Microservices', 'SaaS', 'PostgreSQL', 'MySQL', 'SQL', 'Git', 'Three.js', 'WordPress', 'IA générative', 'Support technique logiciel', 'Graphisme', 'Conception d’interfaces', 'UI / UX'],
   knowsLanguage: 'fr',
-  sameAs: [GITLAB_URL],
+  sameAs: [GITLAB_URL, GITHUB_URL],
 }
 
 const website = { '@type': 'WebSite', '@id': WEBSITE_ID, name: SITE_NAME, url: url('/'), inLanguage: 'fr-FR', author: { '@id': PERSON_ID } }
@@ -70,27 +79,27 @@ export const projectPath = (project: Project) => `/projets/${project.id}/`
 const STATIC_PAGES = {
   nave: {
     path: '/',
-    title: 'Tan Latour — Développeur logiciel à Nantes (C#, React)',
-    description: 'Portfolio de Tan Latour, développeur logiciel près de Nantes : C# et React chez ELA Software, projets perso, parcours et contact.',
+    title: 'Tan Latour — Développeur C# .NET et React à Nantes',
+    description: 'Portfolio de Tan Latour, développeur full stack C# / .NET et React près de Nantes : logiciel métier et SaaS chez ELA Software, projets, parcours et contact.',
   },
   about: {
     path: '/a-propos/',
-    title: 'À propos — Tan Latour, développeur logiciel',
+    title: 'À propos — Tan Latour, développeur C# .NET et React',
     description: 'Tan Latour, du graphisme et du dessin au développement C# et React : l’ENI de Nantes, ELA Software, les projets du soir et les à-côtés.',
   },
   journey: {
     path: '/parcours/',
-    title: 'Parcours et CV — Tan Latour, développeur logiciel',
+    title: 'Parcours et CV — Tan Latour, développeur .NET et React',
     description: 'Expériences et formations de Tan Latour : développeur chez ELA Software, titre Développeur Web et Web Mobile à l’ENI de Nantes, graphisme en Belgique.',
   },
   projects: {
     path: '/projets/',
-    title: 'Projets — Tan Latour, développeur logiciel',
-    description: 'Les projets de Tan Latour : ce portfolio en React et Three.js, des sites WordPress pour une association et un café, BookyDou en ASP.NET Core.',
+    title: 'Projets — Tan Latour, développeur C# .NET et React',
+    description: 'Les projets de Tan Latour : un module SaaS chez ELA Software, ce portfolio en React et Three.js, des sites WordPress et BookyDou en ASP.NET Core.',
   },
   contact: {
     path: '/contact/',
-    title: 'Contact — Tan Latour, développeur logiciel',
+    title: 'Contact — Tan Latour, développeur C# .NET et React',
     description: 'Un projet, une question ou juste l’envie d’échanger : écrivez à Tan Latour, développeur logiciel près de Nantes.',
   },
 } as const
@@ -191,7 +200,7 @@ export function fallbackBody(meta: PageMeta) {
   } else if (meta.noindex && meta.path === '/404.html') {
     main = `<h1>Page introuvable</h1>${p(meta.description)}${p('')}${a('/', 'Retour à l’accueil')}`
   } else {
-    main = `<h1>${esc(PROFILE.name)}</h1>${p('Développeur logiciel, un œil de graphiste, reconstituteur le week-end.')}${PROFILE.welcome.map(p).join('')}<h2>Projets</h2><ul>${projectList}</ul>`
+    main = `<h1>${esc(PROFILE.name)}</h1>${p('Développeur full stack C# / .NET et React à Nantes, un œil de graphiste, reconstituteur le week-end.')}${PROFILE.welcome.map(p).join('')}<h2>Projets</h2><ul>${projectList}</ul>`
   }
   return `<div class="prerender">${nav}<main>${main}</main><footer>${p(`© 2026 · ${PROFILE.name}`)}</footer></div>`
 }
