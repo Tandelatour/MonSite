@@ -42,6 +42,8 @@ export type Project = {
   caseStudy?: CaseStudy
   /** Captures avant / après, comparées au curseur sur la page du projet. */
   beforeAfter?: { label: string, before: string, after: string }[]
+  /** Quelques images du projet, présentées comme des indices sur sa page. pixel : petit sprite agrandi sans flou. */
+  clues?: { src: string, alt: string, width: number, height: number, pixel?: boolean }[]
 }
 
 export const PROJECTS: Project[] = [
@@ -113,11 +115,29 @@ export const PROJECTS: Project[] = [
     links: [], tags: [],
   },
   {
-    id: 'le-hameau', title: 'Le Hameau', kind: 'Projet en cours', year: 'À venir', draft: true,
-    brand: { logo: '', deep: '#09090a', tint: '#4d4741', vein: '#d8cfc2', accent: '#b9ab98', glow: '#5c544b', edge: '#121111', seed: 57 },
-    summary: 'Un petit jeu 2D à l’ambiance douce et nostalgique, en cours de prototypage sous Unity pour PC et mobile.',
-    description: 'Le Hameau est un jeu 2D que je développe avec Unity, pour PC et mobile. J’ai envie d’en faire un jeu réconfortant, avec un petit côté nostalgique. Pour l’instant, je rédige le cahier des charges, je travaille sur les visuels et je teste mes premières idées dans un prototype. J’aimerais faire jouer mes proches d’ici quelques mois et m’appuyer sur leurs retours pour continuer à faire évoluer le jeu.',
-    links: [], tags: [],
+    id: 'le-hameau', title: 'Le Hameau', kind: 'Jeu 2D · projet perso', year: 'En cours',
+    // Couleurs relevées sur la maison du jeu : ardoises bleues, bois, torchis blond.
+    brand: { logo: '/media/logos/le-hameau.webp', deep: '#080a10', tint: '#46557e', vein: '#f0c987', accent: '#d39a5c', glow: '#4f7fae', edge: '#10131c', seed: 57 },
+    summary: 'Un jeu 2D sous Unity, fait pour le plaisir. J’y écris le code, mais aussi la musique et les dessins.',
+    description: 'Le Hameau, c’est mon projet perso, rien que pour le plaisir. Un jeu 2D fait avec Unity, qui me fait toucher à tout : la gestion du projet, le code, la composition musicale et le dessin. Je me suis même fabriqué mes propres éditeurs de pixel art et de sprites. En ce moment, je termine le pilote. Quand il sera prêt, il passera en bêta.',
+    links: [], tags: ['Unity, C#', 'Pixel art', 'Composition musicale', 'Gestion de projet'],
+    caseStudy: {
+      context: 'Le Hameau est un projet perso, que je mène pour le pur plaisir. C’est un jeu 2D à l’ambiance douce et un peu nostalgique, développé avec Unity.',
+      role: 'Je m’occupe de tout, et c’est un peu le principe : organiser le projet, coder, composer la musique et dessiner l’univers du jeu.',
+      approach: [
+        'Mener le jeu comme un vrai projet : un cahier des charges, des étapes, et un pilote avant tout le reste.',
+        'Coder le jeu en 2D avec Unity et C#.',
+        'Dessiner les décors et les objets en pixel art, avec mes propres éditeurs de pixel art et de sprites, fabriqués pour l’occasion.',
+        'Composer moi-même la musique du jeu.',
+      ],
+      outcome: 'Je suis en train de finaliser le pilote. Une fois terminé, je l’ouvrirai en bêta pour avoir de premiers retours. Pour le reste, je garde un peu de mystère : voici quelques indices.',
+    },
+    clues: [
+      { src: '/media/projects/le-hameau/maison.webp', alt: 'Une maison au toit d’ardoises bleues, en pixel art', width: 458, height: 600 },
+      { src: '/media/projects/le-hameau/arbre.png', alt: 'Un arbre au feuillage touffu, en pixel art', width: 62, height: 75, pixel: true },
+      { src: '/media/projects/le-hameau/branche.webp', alt: 'Une branche garnie de feuilles, en pixel art', width: 600, height: 542 },
+      { src: '/media/projects/le-hameau/potion-de-vie.gif', alt: 'Une potion de vie animée, en pixel art', width: 64, height: 64, pixel: true },
+    ],
   },
 ]
 

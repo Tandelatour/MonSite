@@ -78,7 +78,7 @@ Séquence au défilement : le buste kintsugi pivote et se déplace pendant que l
 ### Projets — 🔧 à améliorer
 Liste en alternance stèle / récit, puis « Sur l'établi » pour les projets à venir (`draft`). Chaque projet a une étude de cas (`/projets/<id>/`) aux sections facultatives : contexte, rôle, démarche, difficultés, résultat.
 - « Mon boulot » (ELA Software, Quantiplan) est un projet comme les autres, en tête de `PROJECTS` (2026-12-11), avec le logo Quantiplan. Tan ne veut pas de section à part.
-- Seule l'étude de cas de « Ce site » (`site-perso`, ajouté le 2026-11-28) est rédigée.
+- Études de cas rédigées : « Ce site » (`site-perso`, 2026-11-28) et « Le Hameau » (`le-hameau`, 2026-12-21 : jeu 2D Unity perso, pilote en cours, bloc « Quelques indices » avec ses images pixel art via `clues` dans `content.ts`, images dans `public/media/projects/le-hameau/`).
 - Captures avant / après (`beforeAfter` dans `content.ts`, comparées au curseur) : uniquement pour « Ce site », ancien WordPress tanlatour.fr face au nouveau site. Images dans `public/media/projects/site-perso/`.
 
 ### Contact — 🚨 à refaire

@@ -71,6 +71,20 @@ export default function ProjectPage({ slug }: { slug?: string }) {
       {project.beforeAfter.map(shot => <Reveal key={shot.label}><BeforeAfter {...shot} /></Reveal>)}
     </section>}
 
+    {project.clues && project.clues.length > 0 && <section className="case__clues section" aria-labelledby="case-clues-title">
+      <Reveal className="case__compare-head">
+        <p>Avant la bêta</p>
+        <h2 id="case-clues-title">Quelques indices</h2>
+      </Reveal>
+      <ul className="case__clue-list">
+        {project.clues.map((clue, position) => <li key={clue.src}>
+          <Reveal className={`case__clue ${clue.pixel ? 'case__clue--pixel' : ''}`} delay={position * .1} distance={30}>
+            <img src={clue.src} alt={clue.alt} width={clue.width} height={clue.height} loading="lazy" decoding="async" draggable={false} />
+          </Reveal>
+        </li>)}
+      </ul>
+    </section>}
+
     {next &&<nav className="case__next section" aria-label="Projet suivant" style={brandStyle(next)}>
       <p>Projet suivant</p>
       <a href={projectHref(next.id)}>{next.title}<b aria-hidden="true">→</b></a>
