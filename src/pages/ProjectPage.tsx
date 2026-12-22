@@ -57,13 +57,10 @@ export default function ProjectPage({ slug }: { slug?: string }) {
 
     {drawings.length > 0 && <section className="case__drawings section" aria-label="Les dessins">
       {drawings.map(drawing => {
-        const image = <picture>
-          {drawing.still && <source srcSet={drawing.still} media="(prefers-reduced-motion: reduce)" />}
-          <img src={drawing.src} alt={drawing.alt} width={drawing.width} height={drawing.height} loading="lazy" decoding="async" draggable={false} />
-        </picture>
-        return <figure key={drawing.src} className={`case__drawing ${drawing.swims ? 'case__drawing--swims' : ''}`}>
+        const image = <img src={drawing.src} alt={drawing.alt} width={drawing.width} height={drawing.height} loading="lazy" decoding="async" draggable={false} />
+        return <figure key={drawing.src} className={`case__drawing ${drawing.moving ? 'case__drawing--swims' : ''}`}>
           <Reveal className="case__drawing-art" distance={60} duration={1.6}>
-            {drawing.swims ? <SwimmingDrawing label={`${drawing.alt} : le faire nager`}>{image}</SwimmingDrawing> : image}
+            {drawing.moving ? <SwimmingDrawing moving={drawing.moving} label={`${drawing.alt} : le faire nager`}>{image}</SwimmingDrawing> : image}
           </Reveal>
           {drawing.text && <figcaption><Reveal delay={.2} distance={24}>{drawing.text}</Reveal></figcaption>}
         </figure>

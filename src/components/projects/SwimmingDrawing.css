@@ -2,3 +2,9 @@
 .swimmer { display:block; width:100%; padding:0; border:0; background:none; color:inherit; -webkit-tap-highlight-color:transparent; }
 .swimmer:focus-visible { outline:1px solid var(--gold-light); outline-offset:8px; }
 .swimmer--away { cursor:default; }
+
+/* Image animée, posée exactement sur le dessin immobile, qu'elle remplace pendant la nage. */
+.swimmer { position:relative; }
+.swimmer .swimmer__film { position:absolute; inset:0; visibility:hidden; }
+.swimmer--film > img { visibility:hidden; }
+.swimmer--film > .swimmer__film { visibility:visible; }

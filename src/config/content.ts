@@ -46,8 +46,8 @@ export type Project = {
   beforeAfter?: { label: string, before: string, after: string }[]
   /** Quelques images du projet, présentées comme des indices sur sa page. pixel : petit sprite agrandi sans flou. */
   clues?: { src: string, alt: string, width: number, height: number, pixel?: boolean }[]
-  /** Dessins posés librement sur la page, sans cadre ; le premier remplace la stèle dans l'en-tête. text : phrase à côté du dessin. swims : au clic, il sort de l'écran par la droite et revient par la gauche. still : image fixe d'un dessin animé, pour les visiteurs qui réduisent les animations. */
-  drawings?: { src: string, alt: string, width: number, height: number, text?: string, swims?: boolean, still?: string }[]
+  /** Dessins posés librement sur la page, sans cadre ; le premier remplace la stèle dans l'en-tête. text : phrase à côté du dessin. moving : version animée du dessin. Immobile au repos, il s'anime au clic, sort de l'écran par la droite et revient par la gauche. */
+  drawings?: { src: string, alt: string, width: number, height: number, text?: string, moving?: string }[]
 }
 
 export const PROJECTS: Project[] = [
@@ -154,7 +154,7 @@ export const PROJECTS: Project[] = [
       { src: '/media/projects/dessins/escargot-tour.webp', alt: 'Un escargot qui porte une tour médiévale sur sa coquille, dessin à l’encre', width: 1400, height: 1257 },
       { src: '/media/projects/dessins/serpe-lierre.webp', alt: 'Une serpe enlacée par une plante grimpante, dessin à l’encre', width: 1086, height: 1393, text: 'On me racontait une idée, et j’en faisais un dessin. Il fallait surtout bien écouter avant de prendre le crayon. Ça, je l’ai gardé.' },
       { src: '/media/projects/dessins/renard-endormi.webp', alt: 'Un renard endormi, roulé en boule, dessin à l’encre', width: 1400, height: 1168, text: 'Le renard, lui, a choisi la sieste.' },
-      { src: '/media/projects/dessins/poisson-anime.webp', still: '/media/projects/dessins/poisson.webp', alt: 'Un poisson à queue fourchue, gueule ouverte, dessin à l’encre', width: 863, height: 431, text: 'Le poisson, lui, ne tient pas en place. Cliquez dessus, pour voir.', swims: true },
+      { src: '/media/projects/dessins/poisson.webp', moving: '/media/projects/dessins/poisson-anime.webp', alt: 'Un poisson à queue fourchue, gueule ouverte, dessin à l’encre', width: 863, height: 431, text: 'Le poisson, lui, ne tient pas en place. Cliquez dessus, pour voir.' },
     ],
   },
 ]
