@@ -141,6 +141,22 @@ export const PROJECTS: Project[] = [
   },
 ]
 
+// Archives : d'anciens travaux, montrés en images au bas de la page Projets. Hors de PROJECTS, donc sans carte sur l'accueil.
+export type Archive = { id: string, title: string, year: string, description: string, images: { src: string, alt: string, width: number, height: number }[] }
+
+export const ARCHIVES: Archive[] = [
+  {
+    id: 'dessins', title: 'Dessiner pour les autres', year: '2017 – 2022',
+    description: 'Avant le code, on me racontait une idée et j’en faisais un dessin. Parfois, ça donnait un escargot avec une tour sur le dos.',
+    images: [
+      { src: '/media/archives/escargot-tour.webp', alt: 'Un escargot qui porte une tour médiévale sur sa coquille, dessin à l’encre', width: 900, height: 808 },
+      { src: '/media/archives/serpe-lierre.webp', alt: 'Une serpe enlacée par une plante grimpante, dessin à l’encre', width: 702, height: 900 },
+      { src: '/media/archives/renard-endormi.webp', alt: 'Un renard endormi, roulé en boule, dessin à l’encre', width: 900, height: 751 },
+      { src: '/media/archives/poisson.webp', alt: 'Un poisson à queue fourchue, gueule ouverte, dessin à l’encre', width: 900, height: 457 },
+    ],
+  },
+]
+
 export const CV = {
   experience: [
     { period: 'Depuis août 2024', title: 'Développeur logiciel et technicien support', organisation: 'ELA Software', details: [

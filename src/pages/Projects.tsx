@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { projectHref } from '../app/router'
-import { PROJECTS } from '../config/content'
+import { ARCHIVES, PROJECTS } from '../config/content'
 import type { Project } from '../config/content'
 import { NUMERALS } from '../config/navigation'
 import { ChapterHeading, Reveal } from '../components/goth/Reveal'
@@ -45,5 +45,19 @@ export default function Projects() {
         {drafts.map(project => <Reveal key={project.id} distance={40} style={brandStyle(project)}><ProjectSlab project={project} size="small" /><p className="sr-only">{project.title} : contenu à venir.</p></Reveal>)}
       </section>}
     </div>
+    {ARCHIVES.map(archive => <section key={archive.id} className="archive" aria-labelledby={`archive-${archive.id}`}>
+      <Reveal className="archive__head">
+        <p className="archive__label">Archives · {archive.year}</p>
+        <h2 id={`archive-${archive.id}`}>{archive.title}</h2>
+        <p>{archive.description}</p>
+      </Reveal>
+      <ul className="archive__list">
+        {archive.images.map((image, position) => <li key={image.src}>
+          <Reveal className="archive__plate" delay={position * .1} distance={30}>
+            <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" draggable={false} />
+          </Reveal>
+        </li>)}
+      </ul>
+    </section>)}
   </section>
 }

@@ -1,4 +1,4 @@
-import { CV, LEGAL, PROFILE, PROJECTS } from './content'
+import { ARCHIVES, CV, LEGAL, PROFILE, PROJECTS } from './content'
 import type { Project } from './content'
 
 // [1] Référencement : titre, description, adresse canonique et données structurées de chaque page.
@@ -201,7 +201,7 @@ export function fallbackBody(meta: PageMeta) {
   } else if (meta.path === '/a-propos/' || meta.path === '/parcours/') {
     main = `<h1>À propos</h1>${PROFILE.about.map(p).join('')}<h2 id="parcours">Parcours</h2>${cvHtml()}`
   } else if (meta.path === '/projets/') {
-    main = `<h1>Projets</h1>${p('Des projets perso, associatifs ou de formation. Chacun m’a appris quelque chose, c’est un peu pour ça qu’ils sont exposés ici.')}<ul>${projectList}</ul>`
+    main = `<h1>Projets</h1>${p('Des projets perso, associatifs ou de formation. Chacun m’a appris quelque chose, c’est un peu pour ça qu’ils sont exposés ici.')}<ul>${projectList}</ul>${ARCHIVES.map(archive => `<h2>${esc(archive.title)}</h2>${p(`Archives · ${archive.year}`)}${p(archive.description)}`).join('')}`
   } else if (meta.path === '/contact/') {
     main = `<h1>Contact</h1>${p('Un projet, une question ou juste l’envie d’échanger : écrivez-moi, je réponds.')}<p><a href="mailto:${esc(PROFILE.email)}">${esc(PROFILE.email)}</a></p>`
   } else if (meta.path === '/mentions-legales/') {
