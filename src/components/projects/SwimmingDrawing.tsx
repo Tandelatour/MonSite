@@ -6,7 +6,7 @@ import './SwimmingDrawing.css'
 const CROSSING = 9000
 const MARGIN = 40
 
-// [1] Dessin qui nage quand on clique dessus : il sort par la droite de l'écran, puis revient par la gauche à sa place.
+// [1] Dessin qui nage quand on clique dessus : il part tout droit, sort par la droite de l'écran, puis revient par la gauche à sa place.
 // Le dessin doit regarder vers la droite. Un clic pendant la nage est ignoré.
 export default function SwimmingDrawing({ label, children }: { label: string, children: ReactNode }) {
   const ref = useRef<HTMLButtonElement>(null)
@@ -36,7 +36,5 @@ export default function SwimmingDrawing({ label, children }: { label: string, ch
     } catch { /* page quittée pendant la nage : l'animation est annulée, rien à remettre en place */ }
   }
 
-  return <button ref={ref} type="button" className={`swimmer ${swimming ? 'swimmer--away' : ''}`} onClick={swim} aria-label={label}>
-    <span className="swimmer__body">{children}</span>
-  </button>
+  return <button ref={ref} type="button" className={`swimmer ${swimming ? 'swimmer--away' : ''}`} onClick={swim} aria-label={label}>{children}</button>
 }

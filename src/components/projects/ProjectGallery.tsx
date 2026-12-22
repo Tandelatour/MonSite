@@ -10,6 +10,7 @@ import './ProjectGallery.css'
 
 // Trois séries à la suite : la bande boucle sans jamais montrer de bord.
 const COPIES = 3
+const HOME_PROJECTS = PROJECTS.filter(project => !project.hiddenFromHome)
 
 // [2] Tuile : une vitre éclairée à l'or (toutes les mêmes, le logo distingue les projets), où la rosace se découpe en noir (contre-jour).
 // Carte React Bits « Flip Card » : un clic la retourne. Au revers, le nom du projet, son résumé et le lien
@@ -89,7 +90,7 @@ export default function ProjectGallery() {
     <button type="button" className="gallery__arrow gallery__arrow--next" onClick={() => step(1)} aria-label="Projet suivant"><span aria-hidden="true">›</span></button>
     <ScrollVelocity
       nudgeRef={nudge}
-      texts={[<ul className="gallery__track" aria-label="Projets">{PROJECTS.map(project => <Tile key={project.id} project={project} />)}</ul>]}
+      texts={[<ul className="gallery__track" aria-label="Projets">{HOME_PROJECTS.map(project => <Tile key={project.id} project={project} />)}</ul>]}
       velocity={0}
       numCopies={COPIES}
       velocityMapping={{ input: [0, 1000], output: [0, 0] }}

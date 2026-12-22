@@ -33,6 +33,8 @@ export type Project = {
   year: string
   /** Projet annoncé mais pas encore présenté : stèle « à venir », pas de lien externe. */
   draft?: boolean
+  /** Absent de « La collection » (bande de l'accueil) : le projet reste sur la page Projets. */
+  hiddenFromHome?: boolean
   brand: ProjectBrand
   summary: string
   description: string
@@ -142,7 +144,7 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    id: 'dessins', title: 'Dessiner pour les autres', kind: 'Dessin · archives', year: '2017 – 2022',
+    id: 'dessins', title: 'Dessiner pour les autres', kind: 'Dessin · archives', year: '2017 – 2022', hiddenFromHome: true,
     // Noir et blanc de l'encre, sur les ors du site.
     brand: { logo: '/media/logos/dessins.webp', deep: '#090807', tint: '#6d6558', vein: '#eee3d0', accent: '#cdbb9a', glow: '#8d8069', edge: '#13110e', seed: 67 },
     summary: 'Avant le code, il y avait l’encre. Quelques dessins sortis des tiroirs.',
