@@ -3,6 +3,7 @@ import { PROJECTS } from '../config/content'
 import type { CaseStudy } from '../config/content'
 import { Reveal } from '../components/goth/Reveal'
 import ProjectSlab from '../components/projects/ProjectSlab'
+import SwimmingDrawing from '../components/projects/SwimmingDrawing'
 import BeforeAfter from '../components/projects/BeforeAfter'
 import { brandStyle } from '../components/projects/useMarble'
 import { ExternalLink } from './Projects'
@@ -55,12 +56,15 @@ export default function ProjectPage({ slug }: { slug?: string }) {
     </header>
 
     {drawings.length > 0 && <section className="case__drawings section" aria-label="Les dessins">
-      {drawings.map(drawing => <figure key={drawing.src} className="case__drawing">
-        <Reveal className="case__drawing-art" distance={60} duration={1.6}>
-          <img src={drawing.src} alt={drawing.alt} width={drawing.width} height={drawing.height} loading="lazy" decoding="async" draggable={false} />
-        </Reveal>
-        {drawing.text && <figcaption><Reveal delay={.2} distance={24}>{drawing.text}</Reveal></figcaption>}
-      </figure>)}
+      {drawings.map(drawing => {
+        const image = <img src={drawing.src} alt={drawing.alt} width={drawing.width} height={drawing.height} loading="lazy" decoding="async" draggable={false} />
+        return <figure key={drawing.src} className={`case__drawing ${drawing.swims ? 'case__drawing--swims' : ''}`}>
+          <Reveal className="case__drawing-art" distance={60} duration={1.6}>
+            {drawing.swims ? <SwimmingDrawing label={`${drawing.alt} : le faire nager`}>{image}</SwimmingDrawing> : image}
+          </Reveal>
+          {drawing.text && <figcaption><Reveal delay={.2} distance={24}>{drawing.text}</Reveal></figcaption>}
+        </figure>
+      })}
     </section>}
 
     {!heroDrawing && <div className="case__body section">

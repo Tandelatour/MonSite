@@ -1,0 +1,12 @@
+/* Le bouton n'a pas d'apparence : seul le dessin se voit. */
+.swimmer { display:block; width:100%; padding:0; border:0; background:none; color:inherit; -webkit-tap-highlight-color:transparent; }
+.swimmer:focus-visible { outline:1px solid var(--gold-light); outline-offset:8px; }
+.swimmer--away { cursor:default; }
+.swimmer__body { display:block; transition:rotate .6s ease; }
+
+@media (prefers-reduced-motion:no-preference) {
+  .swimmer:not(.swimmer--away):hover .swimmer__body { rotate:-2deg; }
+  /* Pendant la nage : il ondule un peu, de haut en bas. */
+  .swimmer--away .swimmer__body { animation:swimmer-sway 2.6s ease-in-out infinite; }
+  @keyframes swimmer-sway { 0%,100% { translate:0 0; rotate:0deg; } 25% { translate:0 -8px; rotate:-1.6deg; } 75% { translate:0 8px; rotate:1.6deg; } }
+}

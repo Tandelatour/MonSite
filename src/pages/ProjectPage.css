@@ -50,12 +50,14 @@
 .case__drawing figcaption { z-index:1; color:var(--bone); font:italic clamp(1.5rem,2.6vw,2.3rem)/1.4 'Cormorant Garamond',serif; text-wrap:balance; }
 .case__drawing:nth-child(3n+1) .case__drawing-art { grid-column:1/7; rotate:-5deg; }
 .case__drawing:nth-child(3n+1) figcaption { grid-column:8/13; }
-.case__drawing:nth-child(3n+2) { margin-top:-6vw; }
-.case__drawing:nth-child(3n+2) .case__drawing-art { grid-column:5/13; }
-.case__drawing:nth-child(3n+2) figcaption { grid-column:1/5; }
+.case__drawing:nth-child(3n+2) { margin-top:-3vw; }
+.case__drawing:nth-child(3n+2) .case__drawing-art { grid-column:7/12; }
+.case__drawing:nth-child(3n+2) figcaption { grid-column:3/7; }
 .case__drawing:nth-child(3n) { margin-top:2vw; }
-.case__drawing:nth-child(3n) .case__drawing-art { grid-column:1/10; width:108%; margin-left:-6%; rotate:3deg; }
-.case__drawing:nth-child(3n) figcaption { grid-column:10/13; align-self:end; }
+.case__drawing:nth-child(3n) .case__drawing-art { grid-column:1/9; }
+.case__drawing:nth-child(3n) figcaption { grid-column:9/13; padding-left:2rem; }
+/* Le poisson nage devant sa phrase, pas derrière. */
+.case__drawing--swims .case__drawing-art { position:relative; z-index:2; }
 
 /* Légère dérive au défilement, là où le navigateur sait la lier à la page. */
 @supports (animation-timeline:view()) {
@@ -89,9 +91,9 @@
   .case__drawing, .case__drawing:nth-child(n) { display:block; margin-top:0; }
   .case__drawing figcaption { margin-top:1.4rem; }
   .case__drawing:nth-child(3n+1) .case__drawing-art { width:82%; }
-  .case__drawing:nth-child(3n+2) .case__drawing-art { width:100%; }
+  .case__drawing:nth-child(3n+2) .case__drawing-art { width:72%; margin-left:auto; }
   .case__drawing:nth-child(3n+2) figcaption { text-align:right; }
-  .case__drawing:nth-child(3n) .case__drawing-art { width:106%; margin-left:-3%; }
+  .case__drawing:nth-child(3n) figcaption { padding-left:0; }
 }
 
 /* La page se lit comme un article : le filet doré central du site s'efface. */

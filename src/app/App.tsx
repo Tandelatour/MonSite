@@ -82,7 +82,7 @@ export default function App() {
     </div>
     {/* Curseur React Bits en version calme : spinDuration à 0, il ne tourne pas. */}
     <TargetCursor
-      targetSelector="a, button, summary, [role='button'], .cursor-target"
+      targetSelector="a, button:not(.swimmer), summary, [role='button'], .cursor-target"
       spinDuration={0}
       cursorColor="#efd28a"
       cursorColorOnTarget="#c99b42"
