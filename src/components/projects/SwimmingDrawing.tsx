@@ -2,8 +2,10 @@ import { useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import './SwimmingDrawing.css'
 
-// Durée d'une traversée complète (l'écran plus la longueur du dessin), en millisecondes : une nage tranquille, à toutes les largeurs.
-const CROSSING = 9000
+// La vitesse suit le mouvement de nage : à chaque battement de queue (une boucle de l'image animée),
+// le dessin avance d'une part fixe de sa longueur. Il garde donc la même allure sur téléphone et sur ordinateur.
+const BEAT = 1577
+const STRIDE = .55
 const MARGIN = 40
 
 // [1] Dessin qui nage quand on clique dessus : il part tout droit, sort par la droite de l'écran, puis revient par la gauche à sa place.
@@ -20,15 +22,25 @@ export default function SwimmingDrawing({ label, children }: { label: string, ch
     const { left, right, width } = el.getBoundingClientRect()
     const out = screen - left + MARGIN
     const back = -(right + MARGIN)
-    const time = (distance: number) => Math.abs(distance) / (screen + width) * CROSSING
+    const speed = width * STRIDE / BEAT
+    // Un battement pour prendre son élan ou pour s'arrêter, à la moitié de la vitesse en moyenne ; vitesse constante entre les deux.
+    const ramp = speed * BEAT / 2
+    const time = (distance: number) => BEAT + (Math.abs(distance) - ramp) / speed
     try {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         // Animations réduites : il s'efface et réapparaît, sans traverser l'écran.
         await el.animate({ opacity: [1, 0, 1] }, { duration: 1600, easing: 'ease-in-out' }).finished
       } else {
-        // Départ en douceur, puis arrivée en douceur ; la vitesse est la même au milieu.
-        await el.animate({ translate: ['0 0', `${out}px 0`] }, { duration: time(out) * 1.3, easing: 'cubic-bezier(.45,0,.8,.75)', fill: 'forwards' }).finished
-        const arrival = el.animate({ translate: [`${back}px 0`, '0 0'] }, { duration: time(back) * 1.3, easing: 'cubic-bezier(.2,.25,.55,1)' })
+        await el.animate([
+          { translate: '0 0', easing: 'cubic-bezier(.33,0,.67,.33)' },
+          { translate: `${ramp}px 0`, offset: BEAT / time(out) },
+          { translate: `${out}px 0` },
+        ], { duration: time(out), fill: 'forwards' }).finished
+        const arrival = el.animate([
+          { translate: `${back}px 0` },
+          { translate: `${-ramp}px 0`, offset: 1 - BEAT / time(back), easing: 'cubic-bezier(.33,.67,.67,1)' },
+          { translate: '0 0' },
+        ], { duration: time(back) })
         el.getAnimations().forEach(animation => { if (animation !== arrival) animation.cancel() })
         await arrival.finished
       }

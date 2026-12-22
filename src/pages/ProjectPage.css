@@ -58,6 +58,8 @@
 .case__drawing:nth-child(3n) figcaption { grid-column:9/13; padding-left:2rem; }
 /* Le poisson nage devant sa phrase, pas derrière. */
 .case__drawing--swims .case__drawing-art { position:relative; z-index:2; }
+/* Dessin animé : un seul filtre léger, recalculé à chaque image. */
+.case__drawing--swims img { filter:drop-shadow(0 0 1px #eee3d066); }
 
 /* Légère dérive au défilement, là où le navigateur sait la lier à la page. */
 @supports (animation-timeline:view()) {
