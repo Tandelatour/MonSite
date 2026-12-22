@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { projectHref } from '../app/router'
-import { ARCHIVES, PROJECTS } from '../config/content'
+import { PROJECTS } from '../config/content'
 import type { Project } from '../config/content'
 import { NUMERALS } from '../config/navigation'
 import { ChapterHeading, Reveal } from '../components/goth/Reveal'
@@ -18,14 +18,14 @@ export function ExternalLink({ href, children, className }: { href: string, chil
 function ProjectRow({ project, index }: { project: Project, index: number }) {
   const titleId = `project-${project.id}`
   return <article className={`slab-row ${index % 2 ? 'slab-row--reversed' : ''}`} style={brandStyle(project)} aria-labelledby={titleId}>
-    <Reveal className="slab-card-reveal" distance={50} duration={1.6}><ProjectSlab project={project} linkToCase={Boolean(project.caseStudy)} /></Reveal>
+    <Reveal className="slab-card-reveal" distance={50} duration={1.6}><ProjectSlab project={project} linkToCase={Boolean(project.caseStudy ?? project.drawings)} /></Reveal>
     <Reveal className="slab-row__story" delay={.15} distance={30}>
       <p className="slab-row__meta">{NUMERALS[index]} — {project.kind} · {project.year}</p>
       <h3 id={titleId}>{project.title}</h3>
       <p className="slab-row__summary">{project.summary}</p>
       <p>{project.description}</p>
       <div className="slab-row__actions">
-        {project.caseStudy && <a className="relic__link" href={projectHref(project.id)}>Lire l’étude de cas<b aria-hidden="true">→</b></a>}
+        {(project.caseStudy ?? project.drawings) && <a className="relic__link" href={projectHref(project.id)}>{project.drawings ? 'Voir les dessins' : 'Lire l’étude de cas'}<b aria-hidden="true">→</b></a>}
         {project.links.map(link => <ExternalLink key={link.href} className="relic__link relic__link--quiet" href={link.href}>{link.cta ?? (/gitlab|github/.test(link.href) ? 'Voir le code' : 'Voir le site')}</ExternalLink>)}
       </div>
     </Reveal>
@@ -45,19 +45,5 @@ export default function Projects() {
         {drafts.map(project => <Reveal key={project.id} distance={40} style={brandStyle(project)}><ProjectSlab project={project} size="small" /><p className="sr-only">{project.title} : contenu à venir.</p></Reveal>)}
       </section>}
     </div>
-    {ARCHIVES.map(archive => <section key={archive.id} className="archive" aria-labelledby={`archive-${archive.id}`}>
-      <Reveal className="archive__head">
-        <p className="archive__label">Archives · {archive.year}</p>
-        <h2 id={`archive-${archive.id}`}>{archive.title}</h2>
-        <p>{archive.description}</p>
-      </Reveal>
-      <ul className="archive__list">
-        {archive.images.map((image, position) => <li key={image.src}>
-          <Reveal className="archive__plate" delay={position * .1} distance={30}>
-            <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" draggable={false} />
-          </Reveal>
-        </li>)}
-      </ul>
-    </section>)}
   </section>
 }

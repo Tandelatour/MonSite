@@ -44,6 +44,8 @@ export type Project = {
   beforeAfter?: { label: string, before: string, after: string }[]
   /** Quelques images du projet, présentées comme des indices sur sa page. pixel : petit sprite agrandi sans flou. */
   clues?: { src: string, alt: string, width: number, height: number, pixel?: boolean }[]
+  /** Dessins posés librement sur la page, sans cadre ; le premier remplace la stèle dans l'en-tête. text : phrase à côté du dessin. */
+  drawings?: { src: string, alt: string, width: number, height: number, text?: string }[]
 }
 
 export const PROJECTS: Project[] = [
@@ -139,20 +141,18 @@ export const PROJECTS: Project[] = [
       { src: '/media/projects/le-hameau/potion-de-vie.gif', alt: 'Une potion de vie animée, en pixel art', width: 64, height: 64, pixel: true },
     ],
   },
-]
-
-// Archives : d'anciens travaux, montrés en images au bas de la page Projets. Hors de PROJECTS, donc sans carte sur l'accueil.
-export type Archive = { id: string, title: string, year: string, description: string, images: { src: string, alt: string, width: number, height: number }[] }
-
-export const ARCHIVES: Archive[] = [
   {
-    id: 'dessins', title: 'Dessiner pour les autres', year: '2017 – 2022',
-    description: 'Avant le code, on me racontait une idée et j’en faisais un dessin. Parfois, ça donnait un escargot avec une tour sur le dos.',
-    images: [
-      { src: '/media/archives/escargot-tour.webp', alt: 'Un escargot qui porte une tour médiévale sur sa coquille, dessin à l’encre', width: 900, height: 808 },
-      { src: '/media/archives/serpe-lierre.webp', alt: 'Une serpe enlacée par une plante grimpante, dessin à l’encre', width: 702, height: 900 },
-      { src: '/media/archives/renard-endormi.webp', alt: 'Un renard endormi, roulé en boule, dessin à l’encre', width: 900, height: 751 },
-      { src: '/media/archives/poisson.webp', alt: 'Un poisson à queue fourchue, gueule ouverte, dessin à l’encre', width: 900, height: 457 },
+    id: 'dessins', title: 'Dessiner pour les autres', kind: 'Dessin · archives', year: '2017 – 2022',
+    // Noir et blanc de l'encre, sur les ors du site.
+    brand: { logo: '/media/logos/dessins.webp', deep: '#090807', tint: '#6d6558', vein: '#eee3d0', accent: '#cdbb9a', glow: '#8d8069', edge: '#13110e', seed: 67 },
+    summary: 'Avant le code, il y avait l’encre. Quelques dessins sortis des tiroirs.',
+    description: 'On me racontait une idée, et j’en faisais un dessin. Il fallait surtout bien écouter avant de prendre le crayon. Ça, je l’ai gardé.',
+    links: [], tags: [],
+    drawings: [
+      { src: '/media/projects/dessins/escargot-tour.webp', alt: 'Un escargot qui porte une tour médiévale sur sa coquille, dessin à l’encre', width: 1400, height: 1257 },
+      { src: '/media/projects/dessins/serpe-lierre.webp', alt: 'Une serpe enlacée par une plante grimpante, dessin à l’encre', width: 1086, height: 1393, text: 'On me racontait une idée, et j’en faisais un dessin. Il fallait surtout bien écouter avant de prendre le crayon. Ça, je l’ai gardé.' },
+      { src: '/media/projects/dessins/renard-endormi.webp', alt: 'Un renard endormi, roulé en boule, dessin à l’encre', width: 1400, height: 1168, text: 'Le renard, lui, a choisi la sieste.' },
+      { src: '/media/projects/dessins/poisson.webp', alt: 'Un poisson à queue fourchue, gueule ouverte, dessin à l’encre', width: 1600, height: 812, text: 'Et le poisson est déjà reparti.' },
     ],
   },
 ]

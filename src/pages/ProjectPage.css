@@ -41,6 +41,30 @@
 .case__clue img { width:100%; height:100%; min-height:0; object-fit:contain; filter:drop-shadow(0 10px 18px #000c); }
 .case__clue--pixel img { width:60%; image-rendering:pixelated; }
 
+/* [2d] Dessins : posés à même la page, sans cadre, à des tailles et des hauteurs différentes. */
+.case__hero-grid:has(.case__hero-drawing) { grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:clamp(1rem,3vw,3rem); max-width:1280px; }
+.case__hero-drawing img, .case__drawing img { display:block; width:100%; height:auto; filter:drop-shadow(0 0 1px #eee3d066) drop-shadow(0 24px 40px #000a); }
+.case__drawings { display:grid; padding-top:clamp(1rem,4vw,3rem); padding-bottom:clamp(4rem,8vw,7rem); }
+.case__drawing { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); align-items:center; width:100%; max-width:1280px; margin:0 auto; }
+.case__drawing > * { grid-row:1; }
+.case__drawing figcaption { z-index:1; color:var(--bone); font:italic clamp(1.5rem,2.6vw,2.3rem)/1.4 'Cormorant Garamond',serif; text-wrap:balance; }
+.case__drawing:nth-child(3n+1) .case__drawing-art { grid-column:1/7; rotate:-5deg; }
+.case__drawing:nth-child(3n+1) figcaption { grid-column:8/13; }
+.case__drawing:nth-child(3n+2) { margin-top:-6vw; }
+.case__drawing:nth-child(3n+2) .case__drawing-art { grid-column:5/13; }
+.case__drawing:nth-child(3n+2) figcaption { grid-column:1/5; }
+.case__drawing:nth-child(3n) { margin-top:2vw; }
+.case__drawing:nth-child(3n) .case__drawing-art { grid-column:1/10; width:108%; margin-left:-6%; rotate:3deg; }
+.case__drawing:nth-child(3n) figcaption { grid-column:10/13; align-self:end; }
+
+/* Légère dérive au défilement, là où le navigateur sait la lier à la page. */
+@supports (animation-timeline:view()) {
+  @media (prefers-reduced-motion:no-preference) {
+    .case__drawing img { animation:drawing-drift linear both; animation-timeline:view(); }
+    @keyframes drawing-drift { from { translate:0 5%; } to { translate:0 -5%; } }
+  }
+}
+
 /* [3] Projet suivant : un grand lien, pour continuer la visite sans revenir en arrière. */
 .case__next { display:grid; justify-items:center; gap:1rem; margin-top:clamp(3rem,6vw,5rem); border-top:1px solid var(--line); text-align:center; }
 .case__next p { margin:0; color:var(--gold); font:var(--label); letter-spacing:.3em; text-transform:uppercase; }
@@ -59,6 +83,15 @@
   .case__intro { width:100%; }
   .case__slab { order:-1; width:100%; }
   .case__facts div { grid-template-columns:5.5rem minmax(0,1fr); }
+  .case__hero-grid:has(.case__hero-drawing) { grid-template-columns:minmax(0,1fr); }
+  .case__hero-drawing { order:-1; width:100%; }
+  .case__drawings { gap:3.5rem; }
+  .case__drawing, .case__drawing:nth-child(n) { display:block; margin-top:0; }
+  .case__drawing figcaption { margin-top:1.4rem; }
+  .case__drawing:nth-child(3n+1) .case__drawing-art { width:82%; }
+  .case__drawing:nth-child(3n+2) .case__drawing-art { width:100%; }
+  .case__drawing:nth-child(3n+2) figcaption { text-align:right; }
+  .case__drawing:nth-child(3n) .case__drawing-art { width:106%; margin-left:-3%; }
 }
 
 /* La page se lit comme un article : le filet doré central du site s'efface. */

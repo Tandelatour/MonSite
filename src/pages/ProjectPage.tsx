@@ -31,6 +31,7 @@ export default function ProjectPage({ slug }: { slug?: string }) {
 
   const story: CaseStudy = project.caseStudy ?? (project.description ? { context: project.description } : {})
   const sections = SECTIONS.filter(({ key }) => story[key] && story[key]!.length > 0)
+  const [heroDrawing, ...drawings] = project.drawings ?? []
   const next = PROJECTS.slice(index + 1).concat(PROJECTS.slice(0, index)).find(candidate => !candidate.draft)
 
   return <article className="case" style={brandStyle(project)} aria-labelledby="case-title">
@@ -47,11 +48,22 @@ export default function ProjectPage({ slug }: { slug?: string }) {
             {project.links.length > 0 && <div><dt>En ligne</dt><dd>{project.links.map(link => <ExternalLink key={link.href} href={link.href}>{link.label}</ExternalLink>)}</dd></div>}
           </dl>
         </Reveal>
-        <Reveal className="case__slab" distance={50} duration={1.6}><ProjectSlab project={project} linkToCase={false} /></Reveal>
+        {heroDrawing
+          ? <Reveal className="case__hero-drawing" distance={50} duration={1.6}><img src={heroDrawing.src} alt={heroDrawing.alt} width={heroDrawing.width} height={heroDrawing.height} decoding="async" draggable={false} /></Reveal>
+          : <Reveal className="case__slab" distance={50} duration={1.6}><ProjectSlab project={project} linkToCase={false} /></Reveal>}
       </div>
     </header>
 
-    <div className="case__body section">
+    {drawings.length > 0 && <section className="case__drawings section" aria-label="Les dessins">
+      {drawings.map(drawing => <figure key={drawing.src} className="case__drawing">
+        <Reveal className="case__drawing-art" distance={60} duration={1.6}>
+          <img src={drawing.src} alt={drawing.alt} width={drawing.width} height={drawing.height} loading="lazy" decoding="async" draggable={false} />
+        </Reveal>
+        {drawing.text && <figcaption><Reveal delay={.2} distance={24}>{drawing.text}</Reveal></figcaption>}
+      </figure>)}
+    </section>}
+
+    {!heroDrawing && <div className="case__body section">
       {sections.map(({ key, title }, position) => <Reveal key={key} className="case__section">
         <h2><span aria-hidden="true">{String(position + 1).padStart(2, '0')}</span>{title}</h2>
         {Array.isArray(story[key])
@@ -61,7 +73,7 @@ export default function ProjectPage({ slug }: { slug?: string }) {
       {((project.draft && !project.description) || (!project.draft && !project.caseStudy)) && <Reveal className="case__note">
         <p>{project.draft ? 'Ce projet est encore sur l’établi. Contenu à venir.' : 'J’écris encore l’histoire de ce projet : la démarche, les choix techniques et des captures arrivent bientôt.'}</p>
       </Reveal>}
-    </div>
+    </div>}
 
     {project.beforeAfter && project.beforeAfter.length > 0 && <section className="case__compare section" aria-labelledby="case-compare-title">
       <Reveal className="case__compare-head">
