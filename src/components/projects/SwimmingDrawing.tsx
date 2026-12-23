@@ -10,7 +10,7 @@ const MARGIN = 40
 
 // [1] Dessin immobile qui prend vie quand on clique dessus : il s'anime, part tout droit, sort par la droite de l'écran, puis revient par la gauche à sa place et se fige.
 // Le dessin doit regarder vers la droite. Un clic pendant la nage est ignoré.
-export default function SwimmingDrawing({ label, moving, children }: { label: string, /** Image animée, montrée pendant la nage ; sa première image est le dessin immobile. */ moving: string, children: ReactNode }) {
+export default function SwimmingDrawing({ label, moving, movingSmall, children }: { label: string, /** Image animée, montrée pendant la nage ; sa première image est le dessin immobile. */ moving: string, /** Version allégée, pour les petits écrans. */ movingSmall?: string, children: ReactNode }) {
   const ref = useRef<HTMLButtonElement>(null)
   const film = useRef<HTMLImageElement>(null)
   const clip = useRef<Blob | null>(null)
@@ -24,14 +24,14 @@ export default function SwimmingDrawing({ label, moving, children }: { label: st
     const observer = new IntersectionObserver(entries => {
       if (!entries.some(entry => entry.isIntersecting)) return
       observer.disconnect()
-      fetch(moving, { signal: controller.signal })
+      fetch(movingSmall && window.matchMedia('(max-width: 620px)').matches ? movingSmall : moving, { signal: controller.signal })
         .then(response => response.ok ? response.blob() : null)
         .then(blob => { clip.current = blob })
         .catch(() => { /* sans l'image animée, le dessin traverse l'écran immobile */ })
     }, { rootMargin: '600px' })
     observer.observe(el)
     return () => { observer.disconnect(); controller.abort() }
-  }, [moving])
+  }, [moving, movingSmall])
 
   // Une adresse neuve à chaque départ : l'animation reprend toujours à sa première image.
   const startFilm = async () => {

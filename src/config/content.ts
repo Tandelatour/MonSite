@@ -43,11 +43,11 @@ export type Project = {
   tags: string[]
   caseStudy?: CaseStudy
   /** Captures avant / après, comparées au curseur sur la page du projet. */
-  beforeAfter?: { label: string, before: string, after: string }[]
+  beforeAfter?: { label: string, before: string, after: string, /** Une version « -800.webp » de chaque capture existe pour les téléphones. */ small?: boolean }[]
   /** Quelques images du projet, présentées comme des indices sur sa page. pixel : petit sprite agrandi sans flou. */
   clues?: { src: string, alt: string, width: number, height: number, pixel?: boolean }[]
   /** Dessins posés librement sur la page, sans cadre ; le premier remplace la stèle dans l'en-tête. text : phrase à côté du dessin. moving : version animée du dessin. Immobile au repos, il s'anime au clic, sort de l'écran par la droite et revient par la gauche. */
-  drawings?: { src: string, alt: string, width: number, height: number, text?: string, moving?: string }[]
+  drawings?: { src: string, alt: string, width: number, height: number, text?: string, moving?: string, /** Version allégée de l'image animée, pour les petits écrans. */ movingSmall?: string, /** Une version « -800.webp » existe pour les téléphones. */ small?: boolean }[]
 }
 
 export const PROJECTS: Project[] = [
@@ -81,10 +81,10 @@ export const PROJECTS: Project[] = [
       outcome: 'Le fond n’a pas tellement changé. La façon de le raconter, si. Les captures ci-dessous mettent l’ancienne version à côté de la nouvelle.',
     },
     beforeAfter: [
-      { label: 'Accueil', before: '/media/projects/site-perso/avant-accueil.webp', after: '/media/projects/site-perso/apres-accueil.webp' },
-      { label: 'À propos', before: '/media/projects/site-perso/avant-a-propos.webp', after: '/media/projects/site-perso/apres-a-propos.webp' },
-      { label: 'Parcours', before: '/media/projects/site-perso/avant-parcours.webp', after: '/media/projects/site-perso/apres-parcours.webp' },
-      { label: 'Projets', before: '/media/projects/site-perso/avant-projets.webp', after: '/media/projects/site-perso/apres-projets.webp' },
+      { label: 'Accueil', before: '/media/projects/site-perso/avant-accueil.webp', after: '/media/projects/site-perso/apres-accueil.webp', small: true },
+      { label: 'À propos', before: '/media/projects/site-perso/avant-a-propos.webp', after: '/media/projects/site-perso/apres-a-propos.webp', small: true },
+      { label: 'Parcours', before: '/media/projects/site-perso/avant-parcours.webp', after: '/media/projects/site-perso/apres-parcours.webp', small: true },
+      { label: 'Projets', before: '/media/projects/site-perso/avant-projets.webp', after: '/media/projects/site-perso/apres-projets.webp', small: true },
     ],
   },
   {
@@ -138,9 +138,9 @@ export const PROJECTS: Project[] = [
     },
     clues: [
       { src: '/media/projects/le-hameau/maison.webp', alt: 'Une maison au toit d’ardoises bleues, en pixel art', width: 458, height: 600 },
-      { src: '/media/projects/le-hameau/arbre.png', alt: 'Un arbre au feuillage touffu, en pixel art', width: 62, height: 75, pixel: true },
+      { src: '/media/projects/le-hameau/arbre.webp', alt: 'Un arbre au feuillage touffu, en pixel art', width: 62, height: 75, pixel: true },
       { src: '/media/projects/le-hameau/branche.webp', alt: 'Une branche garnie de feuilles, en pixel art', width: 600, height: 542 },
-      { src: '/media/projects/le-hameau/potion-de-vie.gif', alt: 'Une potion de vie animée, en pixel art', width: 64, height: 64, pixel: true },
+      { src: '/media/projects/le-hameau/potion-de-vie.webp', alt: 'Une potion de vie animée, en pixel art', width: 64, height: 64, pixel: true },
     ],
   },
   {
@@ -151,10 +151,10 @@ export const PROJECTS: Project[] = [
     description: 'On me racontait une idée, et j’en faisais un dessin. Il fallait surtout bien écouter avant de prendre le crayon. Ça, je l’ai gardé.',
     links: [], tags: [],
     drawings: [
-      { src: '/media/projects/dessins/escargot-tour.webp', alt: 'Un escargot qui porte une tour médiévale sur sa coquille, dessin à l’encre', width: 1400, height: 1257 },
-      { src: '/media/projects/dessins/serpe-lierre.webp', alt: 'Une serpe enlacée par une plante grimpante, dessin à l’encre', width: 1086, height: 1393, text: 'On me racontait une idée, et j’en faisais un dessin. Il fallait surtout bien écouter avant de prendre le crayon. Ça, je l’ai gardé.' },
-      { src: '/media/projects/dessins/renard-endormi.webp', alt: 'Un renard endormi, roulé en boule, dessin à l’encre', width: 1400, height: 1168, text: 'Le renard, lui, a choisi la sieste.' },
-      { src: '/media/projects/dessins/poisson.webp', moving: '/media/projects/dessins/poisson-anime.webp', alt: 'Un poisson à queue fourchue, gueule ouverte, dessin à l’encre', width: 863, height: 431, text: 'Le poisson, lui, ne tient pas en place. Cliquez dessus, pour voir.' },
+      { src: '/media/projects/dessins/escargot-tour.webp', alt: 'Un escargot qui porte une tour médiévale sur sa coquille, dessin à l’encre', width: 1400, height: 1257, small: true },
+      { src: '/media/projects/dessins/serpe-lierre.webp', alt: 'Une serpe enlacée par une plante grimpante, dessin à l’encre', width: 1086, height: 1393, small: true, text: 'On me racontait une idée, et j’en faisais un dessin. Il fallait surtout bien écouter avant de prendre le crayon. Ça, je l’ai gardé.' },
+      { src: '/media/projects/dessins/renard-endormi.webp', alt: 'Un renard endormi, roulé en boule, dessin à l’encre', width: 1400, height: 1168, small: true, text: 'Le renard, lui, a choisi la sieste.' },
+      { src: '/media/projects/dessins/poisson.webp', moving: '/media/projects/dessins/poisson-anime.webp', movingSmall: '/media/projects/dessins/poisson-anime-640.webp', alt: 'Un poisson à queue fourchue, gueule ouverte, dessin à l’encre', width: 863, height: 431, text: 'Le poisson, lui, ne tient pas en place. Cliquez dessus, pour voir.' },
     ],
   },
 ]

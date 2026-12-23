@@ -96,7 +96,7 @@ Aujourd'hui : seulement l'adresse e-mail sur fond de manuscrit. Attendu : e-mail
 ## 5. Reste à faire (par priorité)
 
 1. ~~**Nettoyage**~~ ✅ fait le 2026-11-26 : composants, hooks, CSS, médias, données et dépendances inutilisés supprimés.
-2. ~~**Performances**~~ ✅ fait le 2026-11-27 : three.js chargé à part (préchargé pendant l'intro), `relic.glb` compressé en meshopt (9,6 → 2,5 Mo), textures et fond Contact en WebP (9,1 → 0,9 Mo), cartes de rugosité/métal inutiles retirées.
+2. ~~**Performances**~~ ✅ fait le 2026-11-27 : three.js chargé à part (préchargé pendant l'intro), `relic.glb` compressé en meshopt (9,6 → 2,5 Mo), textures et fond Contact en WebP (9,1 → 0,9 Mo), cartes de rugosité/métal inutiles retirées. Deuxième passe le 2026-12-23 : maillage du buste allégé (2,5 → 0,9 Mo), marbre des stèles calculé dans un worker, versions « -800.webp » des dessins et captures pour téléphone (`small` dans `content.ts`).
 3. **Contenu :** ~~texte À propos obsolète~~ ✅ réécrit le 2026-11-27. Reste à rédiger les études de cas, dans le même ton (§1).
 4. **Contact :** refaire la page (voir §3).
 5. **SEO et partage :** fait (voir Routage et SEO). Reste : déclarer le site dans Google Search Console et Bing Webmaster Tools.

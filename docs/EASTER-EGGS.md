@@ -25,7 +25,7 @@ Chaque indice utilise un moyen de dissimulation différent.
 | 3 | **`robots.txt`** | `Disallow: /crypte/  # nihil hic est` (à ajouter dans `seo/prerender.js`) | Fait connaître l'existence de la crypte. |
 | 4 | **Texte déchiffré** (`DecryptedText`) | Rarement, pendant le brouillage, les glyphes forment un vrai mot une fraction de seconde. | Le mot est une clé (ex. pour le Scriptorium). |
 | 5 | **Revers d'une stèle** (Projets) | Petite marque de tailleur de pierre gravée dans le marbre, cliquable. | Donne un sceau. |
-| 6 | **Manuscrit de Contact** | Champ discret façon colophon : « *Quid scriptum est ?* ». Taper `lorem ipsum` (le fond `contact-manuscript-lorem.webp` en est couvert). | Le flou du manuscrit se dissipe, le texte se « décante » en lettres dorées et révèle le vrai message. À intégrer à la refonte de Contact. |
+| 6 | **Manuscrit de Contact** | Champ discret façon colophon : « *Quid scriptum est ?* ». Taper `lorem ipsum` (le fond `contact-manuscrit.webp` en est couvert). | Le flou du manuscrit se dissipe, le texte se « décante » en lettres dorées et révèle le vrai message. À intégrer à la refonte de Contact. |
 | 7 | **Code Konami** (↑↑↓↓←→←→BA) | Écoute clavier globale. | Rafale de glitch rouge/or sur toute la nef. |
 
 ## 3. Pages cachées

@@ -10,7 +10,8 @@ import './ProjectSlab.css'
 function MarbleFace({ style, children, className }: { style: ReturnType<typeof marbleStyle>, children: ReactNode, className: string }) {
   return <div className={`slab ${className}`} style={style}>
     <div className="slab__stone">
-      <i className="slab__veins" aria-hidden="true" />
+      {/* Sans le masque des veines, le reflet couvrirait toute la pierre : il attend que le marbre soit dessiné. */}
+      {'--veins' in style && <i className="slab__veins" aria-hidden="true" />}
       <div className="slab__content">{children}</div>
     </div>
   </div>

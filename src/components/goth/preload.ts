@@ -1,11 +1,11 @@
 // Préchargement de « À propos » (relique 3D, textures) et des images des autres pages.
 // Il attend que la page ait fini de charger et que le visiteur ait agi une première fois (clic sur
 // « Entrer », toucher, défilement, touche), puis un moment calme du navigateur : sur téléphone,
-// ces 3 à 4 Mo ne passent plus devant ce qui s'affiche tout de suite, et ne sont pas téléchargés
+// ces 1,5 Mo ne passent plus devant ce qui s'affiche tout de suite, et ne sont pas téléchargés
 // par quelqu'un qui repart aussitôt.
 // Avec le mode « économie de données », on ne précharge pas la 3D : elle se charge en ouvrant « À propos ».
 
-const PAGE_IMAGES = ['/media/logos/alliance-lions-anjou.webp', '/media/contact-manuscript-lorem.webp']
+const PAGE_IMAGES = ['/media/logos/alliance-lions-anjou.webp', '/media/contact-manuscrit.webp']
 
 type NetworkInfo = { saveData?: boolean, effectiveType?: string }
 
