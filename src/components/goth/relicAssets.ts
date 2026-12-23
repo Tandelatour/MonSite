@@ -6,7 +6,8 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 // Ressources de la relique, chargées une seule fois pour tout le site.
 // Le préchargement démarre dès l'arrivée (pendant l'intro, voir preload.ts) ; les viewers réutilisent
 // ensuite le même modèle et les mêmes textures, sans nouveau téléchargement ni décodage.
-// Le modèle est compressé (EXT_meshopt_compression + quantification) : ~2 Mo au lieu de ~9 Mo.
+// Le modèle est compressé (EXT_meshopt_compression + quantification) : moins de 1 Mo au lieu de ~9 Mo.
+// relic-2.glb : maillage allégé (291 000 → 116 000 triangles), sans différence visible à l'écran.
 
 export type KintsugiMaps = { base: THREE.Texture, normal: THREE.Texture, ao: THREE.Texture, detail: THREE.Texture }
 
@@ -15,14 +16,14 @@ const KINTSUGI_FILES = {
   base: '/media/kintsugi-basecolor.webp',
   normal: '/media/kintsugi-normal.webp',
   ao: '/media/kintsugi-ao.webp',
-  detail: '/media/kintsugi-worn.webp',
+  detail: '/media/kintsugi-worn-2.webp',
 } as const
 
 let relicPromise: Promise<GLTF> | null = null
 let mapsPromise: Promise<KintsugiMaps> | null = null
 
 export function loadRelic() {
-  relicPromise ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('/media/relic.glb').catch(error => {
+  relicPromise ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('/media/relic-2.glb').catch(error => {
     relicPromise = null // nouvel essai possible à la prochaine demande
     throw error
   })

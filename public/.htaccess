@@ -21,7 +21,7 @@ ErrorDocument 404 /404.html
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
   # Images et modèle 3D (noms fixes) : 30 jours. Après un remplacement d'image, changer son nom.
-  <FilesMatch "\.(webp|avif|png|jpg|jpeg|svg|ico|glb)$">
+  <FilesMatch "\.(webp|avif|png|jpg|jpeg|gif|svg|ico|glb)$">
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
   <FilesMatch "\.(html|xml|txt)$">

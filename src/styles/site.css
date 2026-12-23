@@ -124,7 +124,7 @@ img { display:block; max-width:100%; }
 
 /* [5] Contact : composition éditoriale nette sur un manuscrit mis en retrait. */
 .contact { min-height:85svh; isolation:isolate; display:grid; place-items:center; padding-block:clamp(7rem,12vw,11rem); text-align:center; background:#100c08; }
-.contact::before { content:''; position:absolute; z-index:-2; inset:-7%; background:linear-gradient(180deg,#080604cc,#080604a8 45%,#080604d9),url('/media/contact-manuscript-lorem.webp') left top / cover no-repeat; filter:blur(3px) saturate(.7) brightness(.78); transform:perspective(1500px) rotateX(2deg) rotateY(-2deg) scale(1.05); transform-origin:45% center; pointer-events:none; }
+.contact::before { content:''; position:absolute; z-index:-2; inset:-7%; background:linear-gradient(180deg,#080604cc,#080604a8 45%,#080604d9),url('/media/contact-manuscrit.webp') left top / cover no-repeat; filter:blur(3px) saturate(.7) brightness(.78); transform:perspective(1500px) rotateX(2deg) rotateY(-2deg) scale(1.05); transform-origin:45% center; pointer-events:none; }
 .contact::after { content:''; position:absolute; z-index:-1; inset:0; background:radial-gradient(ellipse at center,#08060438 0 24%,#080604bc 88%),linear-gradient(90deg,#08060494,transparent 32% 68%,#08060494); pointer-events:none; }
 .contact__content { position:relative; z-index:1; width:min(100%,900px); }
 .contact__glow { z-index:-1!important; position:absolute; bottom:-40%; left:50%; width:min(980px,130vw); aspect-ratio:1; border-radius:50%; background:radial-gradient(#c9933f1f,transparent 62%); transform:translateX(-50%); animation:breathe 8s ease-in-out infinite alternate; pointer-events:none; }

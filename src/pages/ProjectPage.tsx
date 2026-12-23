@@ -5,6 +5,7 @@ import { Reveal } from '../components/goth/Reveal'
 import ProjectSlab from '../components/projects/ProjectSlab'
 import SwimmingDrawing from '../components/projects/SwimmingDrawing'
 import BeforeAfter from '../components/projects/BeforeAfter'
+import { smallImage } from '../components/projects/smallImage'
 import { brandStyle } from '../components/projects/useMarble'
 import { ExternalLink } from './Projects'
 import './ProjectPage.css'
@@ -50,17 +51,17 @@ export default function ProjectPage({ slug }: { slug?: string }) {
           </dl>
         </Reveal>
         {heroDrawing
-          ? <Reveal className="case__hero-drawing" distance={50} duration={1.6}><img src={heroDrawing.src} alt={heroDrawing.alt} width={heroDrawing.width} height={heroDrawing.height} decoding="async" draggable={false} /></Reveal>
+          ? <Reveal className="case__hero-drawing" distance={50} duration={1.6}><img src={heroDrawing.src} {...smallImage(heroDrawing.src, heroDrawing.width, heroDrawing.small, '680px')} fetchPriority="high" alt={heroDrawing.alt} width={heroDrawing.width} height={heroDrawing.height} decoding="async" draggable={false} /></Reveal>
           : <Reveal className="case__slab" distance={50} duration={1.6}><ProjectSlab project={project} linkToCase={false} /></Reveal>}
       </div>
     </header>
 
     {drawings.length > 0 && <section className="case__drawings section" aria-label="Les dessins">
       {drawings.map(drawing => {
-        const image = <img src={drawing.src} alt={drawing.alt} width={drawing.width} height={drawing.height} loading="lazy" decoding="async" draggable={false} />
+        const image = <img src={drawing.src} {...smallImage(drawing.src, drawing.width, drawing.small, '640px')} alt={drawing.alt} width={drawing.width} height={drawing.height} loading="lazy" decoding="async" draggable={false} />
         return <figure key={drawing.src} className={`case__drawing ${drawing.moving ? 'case__drawing--swims' : ''}`}>
           <Reveal className="case__drawing-art" distance={60} duration={1.6}>
-            {drawing.moving ? <SwimmingDrawing moving={drawing.moving} label={`${drawing.alt} : le faire nager`}>{image}</SwimmingDrawing> : image}
+            {drawing.moving ? <SwimmingDrawing moving={drawing.moving} movingSmall={drawing.movingSmall} label={`${drawing.alt} : le faire nager`}>{image}</SwimmingDrawing> : image}
           </Reveal>
           {drawing.text && <figcaption><Reveal delay={.2} distance={24}>{drawing.text}</Reveal></figcaption>}
         </figure>

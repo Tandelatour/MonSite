@@ -8,8 +8,9 @@ import type { MarbleMaps } from '../goth/marble'
 export function useMarble(project: Project) {
   const [maps, setMaps] = useState<MarbleMaps | null>(null)
   useEffect(() => {
-    const handle = window.setTimeout(() => setMaps(createMarble(project.brand)), 40)
-    return () => window.clearTimeout(handle)
+    let alive = true
+    const handle = window.setTimeout(() => { createMarble(project.brand).then(next => { if (alive) setMaps(next) }) }, 40)
+    return () => { alive = false; window.clearTimeout(handle) }
   }, [project.brand])
   return maps
 }
