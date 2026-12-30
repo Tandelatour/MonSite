@@ -64,6 +64,14 @@ export const PROJECTS: Project[] = [
     tags: ['C#, .NET', 'TypeScript, React', 'PostgreSQL', 'Support client'],
   },
   {
+    id: 'bookydou', title: 'BookyDou', kind: 'Application de gestion de livres', year: '2023',
+    // Couleurs relevées sur le logo : fond chartreuse, livres crème, vert profond et vert feuille.
+    brand: { logo: '', wordmark: true, deep: '#0b0b05', tint: '#8f8e3a', vein: '#e9e9a8', accent: '#cfcf5a', glow: '#a5a350', edge: '#151407', seed: 23 },
+    summary: 'Un projet né pendant mon stage.',
+    description: 'Une application pour gérer sa collection de livres, sans prise de tête. On se crée un profil, on cherche un livre par son ISBN, et il rejoint sa bibliothèque. Pour la suite, j’aimerais ajouter le partage de collections et des recommandations de lecture.',
+    links: [{ label: 'bookydou.com', href: 'https://bookydou.com/' }, { label: 'gitlab.com/Tandelatour/bookydou', href: 'https://gitlab.com/Tandelatour/bookydou' }], tags: ['MySQL', 'C#, HTML, CSS, JavaScript', 'ASP.NET Core', 'GitLab', 'Google Books API', 'Tesseract', 'jQuery'],
+  },
+  {
     id: 'site-perso', title: 'Ce site', kind: 'Portfolio · refonte', year: '2026',
     // Couleurs du site lui-même : marbre noir, veines et accents d'or.
     brand: { logo: '/media/logos/tan-latour.svg', deep: '#0a0705', tint: '#5c4426', vein: '#efd28a', accent: '#c99b42', glow: '#8a6427', edge: '#140e08', seed: 13 },
@@ -102,14 +110,6 @@ export const PROJECTS: Project[] = [
     summary: 'Le site de mon association de reconstitution médiévale, refait de zéro.',
     description: 'L’ancien site datait de 2008 et ne s’affichait pas sur mobile. Il fallait aller vite, alors j’ai pris WordPress et Elementor plutôt que de tout coder à la main. On y trouve l’essentiel des activités de l’association.',
     links: [{ label: 'www.alliancedeslionsdanjou.fr', href: 'https://www.alliancedeslionsdanjou.fr/' }], tags: ['CMS : WordPress', 'Plugins : Elementor', 'Yoast SEO'],
-  },
-  {
-    id: 'bookydou', title: 'BookyDou', kind: 'Application de gestion de livres', year: '2023',
-    // Couleurs relevées sur le logo : fond chartreuse, livres crème, vert profond et vert feuille.
-    brand: { logo: '', wordmark: true, deep: '#0b0b05', tint: '#8f8e3a', vein: '#e9e9a8', accent: '#cfcf5a', glow: '#a5a350', edge: '#151407', seed: 23 },
-    summary: 'Un projet né pendant mon stage.',
-    description: 'Une application pour gérer sa collection de livres, sans prise de tête. On se crée un profil, on cherche un livre par son ISBN, et il rejoint sa bibliothèque. Pour la suite, j’aimerais ajouter le partage de collections et des recommandations de lecture.',
-    links: [{ label: 'gitlab.com/Tandelatour/bookydou', href: 'https://gitlab.com/Tandelatour/bookydou' }], tags: ['MySQL', 'C#, HTML, CSS, JavaScript', 'ASP.NET Core', 'GitLab', 'Google Books API', 'Tesseract', 'jQuery'],
   },
   {
     id: 'plugin-asso', title: 'Plugin WP de gestion de contrats', kind: 'Plugin · association', year: 'À venir', draft: true,

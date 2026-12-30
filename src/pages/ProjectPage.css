@@ -16,6 +16,8 @@
 .case__facts dt { color:var(--gold); font:var(--label); letter-spacing:.18em; text-transform:uppercase; }
 .case__facts dd { margin:0; color:var(--muted); font-size:.92rem; line-height:1.6; }
 .case__facts a { display:inline-flex; gap:.4rem; max-width:100%; overflow-wrap:anywhere; color:var(--gold-light); text-decoration:none; border-bottom:1px solid color-mix(in srgb,var(--brand-accent) 50%,transparent); }
+.case__facts a + a { margin-top:.5rem; }
+.case__facts dd:has(a + a) { display:grid; justify-items:start; }
 
 /* [2] Récit : sections numérotées, colonne de lecture confortable (65 caractères environ). */
 .case__body { display:grid; gap:clamp(3.5rem,7vw,5.5rem); max-width:760px; margin:0 auto; padding-top:clamp(3rem,6vw,5rem); }

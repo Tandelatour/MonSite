@@ -140,9 +140,10 @@ export function projectMeta(project: Project): PageMeta {
   const description = project.draft
     ? `${project.title} : un projet de Tan Latour encore sur l’établi. Contenu à venir.`
     : clip(`${project.summary} ${project.description}`)
-  const isCode = project.links.some(link => /gitlab|github/.test(link.href))
+  const code = project.links.find(link => /gitlab|github/.test(link.href))
+  const sites = project.links.filter(link => link !== code)
   const work = {
-    '@type': isCode ? 'SoftwareSourceCode' : 'CreativeWork',
+    '@type': code ? 'SoftwareSourceCode' : 'CreativeWork',
     '@id': url(path) + '#projet',
     name: project.title,
     description: clip(project.description || project.summary, 300),
@@ -152,7 +153,8 @@ export function projectMeta(project: Project): PageMeta {
     ...(/^\d{4}$/.test(project.year) && { dateCreated: project.year }),
     ...(project.tags.length > 0 && { keywords: project.tags.join(', ') }),
     ...(project.brand.logo && { image: url(project.brand.logo) }),
-    ...(project.links[0] && (isCode ? { codeRepository: project.links[0].href } : { sameAs: project.links.map(link => link.href) })),
+    ...(code && { codeRepository: code.href }),
+    ...(sites.length > 0 && { sameAs: sites.map(link => link.href) }),
   }
   return {
     path, title, description, canonical: url(path), noindex: project.draft, type: 'article',
