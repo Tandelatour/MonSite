@@ -67,7 +67,7 @@ Aucun texte sous 12 px.
 ## 3. Pages
 
 ### Intro — ✅ validée
-Porte d'arrivée (`ArrivalGate`) pendant le chargement réel (polices, images, relique 3D). Activée par `SHOW_ARRIVAL` dans `App.tsx` (doit être `true` en production).
+Porte d'arrivée (`ArrivalGate`) pendant le chargement réel (polices, images, relique 3D). Activée par `SHOW_ARRIVAL` dans `App.tsx` (doit être `true` en production). Montrée une seule fois par appareil (`localStorage`, voir `src/app/entered.ts`) ; demande de Tan, 2026-12-30.
 
 ### Accueil « La nef » — 🔧 à améliorer
 Titre plein écran (nom glitché, devise « Chevalier du code », rôle tapé), puis trois blocs avec lien vers la page complète : À propos (portrait + trois facettes), galerie de projets, e-mail. Simplifiée le 2026-11-28 : la grille des chapelles (doublon du bandeau), les quatre jalons du parcours et la frise des pratiques ont été retirés.

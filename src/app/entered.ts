@@ -4,13 +4,20 @@ import { createContext, useContext } from 'react'
 export const EnteredContext = createContext(true)
 export const useHasEntered = () => useContext(EnteredContext)
 
-// Déjà venu pendant cette session (onglet) : pas d'intro ni d'animations d'arrivée.
-// Lu une seule fois au chargement ; le stockage peut être bloqué, on rejoue alors tout.
-const SESSION_KEY = 'tl-deja-venu'
-function readSeen() {
-  try { return window.sessionStorage.getItem(SESSION_KEY) === '1' } catch { return false }
+// Deux mémoires, lues une seule fois au chargement (le stockage peut être bloqué : on rejoue alors tout) :
+// - localStorage : intro déjà passée sur cet appareil, on ne la remontre plus ;
+// - sessionStorage : accueil déjà vu dans cet onglet, ses animations d'arrivée ne se rejouent pas.
+const VISIT_KEY = 'tl-deja-venu'
+type StorageName = 'localStorage' | 'sessionStorage'
+function read(storage: StorageName) {
+  try { return window[storage].getItem(VISIT_KEY) === '1' } catch { return false }
 }
-export const SEEN_THIS_SESSION = typeof window !== 'undefined' && readSeen()
+function write(storage: StorageName) {
+  try { window[storage].setItem(VISIT_KEY, '1') } catch { /* stockage indisponible : tant pis */ }
+}
+export const SEEN_THIS_SESSION = typeof window !== 'undefined' && read('sessionStorage')
+export const INTRO_SEEN = SEEN_THIS_SESSION || (typeof window !== 'undefined' && read('localStorage'))
 export function rememberVisit() {
-  try { window.sessionStorage.setItem(SESSION_KEY, '1') } catch { /* stockage indisponible : tant pis */ }
+  write('localStorage')
+  write('sessionStorage')
 }
