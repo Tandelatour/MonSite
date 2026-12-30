@@ -64,12 +64,12 @@ export const PROJECTS: Project[] = [
     tags: ['C#, .NET', 'TypeScript, React', 'PostgreSQL', 'Support client'],
   },
   {
-    id: 'bookydou', title: 'BookyDou', kind: 'Application de gestion de livres', year: '2023',
+    id: 'bookydou', title: 'BookyDou', kind: 'Application de gestion de livres', year: 'Depuis 2023',
     // Couleurs relevées sur le logo : fond chartreuse, livres crème, vert profond et vert feuille.
     brand: { logo: '', wordmark: true, deep: '#0b0b05', tint: '#8f8e3a', vein: '#e9e9a8', accent: '#cfcf5a', glow: '#a5a350', edge: '#151407', seed: 23 },
-    summary: 'Un projet né pendant mon stage.',
-    description: 'Une application pour gérer sa collection de livres, sans prise de tête. On se crée un profil, on cherche un livre par son ISBN, et il rejoint sa bibliothèque. Pour la suite, j’aimerais ajouter le partage de collections et des recommandations de lecture.',
-    links: [{ label: 'bookydou.com', href: 'https://bookydou.com/' }, { label: 'gitlab.com/Tandelatour/bookydou', href: 'https://gitlab.com/Tandelatour/bookydou' }], tags: ['MySQL', 'C#, HTML, CSS, JavaScript', 'ASP.NET Core', 'GitLab', 'Google Books API', 'Tesseract', 'jQuery'],
+    summary: 'Un projet né pendant mon stage, que j’ai repris et refait de zéro.',
+    description: 'Une application pour gérer sa collection de livres, sans prise de tête. On scanne le code-barres d’un livre, ou on cherche un titre ou une série entière, et il rejoint sa bibliothèque. On note ses lectures, on partage ses collections avec d’autres, et l’appli s’installe sur le téléphone. La première version datait de mon stage, en 2023. Je l’ai reconstruite depuis, avec une API en C# et une interface en React. En ce moment (décembre 2026), je la finalise, avec l’idée d’une sortie officielle en janvier 2027. Pour la suite, j’aimerais ajouter des recommandations de lecture.',
+    links: [{ label: 'bookydou.com', href: 'https://bookydou.com/' }, { label: 'github.com/Tandelatour/bookydou', href: 'https://github.com/Tandelatour/bookydou' }], tags: ['C#, ASP.NET Core', 'React, TypeScript', 'MySQL, MariaDB', 'Firebase', 'PWA', 'Google Books, Open Library, BnF', 'Tesseract'],
   },
   {
     id: 'site-perso', title: 'Ce site', kind: 'Portfolio · refonte', year: '2026',
