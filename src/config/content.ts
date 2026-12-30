@@ -220,7 +220,7 @@ export const LEGAL: { title: string, paragraphs: string[] }[] = [
   },
   {
     title: 'Cookies',
-    paragraphs: ['Aucun cookie, donc aucun bandeau. Le navigateur retient seulement, le temps de l’onglet ouvert, que vous avez déjà vu l’intro, pour ne pas vous la remontrer. Cette information ne quitte pas votre appareil.'],
+    paragraphs: ['Aucun cookie, donc aucun bandeau. Votre navigateur retient seulement que vous avez déjà vu l’intro, pour ne pas vous la remontrer à chaque visite. Cette information ne quitte pas votre appareil.'],
   },
   {
     title: 'Propriété intellectuelle',

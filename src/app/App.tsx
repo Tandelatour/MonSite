@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { pageOf, parseRoute, usePath } from './router'
 import { useDocumentMeta } from './useDocumentMeta'
-import { EnteredContext, SEEN_THIS_SESSION, rememberVisit } from './entered'
+import { EnteredContext, INTRO_SEEN, rememberVisit } from './entered'
 import { CROWN_MASK } from '../components/goth/lancet'
 import { preloadSite } from '../components/goth/preload'
 import ArrivalGate from '../components/intro/ArrivalGate'
@@ -27,7 +27,7 @@ const PAGES ={ nave: Nave, about: About, projects: Projects, contact: Contact, l
 const pageKey = (path: string) => { const route = parseRoute(path); return pageOf(route.id) + ':' + (route.slug ?? '') }
 
 export default function App() {
-  const [hasEntered, setHasEntered] = useState(!SHOW_ARRIVAL || SEEN_THIS_SESSION)
+  const [hasEntered, setHasEntered] = useState(!SHOW_ARRIVAL || INTRO_SEEN)
   const path = usePath()
   // Chemin affiché : il ne change qu'une fois le voile refermé.
   const [shownPath, setShownPath] = useState(path)
@@ -56,6 +56,9 @@ export default function App() {
     isFirstShow.current = false
   }, [shownPath])
 
+  // Intro refermée, ou déjà vue lors d'une visite précédente : on retient la visite.
+  useEffect(() => { if (hasEntered) rememberVisit() }, [hasEntered])
+
   // Une fois l'accueil chargé (en général pendant l'intro), on télécharge la relique 3D et les images des pages :
   // « À propos » s'affiche ensuite sans attente.
   useEffect(() => { preloadSite() }, [])
@@ -71,7 +74,7 @@ export default function App() {
   const Page = PAGES[pageOf(shown.id)]
 
   return <>
-    {!hasEntered && <ArrivalGate onEnter={() => { rememberVisit(); setHasEntered(true) }} />}
+    {!hasEntered && <ArrivalGate onEnter={() => setHasEntered(true)} />}
     <a className="skip-link" href="#contenu" onClick={event => { event.preventDefault(); mainRef.current?.focus() }}>Aller au contenu</a>
     <div className="tg" style={{ '--crown': CROWN_MASK } as CSSProperties}>
       <SiteFrame route={shown.id === 'project' ? 'projects' : shown.id}>
