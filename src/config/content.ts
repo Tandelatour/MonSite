@@ -67,8 +67,8 @@ export const PROJECTS: Project[] = [
     id: 'bookydou', title: 'BookyDou', kind: 'Application de gestion de livres', year: 'Depuis 2023',
     // Couleurs relevées sur le logo : fond chartreuse, livres crème, vert profond et vert feuille.
     brand: { logo: '', wordmark: true, deep: '#0b0b05', tint: '#8f8e3a', vein: '#e9e9a8', accent: '#cfcf5a', glow: '#a5a350', edge: '#151407', seed: 23 },
-    summary: 'Un projet né pendant mon stage, que j’ai repris et refait de zéro.',
-    description: 'Une application pour gérer sa collection de livres, sans prise de tête. On scanne le code-barres d’un livre, ou on cherche un titre ou une série entière, et il rejoint sa bibliothèque. On note ses lectures, on partage ses collections avec d’autres, et l’appli s’installe sur le téléphone. La première version datait de mon stage, en 2023. Je l’ai reconstruite depuis, avec une API en C# et une interface en React. En ce moment (décembre 2026), je la finalise, avec l’idée d’une sortie officielle en janvier 2027. Pour la suite, j’aimerais ajouter des recommandations de lecture.',
+    summary: 'Un projet né pendant mon stage, puis reparti sur de bonnes bases.',
+    description: 'Une application pour gérer sa collection de livres, sans prise de tête. On scanne le code-barres d’un livre, ou on cherche un titre ou une série entière, et il rejoint sa bibliothèque. On note ses lectures, on partage ses collections avec d’autres. J’ai créé la première version pendant mon stage, en 2023. J’ai ensuite fait une refonte technique pour repartir sur de bonnes bases : une API en C#, une interface en React, et je suis allé jusqu’au déploiement et à l’appli qui s’installe sur le téléphone (PWA). En ce moment (décembre 2026), je la finalise, avec l’idée d’une sortie officielle en janvier 2027. Pour la suite, j’aimerais ajouter des recommandations de lecture.',
     links: [{ label: 'bookydou.com', href: 'https://bookydou.com/' }, { label: 'github.com/Tandelatour/bookydou', href: 'https://github.com/Tandelatour/bookydou' }], tags: ['C#, ASP.NET Core', 'React, TypeScript', 'MySQL, MariaDB', 'Firebase', 'PWA', 'Google Books, Open Library, BnF', 'Tesseract'],
   },
   {
